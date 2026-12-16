@@ -6,6 +6,9 @@ import type { Insets } from "../map/camera";
 import { TerritoryCard } from "./TerritoryCard";
 import type { MapRenderer, MapScene, OrderArrow } from "../render/types";
 import { exposeHook } from "../debugHooks";
+import { firstFocus, isArrow, nextTerritory, spokenTerritory } from "../map/mapKeys";
+import { useGame } from "../store";
+import "./mapKeys.css";
 
 interface Props {
   ctx: GameContext;
@@ -121,7 +124,10 @@ export function MapView({ ctx, view, queue, selected, draft, showTargets, glow =
   const renderer = rendererRef ?? ownRef;
   const [kind, setKind] = useState<MapRenderer["kind"] | null>(null);
   const [card, setCard] = useState<CardState | null>(null);
-  const scene = useMemo(() => buildScene(ctx, view, queue, selected, draft, showTargets, glow, truces, passage, open, area), [ctx, view, queue, selected, draft, showTargets, glow, truces, passage, open, area]);
+  // QA session 1b (QA1-20): the keyboard's focus ring, while the map has the keyboard.
+  const [keyFocus, setKeyFocus] = useState<TerritoryId | null>(null);
+  const built = useMemo(() => buildScene(ctx, view, queue, selected, draft, showTargets, glow, truces, passage, open, area), [ctx, view, queue, selected, draft, showTargets, glow, truces, passage, open, area]);
+  const scene = useMemo(() => (keyFocus ? { ...built, keyFocus } : built), [built, keyFocus]);
   // Latest handlers and scene, for the renderer's callbacks and its async start.
   const live = useRef({ onTap, onBackground, scene, onViewMoved, insets, tactical });
   live.current = { onTap, onBackground, scene, onViewMoved, insets, tactical };
@@ -199,8 +205,69 @@ export function MapView({ ctx, view, queue, selected, draft, showTargets, glow =
 
   const hostW = host.current?.clientWidth ?? 800;
 
+  /** Move the ring: glide the map so it's on screen, and show its card beside it (as a mouse hover would). */
+  const ringTo = (t: TerritoryId) => {
+    setKeyFocus(t);
+    const r = renderer.current;
+    const at = ctx.map.geometry?.territories.find((x) => x.id === t)?.label;
+    if (!r || !at) return;
+    const { cam, vp } = r.viewState();
+    const ins = vp.insets ?? insets ?? { top: 0, right: 0, bottom: 0, left: 0 };
+    let sx = at.x * cam.scale + cam.x, sy = at.y * cam.scale + cam.y;
+    if (sx < ins.left + 40 || sx > vp.width - ins.right - 40 || sy < ins.top + 40 || sy > vp.height - ins.bottom - 40) {
+      r.centreOn(at.x, at.y);
+      // (The glide ends there: the card goes where the territory will be.)
+      sx = (vp.width - ins.left - ins.right) / 2 + ins.left;
+      sy = (vp.height - ins.top - ins.bottom) / 2 + ins.top;
+    }
+    setCard({ id: t, x: sx, y: sy, how: "hover" });
+  };
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget || e.altKey || e.ctrlKey || e.metaKey) return;
+    // An open attack, move, path or Recruit box keeps its own keys (session 20): Enter on the ring at the attack's
+    // target, or with a path drawn, confirms it as shown, and Escape closes the box. The game screen handles those.
+    const g = useGame.getState();
+    const done = () => (e.preventDefault(), e.stopPropagation());
+    if (isArrow(e.key)) {
+      done();
+      ringTo(keyFocus ? nextTerritory(ctx, view, keyFocus, e.key) : firstFocus(ctx, view, selected));
+    } else if ((e.key === "Enter" || e.key === " ") && keyFocus) {
+      if (e.key === "Enter" && (g.path || (draft && draft.to === keyFocus))) return;
+      done();
+      setCard(null);
+      if (!isUnknown(view, keyFocus)) onTap(keyFocus);
+    } else if (e.key === "Escape") {
+      setCard(null);
+      if (g.draft || g.path || g.recruit || g.pathPick) return;
+      done();
+      onBackground?.();
+    }
+  };
+
   return (
-    <div className="map-host" ref={host} data-renderer={kind ?? "loading"}>
+    <div
+      className="map-host"
+      ref={host}
+      data-renderer={kind ?? "loading"}
+      tabIndex={0}
+      role="application"
+      aria-roledescription="map"
+      aria-label="The map. Arrow keys move between territories, Enter picks one, Escape clears."
+      onKeyDown={onKeyDown}
+      onFocus={(e) => {
+        // (Only a keyboard's focus brings the ring: a click on the map focuses it too.)
+        if (e.target === e.currentTarget && e.currentTarget.matches(":focus-visible") && !keyFocus) ringTo(firstFocus(ctx, view, selected));
+      }}
+      onBlur={(e) => {
+        if (e.target === e.currentTarget) {
+          setKeyFocus(null);
+          setCard((c) => (c?.how === "hover" ? null : c));
+        }
+      }}
+    >
+      <div className="sr-only" aria-live="polite">
+        {keyFocus ? spokenTerritory(ctx, view, keyFocus) : ""}
+      </div>
       {!kind && <div className="map-loading">Unrolling the map…</div>}
       {tools && (
         <div className="map-tools" style={{ top: 8, right: 8 }}>

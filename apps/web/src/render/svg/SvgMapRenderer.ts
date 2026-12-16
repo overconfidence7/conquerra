@@ -112,6 +112,12 @@ class SvgMapRenderer implements MapRenderer {
         el("path", { d: path(lines, false), fill: "none", stroke: houseOf(view, owner).color, "stroke-width": 3 * k }, this.dynamic);
       }
     if (selected) el("path", { d: path(g.territories.find((t) => t.id === selected)!.rings), fill: "none", stroke: "#e3c77e", "stroke-width": 5 * k }, this.dynamic);
+    // QA session 1b: the keyboard's focus ring.
+    const focus = scene.keyFocus ? g.territories.find((t) => t.id === scene.keyFocus) : null;
+    if (focus) {
+      el("path", { d: path(focus.rings), fill: "none", stroke: "#0f1620", "stroke-width": 9 * k, "stroke-opacity": 0.75 }, this.dynamic);
+      el("path", { d: path(focus.rings), fill: "none", stroke: "#9fdcff", "stroke-width": 4 * k }, this.dynamic);
+    }
     // Truce borders (session 14), where you can see them.
     for (const tr of scene.truces ?? [])
       for (const b of g.borderLines)

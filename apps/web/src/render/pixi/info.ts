@@ -241,6 +241,7 @@ export class InfoLayer {
       (scene.truces ?? []).map((t) => `${t.a}-${t.b}-${t.bond}-${t.pending}`).join(","),
       (scene.passage ?? []).map((t) => `${t.territory}-${t.open}-${t.pending}`).join(","),
       (scene.spies ?? []).map((t) => `${t.territory}-${t.status}-${t.count}`).join(","),
+      scene.keyFocus ?? "",
     ].join("|");
     if (glowKey !== this.glowKey) {
       // (The selection's gold rule is drawn by the realm layer.)
@@ -612,6 +613,14 @@ export class InfoLayer {
       for (const r of this.rings.get(selected) ?? []) {
         ring(G, r).stroke({ width: 7 * px, color: GOLD_HI, alpha: 0.5, join: "round" });
         ring(G, r).stroke({ width: 2.6 * px, color: 0xfff1c1, alpha: 1, join: "round" });
+      }
+    // QA session 1b: the keyboard's focus ring, a dark rule round a light-blue one (apart from the selection's gold
+    // and the targets' white), so it reads over every House colour and the sea.
+    const focus = this.scene!.keyFocus;
+    if (focus)
+      for (const r of this.rings.get(focus) ?? []) {
+        ring(G, r).stroke({ width: 10 * px, color: INK, alpha: 0.75, join: "round" });
+        ring(G, r).stroke({ width: 4.5 * px, color: 0x9fdcff, alpha: 1, join: "round" });
       }
   }
 

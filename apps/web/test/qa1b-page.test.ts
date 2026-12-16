@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { LocalGame } from "../src/host/localGame";
 import type { LobbySettings } from "../src/host/protocol";
+import { firstFocus, nextTerritory, spokenTerritory } from "../src/map/mapKeys";
 
 const settings: LobbySettings = { mapId: "embervale", bots: 2, botLevel: "captain", luck: 0.3, fog: true, mode: "classic", turnSeconds: null };
 const map = maps[settings.mapId]!;
@@ -71,5 +72,66 @@ describe("QA1-20's markup and QA1-09's bar, in the source", () => {
     const css = src("ui/topbar.css");
     expect(css).toMatch(/max-width: 379\.98px[\s\S]*\.settings-btn \{ display: none; \}[\s\S]*\.bar-menu-wrap \{ display: inline-flex; \}/);
     expect(css).toMatch(/\.topbar \.icon-btn, \.game\.phone \.topbar \.chat-btn \{ flex: none; \}/);
+  });
+});
+
+describe("QA1-20: the map by keyboard (the logic under the arrow keys)", () => {
+  const g = new LocalGame(maps.wyrmland!, { ...settings, mapId: "wyrmland", bots: 5 }, "qa1b-keys");
+  const ctx = g.ctx;
+  const view = g.update().view;
+  const at = (id: string) => ctx.map.geometry!.territories.find((t) => t.id === id)!.label;
+  const keys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"] as const;
+
+  it("each arrow moves to a territory that lies that way (or stays put at the map's edge), neighbours first", () => {
+    let moved = 0;
+    for (const t of ctx.map.territories) {
+      const a = at(t.id);
+      const near = new Set(ctx.map.borders.flatMap((b) => (b.a === t.id ? [b.b] : b.b === t.id ? [b.a] : [])));
+      for (const k of keys) {
+        const n = nextTerritory(ctx, view, t.id, k);
+        if (n === t.id) continue;
+        moved++;
+        const b = at(n);
+        const [dx, dy] = k === "ArrowUp" ? [0, -1] : k === "ArrowDown" ? [0, 1] : k === "ArrowLeft" ? [-1, 0] : [1, 0];
+        const d = Math.hypot(b.x - a.x, b.y - a.y);
+        expect(((b.x - a.x) * dx + (b.y - a.y) * dy) / d).toBeGreaterThanOrEqual(0.5);
+        // A neighbour that way is always preferred to a stranger.
+        const neighbourThatWay = [...near].some((m) => {
+          const c = at(m);
+          const dm = Math.hypot(c.x - a.x, c.y - a.y);
+          return ((c.x - a.x) * dx + (c.y - a.y) * dy) / dm >= 0.5;
+        });
+        if (neighbourThatWay) expect(near.has(n)).toBe(true);
+      }
+    }
+    expect(moved).toBeGreaterThan(ctx.map.territories.length * 2);
+  });
+
+  it("every territory can be reached from your capital with the arrow keys alone", () => {
+    const seen = new Set([firstFocus(ctx, view, null)]);
+    const todo = [...seen];
+    while (todo.length) {
+      const t = todo.pop()!;
+      for (const k of keys) {
+        const n = nextTerritory(ctx, view, t, k);
+        if (!seen.has(n)) seen.add(n), todo.push(n);
+      }
+    }
+    expect(seen.size).toBe(ctx.map.territories.length);
+  });
+
+  it("the ring starts on the selection, else your capital", () => {
+    expect(firstFocus(ctx, view, null)).toBe(view.me.capital);
+    expect(firstFocus(ctx, view, ctx.map.territories[3]!.id)).toBe(ctx.map.territories[3]!.id);
+  });
+
+  it("a screen reader hears the name, who holds it and the troops, in the voice guide's plain words", () => {
+    const line = spokenTerritory(ctx, view, view.me.capital);
+    const name = ctx.map.territories.find((t) => t.id === view.me.capital)!.name;
+    expect(line).toMatch(new RegExp(`^${name}\\. Yours\\. \\d+ troops?\\.$`));
+    // Fogged land: what was last seen, and when (or "Unexplored").
+    const fogged = ctx.map.territories.find((t) => view.territories[t.id]!.detail === "fogged")!;
+    expect(spokenTerritory(ctx, view, fogged.id)).toMatch(/\.( Seen .*| Unexplored)\.$/);
+    for (const t of ctx.map.territories) expect(spokenTerritory(ctx, view, t.id)).not.toMatch(/[;—–]| - /);
   });
 });

@@ -64,6 +64,11 @@ export interface MapScene {
    * in gold (a front, the way an Expand leader is taking, the province a Steward builds up). Its target glows (`glow`).
    */
   area?: readonly string[];
+  /**
+   * QA session 1b: the keyboard's focus ring (arrow keys move it, Enter picks), drawn in the info layer while the map
+   * has the keyboard. Null otherwise.
+   */
+  keyFocus?: TerritoryId | null;
 }
 
 export interface MapEvents {
