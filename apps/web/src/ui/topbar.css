@@ -5,8 +5,8 @@
 .bar-menu-wrap { display: none; position: relative; flex: none; }
 .bar-menu { position: relative; }
 .bar-menu .chat-badge { position: absolute; top: -6px; right: -6px; margin: 0; }
-.bar-menu-list { position: absolute; top: calc(100% + 6px); right: 0; z-index: 26; display: flex; flex-direction: column; gap: 6px; padding: 8px; min-width: 180px; }
-.bar-menu-list button { min-height: 44px; display: flex; align-items: center; gap: 10px; justify-content: flex-start; padding: 6px 14px; }
+.bar-menu-list { position: absolute; top: calc(100% + 6px); right: 0; z-index: 26; display: flex; flex-direction: column; gap: 6px; padding: 8px; min-width: 200px; }
+.bar-menu-list button { white-space: nowrap; min-height: 44px; display: flex; align-items: center; gap: 10px; justify-content: flex-start; padding: 6px 14px; }
 .bar-menu-list svg { width: 20px; height: 20px; }
 .game.phone .topbar .icon-btn, .game.phone .topbar .chat-btn { flex: none; }
 .game.phone .topbar .chat-btn { min-height: 44px; }

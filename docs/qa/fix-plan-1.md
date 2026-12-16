@@ -29,8 +29,8 @@ exists in the launch plan. Two cloud sessions do the code work; neither needs Na
 | QA1-06 | no nesting limit on orders | QA-1a part 1 | a 6-deep chain is dropped; the page's deepest preset still works | `d05fd70` |
 | QA1-07 | raw error text to players | QA-1a part 2 | an unexpected error answers with the voice-guide line; the log keeps the real one | `a3a2f51` |
 | QA1-08 | `$` in a name breaks the preview | QA-1a part 2 | a test with `$'`, `$&` and `` $` `` names | `a3a2f51` |
-| QA1-09 | Settings off screen on ordinary phones | QA-1b part 1 | every top-bar button inside the screen at 320, 360, 384 and 412, in planning, replay and with purses | |
-| QA1-10 | no security headers | QA-1b part 3 | headers in `_headers` and the Worker's HTML; Pixi's strict-page module so no `unsafe-eval`; zero CSP violations in a full headless game | |
+| QA1-09 | Settings off screen on ordinary phones | QA-1b part 1 | every top-bar button inside the screen at 320, 360, 384 and 412, in planning, replay and with purses || `396abd1` |
+| QA1-10 | no security headers | QA-1b part 3 | headers in `_headers` and the Worker's HTML; Pixi's strict-page module so no `unsafe-eval`; zero CSP violations in a full headless game || `a16f3a3` |
 | QA1-11 | dependency advisories | QA-1a part 3 | `pnpm audit` has no critical or high in packages we can update within their major | `8bdc13a` (10 left, each needs a new major) |
 | QA1-12 | 2 players: seat 2 wins more | round 2 (2,000 games, two seeds), then a balance session if real | — | |
 | QA1-13 | 12.4 MB first download | **Nate: download what's needed first**; QA-1c part 3 | first-visit MB before and after; offline still works for a map once played | |
@@ -40,13 +40,13 @@ exists in the launch plan. Two cloud sessions do the code work; neither needs Na
 | QA1-17 | odd settings accepted quietly | QA-1a part 2 | 400 for wrong types; the page never sends one (a test) | `a3a2f51` |
 | QA1-18 | one join counter per address | session 36 (with sign-in, count failed lookups only) | — | |
 | QA1-19 | key refetch on unknown key ids | session 36 (Access goes) | — | |
-| QA1-20 | keyboard play and markup | QA-1b parts 1 and 2 | a turn played with the keyboard alone in headless Chrome; axe has no serious problems | |
+| QA1-20 | keyboard play and markup | QA-1b parts 1 and 2 | a turn played with the keyboard alone in headless Chrome; axe has no serious problems || `396abd1` (markup), `0a6f80c` (keys) |
 | QA1-21 | turnReplay from turn 1 | later (replays by link) | — | |
 | QA1-22 | (cleared: it was QA1-25) | — | — | |
-| QA1-25 | first tap on Lock in lost over the report | QA-1b part 1 | one tap locks in from the report on a phone (headless test) | |
-| QA1-26 | reload mid-replay skips that report | QA-1b part 1 | the unseen report opens after Continue | |
+| QA1-25 | first tap on Lock in lost over the report | QA-1b part 1 | one tap locks in from the report on a phone (headless test) || `396abd1` |
+| QA1-26 | reload mid-replay skips that report | QA-1b part 1 | the unseen report opens after Continue || `396abd1` |
 | G2 | delete my account, download my data | session 36 (add to its prompt) | — | |
-| G3 | browser errors reach nobody | QA-1b part 4 | `/api/oops` logs a capped number of errors per page; a thrown test error shows in `wrangler dev`'s log | |
+| G3 | browser errors reach nobody | QA-1b part 4 | `/api/oops` logs a capped number of errors per page; a thrown test error shows in `wrangler dev`'s log || `6bfcfb5` |
 | G4 | admin view of reports | after 37 | — | |
 | G5 | D1 backups never tried | a runbook line now (QA-1a part 4 writes it), a test restore at 36 | — | `4873096` (the runbook line; the test restore waits for 36) |
 | G6 | saves only on the device | after 37 | — | |
