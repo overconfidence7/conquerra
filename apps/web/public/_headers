@@ -1,4 +1,12 @@
 # Cloudflare static assets: the service worker must always be checked for updates; built files never change.
+# QA session 1b (QA1-10): the security headers on everything Cloudflare serves by itself. The same as
+# server/securityHeaders.ts, which the Worker adds to what it returns itself (a test checks the two match).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' wss:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 /sw.js
   Cache-Control: no-cache
 /manifest.webmanifest

@@ -1,3 +1,7 @@
+// QA session 1b (QA1-10): Pixi v8 compiles its shaders with `new Function`, which the page's Content-Security-Policy
+// forbids (no 'unsafe-eval'). Pixi's own module for strict pages swaps in precompiled versions; it must load before
+// the first renderer starts.
+import "pixi.js/unsafe-eval";
 import { Application, Container, Graphics } from "pixi.js";
 import { ArtBook } from "../../art/book";
 import { centreOn, fitCamera, landFrame, toMap, type Camera, type Insets } from "../../map/camera";

@@ -1,3 +1,4 @@
+import { withSecurityHeaders } from "./securityHeaders";
 import type { NewOnlineGame, OnlineGameInfo } from "../src/host/protocol";
 import { newSeed } from "../src/host/seed";
 import { AccessCache, accessKeys, verifyAccess, type SignedIn } from "./access";
@@ -318,11 +319,12 @@ export async function serveAsset(request: Request, env: Env, path: string): Prom
 export const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    if (url.pathname.startsWith("/assets/")) return serveAsset(request, env, url.pathname);
+    if (url.pathname.startsWith("/assets/")) return withSecurityHeaders(await serveAsset(request, env, url.pathname));
     // Session 35: a chat app's crawler fetching the game's page (an invite link, say) gets the table's words in the
     // preview tags; a person gets the page as it is.
-    if (url.pathname === "/" && isCrawler(request.headers.get("user-agent"))) return openGraph(request, env);
-    if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    // (QA session 1b: with the security headers, which `_headers` doesn't put on what the Worker returns.)
+    if (url.pathname === "/" && isCrawler(request.headers.get("user-agent"))) return withSecurityHeaders(await openGraph(request, env));
+    if (!url.pathname.startsWith("/api/")) return withSecurityHeaders(await env.ASSETS.fetch(request));
     if (!env.ACCESS_AUD && !env.DEV_EMAIL) return problem(503, "Online play isn't switched on yet.");
     const who = await signedIn(request, env);
     if (!who) return problem(403, "Sign in to play online.");
