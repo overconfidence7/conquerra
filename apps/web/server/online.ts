@@ -4,6 +4,7 @@ import type { MapListing } from "@conquerra/content";
 import catalogJson from "@conquerra/content/data/maps/catalog.json";
 import rulesJson from "@conquerra/content/data/rules.json";
 import { LEADER_STYLES, STEWARD_STYLES, type LeaderStyle } from "@conquerra/engine/src/types";
+import { cleanTyped } from "@conquerra/engine/src/text";
 import { parseRandomId, randomPlayers, RANDOM_PREFIX } from "@conquerra/mapgen/randomId";
 import { PEOPLE_HOUSES } from "../src/map/houses";
 import type { BotChoice, LobbySettings, NewOnlineGame } from "../src/host/protocol";
@@ -45,7 +46,11 @@ export function nameFromEmail(email: string): string {
   return (first[0]!.toUpperCase() + first.slice(1)).slice(0, 24);
 }
 
-const str = (v: unknown, max: number) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : undefined);
+/** A Leader's or Steward's name from the lobby (QA session 1a: the shared cleaner for typed names). */
+const str = (v: unknown, max: number) => cleanTyped(v, { max, name: true }) || undefined;
+/** QA session 1a (QA1-17): the answer when a field the lobby sends is there but of the wrong type (a page's bug). */
+export const SETTINGS_UNREADABLE = (field: string) => `The game's settings couldn't be read (${field}).`;
+const whole = (v: unknown) => typeof v === "number" && Number.isInteger(v);
 const styleOf = (v: unknown, allowed: readonly string[]): LeaderStyle | null => (typeof v === "string" && allowed.includes(v) ? (v as LeaderStyle) : null);
 
 /** The game's settings from a page's request, or a sentence saying what's wrong. */
@@ -54,6 +59,18 @@ export function cleanNewGame(body: unknown): { settings: LobbySettings; leadersR
   const s = (b.settings && typeof b.settings === "object" ? b.settings : {}) as Partial<LobbySettings>;
   const map = mapListing(s.mapId);
   if (!map) return { error: "That map isn't one of the game's maps." };
+  // (QA session 1a, QA1-17: a field that's there but of the wrong type is refused, so a page's own mistake shows up in
+  // testing; a field that's missing keeps its default, as before.)
+  const wrong = (
+    [
+      ["bots", s.bots !== undefined && !whole(s.bots)],
+      ["luck", s.luck !== undefined && !(typeof s.luck === "number" && s.luck >= 0 && s.luck <= 1)],
+      ["house", s.house !== undefined && !whole(s.house)],
+      ["leaderName", s.leaderName !== undefined && typeof s.leaderName !== "string"],
+      ["stewardName", s.stewardName !== undefined && typeof s.stewardName !== "string"],
+    ] as const
+  ).find(([, bad]) => bad);
+  if (wrong) return { error: SETTINGS_UNREADABLE(wrong[0]) };
   const bots = Math.floor(Number(s.bots));
   // (Session 33b: and never fewer than the map's smallest table: a random 400 starts at 6 players.)
   const fewest = Math.max(1, map.minPlayers - 1);

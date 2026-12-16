@@ -1,11 +1,12 @@
 import type { MapDef } from "@conquerra/content";
-import { readSave, type LeaderStyle, type Offer, type Order, type PlayerId, type SaveFile } from "@conquerra/engine";
+import { cleanTyped, nameKey, readSave, type LeaderStyle, type Offer, type Order, type PlayerId, type SaveFile } from "@conquerra/engine";
 import { PEOPLE_HOUSES } from "../map/houses";
 
 /** Session 34: the most people at one table (up to 20 seats; the rest are bots). */
 export const MAX_PEOPLE = 10;
 import { HELD_GROUND_TEXT, LocalGame, ORDERS_UNREADABLE, PAUSES_EACH, PEOPLE_DEAL_TEXT, type PauseNews, type PersonSeat, type SeatLeft } from "./localGame";
 import { cleanName } from "./names";
+import { RoomRefusal, UNEXPECTED_TEXT } from "./refusal";
 import { TABLE_TEXT } from "./roomText";
 import { SAFETY_LIMITS, SAFETY_TEXT } from "./safetyText";
 import { CHAT_TEXT, ChatRoom, type ChatBotSeat, type ChatSeat } from "./chatRoom";
@@ -698,7 +699,8 @@ export class RoomCore {
     const mine = t.sitters.findIndex((x) => x.user === who.user);
     const free = (h: unknown, except = -1) => Number.isInteger(h) && (h as number) >= 0 && (h as number) < PEOPLE_HOUSES && !t.sitters.some((x, i) => i !== except && x.house === h);
     const style = (v: unknown) => (typeof v === "string" ? (v as LeaderStyle) : null);
-    const text = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 40) : undefined);
+    // (QA session 1a: Leader and Steward names through the shared cleaner for typed names.)
+    const text = (v: unknown) => cleanTyped(v, { max: 40, name: true }) || undefined;
     switch (a.do) {
       case "sit": {
         if (t.removed.includes(who.user)) return TABLE_TEXT.removed;
@@ -708,10 +710,13 @@ export class RoomCore {
         if (!free(a.house)) return TABLE_TEXT.colourTaken;
         const leaderName = text(a.leaderName);
         const stewardName = text(a.stewardName);
+        // The name they gave on the table screen (also saved as their name), else their account's.
+        const name = cleanName(a.name) ?? who.name;
+        // QA session 1a (QA1-05): nobody sits as someone already here, however the name is dressed up.
+        if (t.sitters.some((x) => nameKey(x.name) === nameKey(name))) return TABLE_TEXT.nameTaken;
         t.sitters.push({
           user: who.user,
-          // The name they gave on the table screen (also saved as their name), else their account's.
-          name: cleanName(a.name) ?? who.name,
+          name,
           house: a.house,
           leadersRun: a.leadersRun !== false,
           ...(leaderName ? { leaderName } : {}),
@@ -786,9 +791,9 @@ export class RoomCore {
     if (this.game) return this.game;
     const meta = (await this.store.get("meta")) as Meta | null;
     const raw = await this.store.get("game");
-    if (!meta || !raw) throw new Error("This game doesn't exist");
+    if (!meta || !raw) throw new RoomRefusal("This game doesn't exist");
     const read = readSave(raw);
-    if (!read.ok) throw new Error(read.why);
+    if (!read.ok) throw new RoomRefusal(read.why);
     const map = await this.loadMap(read.save.mapId, read.save.mapVersion);
     this.meta = meta;
     this.game = LocalGame.restore(map, read.save, this.now, this.autosave);
@@ -937,7 +942,7 @@ export class RoomCore {
     if (!req || typeof req !== "object" || typeof req.id !== "number") return;
     try {
       const g = await this.ensureLoaded();
-      if (!g.peopleIds.includes(seat)) throw new Error("You don't have a seat in this game.");
+      if (!g.peopleIds.includes(seat)) throw new RoomRefusal("You don't have a seat in this game.");
       switch (req.type) {
         case "hello": {
           await this.loadTable();
@@ -958,11 +963,11 @@ export class RoomCore {
         case "lockIn": {
           // (QA session 1a: the orders go through the engine's cleaner in `lockInFor` and `saveOrders`.)
           const orders = g.cleanQueue(req.orders);
-          if (!orders || typeof req.turn !== "number") throw new Error(ORDERS_UNREADABLE);
+          if (!orders || typeof req.turn !== "number") throw new RoomRefusal(ORDERS_UNREADABLE);
           // Session 28: paused, orders are kept but not locked in (the page presses Ready instead).
           if (g.isPausedOnline) {
             g.saveOrders(orders, req.turn, [], seat);
-            throw new Error(PAUSED_LOCK);
+            throw new RoomRefusal(PAUSED_LOCK);
           }
           if (req.turn !== g.turn) {
             this.reply(seat, { id: req.id, ok: true, update: this.withFair(g.update(null, 0, seat)) });
@@ -996,18 +1001,18 @@ export class RoomCore {
           return;
         case "turnReplay": {
           // A finished game only (while it goes on, "Watch again" has the last turn).
-          if (!g.over) throw new Error("You can watch any turn again once the game is over.");
+          if (!g.over) throw new RoomRefusal("You can watch any turn again once the game is over.");
           const r = g.turnReplay(seat, req.turn);
-          if (!r) throw new Error("That turn can't be shown again.");
+          if (!r) throw new RoomRefusal("That turn can't be shown again.");
           this.reply(seat, { id: req.id, ok: true, turnReplay: r });
           return;
         }
         case "resign":
-          if (!(await this.resign(seat, req.id))) throw new Error("You can't resign from this game now.");
+          if (!(await this.resign(seat, req.id))) throw new RoomRefusal("You can't resign from this game now.");
           return;
         case "pause": {
           const done = req.act === "ask" ? g.askPause(seat) : req.act === "ready" ? g.readyPause(seat) : req.act === "yes" || req.act === "no" ? g.answerPause(seat, req.act === "yes") : { error: "That can't be done with a pause." };
-          if ("error" in done) throw new Error(done.error);
+          if ("error" in done) throw new RoomRefusal(done.error);
           this.saveNow();
           this.reply(seat, { id: req.id, ok: true, pause: this.pauseView(seat, done.news), clock: g.update(null, 0, seat).clock });
           this.tellPause(done.news, seat);
@@ -1018,7 +1023,7 @@ export class RoomCore {
           const to = req.offer && typeof req.offer === "object" ? req.offer.to : undefined;
           if (to && g.peopleIds.includes(to)) {
             const why = g.offerToPerson(req.offer, seat);
-            if (why) throw new Error(why);
+            if (why) throw new RoomRefusal(why);
             this.reply(seat, { id: req.id, ok: true, answer: { accept: false, reason: "", waiting: true } });
             this.tellTalks();
             // Session 30: a note with it goes in your one-to-one too, as a bot's does (and says so if it lapses).
@@ -1030,23 +1035,29 @@ export class RoomCore {
         }
         case "answer": {
           const why = typeof req.offer === "string" && typeof req.from === "string" ? g.answerPerson(req.from, req.offer, req.accept === true, seat) : PEOPLE_DEAL_TEXT.notOpen;
-          if (why) throw new Error(why);
+          if (why) throw new RoomRefusal(why);
           this.reply(seat, { id: req.id, ok: true, talks: g.peopleOffersFor(seat) });
           this.tellTalks(seat);
           return;
         }
         case "withdraw": {
           const why = typeof req.offer === "string" ? g.withdrawOffer(req.offer, seat) : PEOPLE_DEAL_TEXT.notOpen;
-          if (why) throw new Error(why);
+          if (why) throw new RoomRefusal(why);
           this.reply(seat, { id: req.id, ok: true, talks: g.peopleOffersFor(seat) });
           this.tellTalks(seat);
           return;
         }
         default:
-          throw new Error("An online game can't do that.");
+          throw new RoomRefusal("An online game can't do that.");
       }
     } catch (err) {
-      this.reply(seat, { id: req.id, ok: false, error: err instanceof Error ? err.message : String(err) });
+      // (QA session 1a, QA1-07: a sentence the room meant keeps its words; anything else is logged, and the player
+      // reads one plain line instead of the runtime's message.)
+      if (err instanceof RoomRefusal) this.reply(seat, { id: req.id, ok: false, error: err.message });
+      else {
+        this.io.log(`game ${this.meta?.gameId ?? "?"}: ${req.type} from ${seat} failed: ${err instanceof Error ? (err.stack ?? err.message) : String(err)}`);
+        this.reply(seat, { id: req.id, ok: false, error: UNEXPECTED_TEXT });
+      }
     }
   }
 

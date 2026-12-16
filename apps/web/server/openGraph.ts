@@ -34,11 +34,13 @@ const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").rep
 /** The lobby's HTML with the title and description tags (and <title>) replaced. */
 export function withTags(html: string, title: string, description: string): string {
   const t = escape(title), d = escape(description);
+  // (QA session 1a, QA1-08: functions, not replacement strings, so a "$&" or "$'" in the host's name stays text.)
+  const put = (words: string) => (_: string, a: string, b: string) => a + words + b;
   return html
-    .replace(/<title>[^<]*<\/title>/, `<title>${t}</title>`)
-    .replace(/(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*(")/g, `$1${t}$2`)
-    .replace(/(<meta (?:property|name)="(?:og|twitter):description" content=")[^"]*(")/g, `$1${d}$2`)
-    .replace(/(<meta name="description" content=")[^"]*(")/, `$1${d}$2`);
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${t}</title>`)
+    .replace(/(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*(")/g, put(t))
+    .replace(/(<meta (?:property|name)="(?:og|twitter):description" content=")[^"]*(")/g, put(d))
+    .replace(/(<meta name="description" content=")[^"]*(")/, put(d));
 }
 
 /** A crawler's request for the game's page: an invite link gets its table's words, anything else the lobby's tags. */

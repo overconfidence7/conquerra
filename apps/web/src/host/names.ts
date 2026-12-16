@@ -1,15 +1,14 @@
+import { cleanTyped } from "@conquerra/engine/src/text";
+
 /**
  * A display name someone typed (Settings, the table screen; session 27): trimmed, one space between words, no control
  * characters or angle brackets, 24 characters at most. Null: there's no letter in it.
+ * QA session 1a (QA1-05, QA1-14): the shared cleaner (`cleanTyped`), so no invisible or direction-flipping characters,
+ * full-width letters read as plain ones, and the cut never splits an emoji.
  */
 export function cleanName(v: unknown): string | null {
   if (typeof v !== "string") return null;
-  const name = v
-    .replace(/[\u0000-\u001f\u007f<>]/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 24)
-    .trim();
+  const name = cleanTyped(v, { max: 24, name: true });
   return /\p{L}/u.test(name) ? name : null;
 }
 

@@ -1,6 +1,7 @@
 import { defaultRules } from "@conquerra/content";
 import { MapDef } from "@conquerra/content/schemas";
 import type { RoomStore } from "./roomCore";
+import { RoomRefusal } from "./refusal";
 
 /**
  * Session 30: the room's maps, a random one too. A random map is made by the map maker from its id (loaded only for
@@ -16,7 +17,7 @@ export function roomMapsWith(store: RoomStore, official: (id: string) => Promise
     const gen = await import("@conquerra/mapgen");
     // Session 31: built at the version the game pinned (each version this build knows), else the newest.
     const v = version ?? gen.RANDOM_VERSION;
-    if (!gen.isRandomVersion(v)) throw new Error(gen.RANDOM_TEXT.oldVersion(v));
+    if (!gen.isRandomVersion(v)) throw new RoomRefusal(gen.RANDOM_TEXT.oldVersion(v));
     // (Session 33b: `attempt`, the try the host's page says passed: made in one try, or every try if it doesn't pass.)
     const { geometry: _drawing, ...slim } = gen.randomMap(id, defaultRules, { version: v, attempt }).map;
     await store.put("randomMap", { id, map: slim });

@@ -27,6 +27,7 @@ import {
   cleanInstruction,
   cleanOffer,
   cleanOrders,
+  cleanTyped,
   createGame,
   LEADER_STYLES,
   STEWARD_STYLES,
@@ -59,6 +60,7 @@ import { leaderVoices, type VoiceMemory } from "../logic/voices";
 import { councilTurn } from "../logic/council";
 import { chatVoiceOf, tableTalk, type ChatBot } from "./botChat";
 import { BOT_NAMES } from "./names";
+import { RoomRefusal } from "./refusal";
 import { DEFAULT_HOUSE } from "../map/houses";
 import { NOTE_MAX, type BotChoice, type BotLevel, type HostStart, type HostUpdate, type LobbySettings, type PeopleOffer, type SeatInfo, type TurnReport } from "./protocol";
 
@@ -415,7 +417,7 @@ export class LocalGame {
     if (restore) {
       // Carry on from a save: the game as it stood, under today's rules.
       if (restore.mapId !== map.id || restore.mapVersion !== (map.generator?.version ?? null))
-        throw new Error("This save's map has changed since it was saved, so it can't be loaded.");
+        throw new RoomRefusal("This save's map has changed since it was saved, so it can't be loaded.");
       this.botLevel = host.botLevel && (LEVELS.includes(host.botLevel as BotLevel) || host.botLevel === "mixed") ? host.botLevel : "captain";
       this.showPersonalities = !!host.showPersonalities;
       this.state = restore.state;
@@ -555,7 +557,7 @@ export class LocalGame {
 
   private person(id: PlayerId): Person {
     const p = this.people.get(id);
-    if (!p) throw new Error("You don't have a seat in this game.");
+    if (!p) throw new RoomRefusal("You don't have a seat in this game.");
     return p;
   }
 
@@ -571,7 +573,13 @@ export class LocalGame {
    * checked, the ones that fail dropped. Null if it isn't a list of orders at all (or is over the 400 cap).
    */
   cleanQueue(orders: unknown): Order[] | null {
-    return cleanOrders(orders, this.cleanContext())?.orders ?? null;
+    const clean = cleanOrders(orders, this.cleanContext())?.orders;
+    // (A broken deal's note is read by the other side: typed text, cleaned like any other.)
+    const notes = (o: Order): Order => {
+      const out = o.kind === "break" && o.note !== undefined ? { ...o, note: cleanTyped(o.note, { max: NOTE_MAX }) } : o;
+      return { ...out, ...(o.fallback ? { fallback: notes(o.fallback) } : {}), ...(o.then ? { then: notes(o.then) } : {}) };
+    };
+    return clean ? clean.map((o) => (o.kind === "break" || o.fallback || o.then ? notes(o) : o)) : null;
   }
 
   /** The Leaders panel's planning request: commands checked like an order's, purses whole and not negative. */
@@ -883,7 +891,8 @@ export class LocalGame {
     if (raw.from !== from || to === from || !this.dealing(from) || !this.people.has(to) || !this.dealing(to)) return PEOPLE_DEAL_TEXT.cant;
     if (termsProblem(this.ctx.rules, raw.terms)) return PEOPLE_DEAL_TEXT.cant;
     if (this.person(from).locked) return PEOPLE_DEAL_TEXT.youLocked;
-    const note = typeof raw.note === "string" && raw.note.trim() ? raw.note.trim().slice(0, NOTE_MAX) : undefined;
+    // (QA session 1a: the shared cleaner for typed text, cut by code point.)
+    const note = cleanTyped(raw.note, { max: NOTE_MAX }) || undefined;
     const offer: Offer = { id: raw.id.slice(0, 60), from, to, terms: raw.terms, bond: raw.bond, ...(raw.counterTo ? { counterTo: String(raw.counterTo) } : {}), ...(note ? { note } : {}) };
     const all = this.between;
     if (all.some((r) => (r.offer.from === from && r.offer.id === offer.id) || (r.counter?.from === from && r.counter.id === offer.id))) return PEOPLE_DEAL_TEXT.cant;
@@ -1241,10 +1250,10 @@ export class LocalGame {
 
   /** Lock in your orders for `turn`. If that turn has already been locked in (the timer beat you to it), nothing changes. */
   lockIn(sent: Order[], turn: number = this.state.turn): HostUpdate {
-    if (this.state.winner) throw new Error("The game is over");
-    if (this.isOut(HUMAN_ID)) throw new Error("You've been knocked out");
+    if (this.state.winner) throw new RoomRefusal("The game is over");
+    if (this.isOut(HUMAN_ID)) throw new RoomRefusal("You've been knocked out");
     const humanOrders = this.cleanQueue(sent);
-    if (!humanOrders) throw new Error(ORDERS_UNREADABLE);
+    if (!humanOrders) throw new RoomRefusal(ORDERS_UNREADABLE);
     if (turn !== this.state.turn) return this.update();
     return this.update(this.play({ [HUMAN_ID]: humanOrders }).get(HUMAN_ID)!);
   }
@@ -1256,11 +1265,11 @@ export class LocalGame {
    */
   lockInFor(id: PlayerId, sent: Order[], turn: number): Map<PlayerId, HostUpdate> | null {
     const p = this.person(id);
-    if (this.state.winner) throw new Error("The game is over");
-    if (this.isOut(id)) throw new Error("You've been knocked out");
-    if (p.left) throw new Error(SEAT_LEFT_TEXT);
+    if (this.state.winner) throw new RoomRefusal("The game is over");
+    if (this.isOut(id)) throw new RoomRefusal("You've been knocked out");
+    if (p.left) throw new RoomRefusal(SEAT_LEFT_TEXT);
     const orders = this.cleanQueue(sent);
-    if (!orders) throw new Error(ORDERS_UNREADABLE);
+    if (!orders) throw new RoomRefusal(ORDERS_UNREADABLE);
     if (turn !== this.state.turn) return null;
     p.saved = orders;
     p.touched = true;
@@ -1471,7 +1480,7 @@ export class LocalGame {
    * once (Infinity: to the end). Each person's update, with the last turn's report.
    */
   playOnline(turns: number): Map<PlayerId, HostUpdate> {
-    if (this.living.length) throw new Error("The game goes on while others play: you'll see the result when it ends.");
+    if (this.living.length) throw new RoomRefusal("The game goes on while others play: you'll see the result when it ends.");
     let reports = new Map<PlayerId, TurnReport>();
     let n = 0;
     while (!this.state.winner && n < turns) {
@@ -1543,8 +1552,8 @@ export class LocalGame {
    * are your world events for the turn (Influence put toward them).
    */
   watchNext(orders: Order[] = []): HostUpdate {
-    if (this.state.winner) throw new Error("The game is over");
-    if (!this.isOut(HUMAN_ID)) throw new Error("You're still in the game");
+    if (this.state.winner) throw new RoomRefusal("The game is over");
+    if (!this.isOut(HUMAN_ID)) throw new RoomRefusal("You're still in the game");
     return this.update(this.play({ [HUMAN_ID]: (this.cleanQueue(orders) ?? []).filter((o) => o.kind === "worldEvent") }).get(HUMAN_ID)!);
   }
 
@@ -1593,7 +1602,7 @@ export class LocalGame {
 
   /** Knocked out: the bots play on to the end (the engine's turn cap guarantees one). */
   finish(): HostUpdate {
-    if (!this.isOut(HUMAN_ID) && !this.state.winner) throw new Error("You're still in the game");
+    if (!this.isOut(HUMAN_ID) && !this.state.winner) throw new RoomRefusal("You're still in the game");
     let report: HostUpdate["report"] = null;
     let turns = 0;
     while (!this.state.winner) {

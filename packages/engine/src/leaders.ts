@@ -1,6 +1,7 @@
 import { leaderNames, type Rules } from "@conquerra/content";
 import { distancesFrom, type MapIndex } from "./mapIndex";
 import { Rng, seedRng } from "./rng";
+import { cleanTyped } from "./text";
 import {
   ALL_STYLES,
   MILITARY_COMMANDS,
@@ -74,9 +75,13 @@ export function cleanBudget(rules: Rules, b: unknown): Budget | null {
   return null;
 }
 
-/** A leader's name as typed: trimmed, inner spaces squeezed, at most the rules' length (null if nothing's left). */
+/**
+ * A leader's name as typed: trimmed, inner spaces squeezed, at most the rules' length (null if nothing's left).
+ * QA session 1a (QA1-05): through the shared cleaner for typed names (`cleanTyped`: no control, invisible or
+ * direction-flipping characters, no angle brackets, cut by code point).
+ */
 export function cleanName(rules: Rules, name: string | undefined): string | null {
-  const n = (name ?? "").replace(/\s+/g, " ").trim().slice(0, rules.leaders.nameMaxLength).trim();
+  const n = cleanTyped(name, { max: rules.leaders.nameMaxLength, name: true });
   return n.length ? n : null;
 }
 

@@ -1,4 +1,5 @@
 import type { PlayerId } from "@conquerra/engine";
+import { cleanTyped } from "@conquerra/engine/src/text";
 import type { ChatAct, ChatLine, ChatPerson, ChatPropose, ChatSync, ChatView, OfferEnd } from "./protocol";
 import type { RoomStore } from "./roomCore";
 
@@ -8,7 +9,8 @@ import type { RoomStore } from "./roomCore";
  * members: nobody else is sent it, or told it exists. No Cloudflare in here: the room passes its storage and clock.
  *
  * Inside the room people are their accounts; on the wire they are only a name, a House colour and (once the game has
- * started) a seat. Messages are plain text, kept as written (the game never rewrites a player's words).
+ * started) a seat. Messages are plain text, kept as written (the game never rewrites a player's words; QA session 1a only takes
+ * out control and invisible characters, `cleanTyped`).
  */
 
 /** At most this many messages a game: the oldest go first. */
@@ -105,12 +107,8 @@ export interface ChatBotSeat {
 /** Plain text, one line breaks allowed, no control characters, at most 300 characters. */
 export function cleanText(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
-  const text = raw
-    .replace(/\r\n?/g, "\n")
-    .replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, "")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim()
-    .slice(0, CHAT_TEXT_MAX);
+  // (QA session 1a: the shared cleaner, so no invisible or direction-flipping characters, and a cut by code point.)
+  const text = cleanTyped(raw, { max: CHAT_TEXT_MAX, lines: true });
   return text ? text : null;
 }
 
@@ -292,7 +290,7 @@ export class ChatRoom {
         const others = people(a.with);
         if (!others) return { error: CHAT_TEXT.notPerson };
         if (!others.length && !botsPicked.length) return { error: CHAT_TEXT.noOne };
-        const name = typeof a.name === "string" && a.name.trim() ? a.name.trim().slice(0, CHAT_NAME_MAX) : undefined;
+        const name = cleanTyped(a.name, { max: CHAT_NAME_MAX, name: true }) || undefined;
         const c: ChatRecord = { id: newChatId(), kind: "group", members: [user, ...others], ...(botsPicked.length ? { bots: [...botsPicked] } : {}), ...(name ? { name } : {}) };
         this.m.chats.push(c);
         this.saveMeta();
@@ -315,7 +313,7 @@ export class ChatRoom {
       case "rename": {
         const c = byChat(a.chat);
         if (!c || c.kind !== "group") return { error: CHAT_TEXT.notMember };
-        const name = typeof a.name === "string" ? a.name.trim().slice(0, CHAT_NAME_MAX) : "";
+        const name = cleanTyped(a.name, { max: CHAT_NAME_MAX, name: true });
         if (name) c.name = name;
         else delete c.name;
         this.saveMeta();
