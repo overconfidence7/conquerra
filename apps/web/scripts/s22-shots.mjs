@@ -93,7 +93,7 @@ if (want("replay")) {
     const p = await page(false);
     await p.setViewport({ width, height: 900 });
     await p.evaluateOnNewDocument(() => { localStorage.setItem("conquerra.effects", "full"); localStorage.setItem("conquerra.effects.noAuto", "1"); localStorage.setItem("conquerra.dock", "open"); });
-    await p.goto(URL, { waitUntil: "networkidle0" });
+    await p.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
     await load(p, file("s20d-purse.json"));
     // Planning, with a territory chosen: the panel and the dock are open.
     await p.evaluate(() => { const s = window.__conquerraStore.getState(); s.select(s.view.me.capital); });
@@ -113,7 +113,7 @@ if (want("replay")) {
     const sfx = phone ? "-phone" : "";
     const p = await page(phone);
     await p.evaluateOnNewDocument(() => { localStorage.setItem("conquerra.effects", "full"); localStorage.setItem("conquerra.effects.noAuto", "1"); });
-    await p.goto(URL, { waitUntil: "networkidle0" });
+    await p.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
     await load(p, file("s20c-save.json"));
     await p.evaluate(async () => {
       const s = window.__conquerraStore.getState();
@@ -160,7 +160,7 @@ if (want("deals")) {
     const done = new Set();
     for (const save of ["s20d-purse.json", "s20b-save.json"]) {
       const p = await page(phone);
-      await p.goto(URL, { waitUntil: "networkidle0" });
+      await p.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
       await load(p, file(save));
       // A bot's offer to you, if one is waiting.
       if (!done.has("offer") && (await p.evaluate(() => (window.__conquerraStore.getState().offers ?? []).length > 0))) {
@@ -193,7 +193,7 @@ if (want("deals")) {
   // A broken deal in the report: play the Wyrmland game on (your Leader running the military) until a bot breaks one
   // where you can see it.
   const p = await page(false);
-  await p.goto(URL, { waitUntil: "networkidle0" });
+  await p.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   await load(p, file(process.env.BROKEN_SAVE ?? "s20b-save.json"));
   await p.evaluate(async () => {
     const s = window.__conquerraStore.getState();
@@ -234,7 +234,7 @@ if (want("leaders")) {
   for (const phone of [false, true]) {
     const sfx = phone ? "-phone" : "";
     const p = await page(phone);
-    await p.goto(URL, { waitUntil: "networkidle0" });
+    await p.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
     // Session 20c's game at turn 16: your Leader, Aldric, the Conqueror. Set up a bad attack of your own first:
     // a small army against a much bigger one, with more of your troops right next to the target.
     await load(p, file("s20c-home.json"));
@@ -298,7 +298,7 @@ if (want("leaders")) {
   }
   // A captured leader's first report (session 20c's finishing save: you hold 80%, the last Houses fall).
   const p = await page(false);
-  await p.goto(URL, { waitUntil: "networkidle0" });
+  await p.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   await load(p, file("s20c-save.json"));
   await p.evaluate(async () => {
     const s = window.__conquerraStore.getState();
@@ -329,7 +329,7 @@ if (want("words")) {
   for (const phone of [false, true]) {
     const sfx = phone ? "-phone" : "";
     const p = await page(phone);
-    await p.goto(URL, { waitUntil: "networkidle0" });
+    await p.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
     await shot(p, "s22-lobby", sfx, { wait: 2500 });
     await load(p, file("s20d-purse.json"));
     await p.evaluate(() => document.querySelector('button[aria-label="Settings"]')?.click());

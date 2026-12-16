@@ -11,7 +11,7 @@ const which = process.argv[2] ?? "R,L";
 const browser = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: true, protocolTimeout: 600000, args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-sandbox"] });
 
 async function start(page, lobby) {
-  await page.goto(URL, { waitUntil: "networkidle0" });
+  await page.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   await page.evaluate(() => localStorage.clear());
   await page.reload({ waitUntil: "networkidle0" });
   await page.evaluate((l) => window.__conquerraStore.getState().setLobby(l), lobby);

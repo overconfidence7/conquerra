@@ -5,6 +5,7 @@ import { isAttack, moveTargets, oddsAreEstimate, oddsFor, passageOpen, planQueue
 import type { Insets } from "../map/camera";
 import { TerritoryCard } from "./TerritoryCard";
 import type { MapRenderer, MapScene, OrderArrow } from "../render/types";
+import { exposeHook } from "../debugHooks";
 
 interface Props {
   ctx: GameContext;
@@ -168,7 +169,7 @@ export function MapView({ ctx, view, queue, selected, draft, showTargets, glow =
       if (cancelled) return r.destroy();
       renderer.current = r;
       // For the perf/screenshot script and a quick look in the browser console.
-      (window as unknown as { __conquerraMap?: MapRenderer }).__conquerraMap = r;
+      exposeHook("__conquerraMap", r);
       setKind(r.kind);
       r.setScene(live.current.scene);
     })();

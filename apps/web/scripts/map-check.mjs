@@ -48,7 +48,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Open the lobby, pick the map and fog, start, and wait for the map to be fully painted. */
 async function startGame(page, { mapId, fog = true, bots }) {
-  await page.goto(URL, { waitUntil: "networkidle0" });
+  await page.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   await page.select("select", mapId);
   if (bots) await page.evaluate((b) => window.__conquerraStore.getState().setLobby({ bots: b }), bots);
   if (!fog) await page.evaluate(() => window.__conquerraStore.getState().setLobby({ fog: false }));
@@ -238,7 +238,7 @@ async function houses() {
   const page = await browser.newPage();
   await page.setViewport({ width: 1900, height: 1500, deviceScaleFactor: 1 });
   page.on("pageerror", (e) => console.log("page error:", e.message));
-  await page.goto(URL + "?lab=houses", { waitUntil: "networkidle0" });
+  await page.goto(URL + "?debug&lab=houses", { waitUntil: "networkidle0" });
   await page.waitForFunction(() => document.body.dataset.ready === "1", { timeout: 60000 });
   await sleep(300);
   mkdirSync(join(root, "docs/art/screens"), { recursive: true });
@@ -249,7 +249,7 @@ async function houses() {
 }
 
 /** The map lab's address for a recipe. */
-const labUrl = (r, extra = "") => r.recipe ? `${URL}?lab=maps&recipe=${encodeURIComponent(JSON.stringify(r.recipe))}${extra}` : r.preset ? `${URL}?lab=maps&preset=${r.preset}${extra}` : `${URL}?lab=maps&shape=${r.shape}&size=${r.size}&seed=${encodeURIComponent(r.seed)}${r.mask ? `&mask=${r.mask}` : ""}${extra}`;
+const labUrl = (r, extra = "") => r.recipe ? `${URL}?debug&lab=maps&recipe=${encodeURIComponent(JSON.stringify(r.recipe))}${extra}` : r.preset ? `${URL}?debug&lab=maps&preset=${r.preset}${extra}` : `${URL}?debug&lab=maps&shape=${r.shape}&size=${r.size}&seed=${encodeURIComponent(r.seed)}${r.mask ? `&mask=${r.mask}` : ""}${extra}`;
 
 /** Wait until the lab has made its map and (unless held) painted every tile. */
 async function labReady(page, painted = true) {
@@ -388,7 +388,7 @@ async function bench() {
   const painted = () => page.waitForFunction(() => { const s = window.__conquerraMap?.stats?.(); return s && s.firstMapMs > 0 && s.tilesBaked === s.tileCount; }, { timeout: 120000, polling: 100 });
   for (const [part, shots] of Object.entries(BENCH_SHOTS)) {
     if (only && !only.includes(part)) continue;
-    await page.goto(`${URL}?lab=bench&part=${part}`, { waitUntil: "networkidle0" });
+    await page.goto(`${URL}?debug&lab=bench&part=${part}`, { waitUntil: "networkidle0" });
     await painted();
     for (const [file, px, name, dx = 0, dy = 0] of shots) {
       if (!name) await page.evaluate(() => window.__conquerraMap.fit(false));
@@ -413,7 +413,7 @@ async function bench() {
   // Tall enough that the whole redo sheet is on screen (the bench scrolls inside the window, and a screenshot of an
   // element only gets the part that's showing).
   await page.setViewport({ ...DESKTOP, height: 2400 });
-  await page.goto(`${URL}?lab=bench&part=redo`, { waitUntil: "networkidle0" });
+  await page.goto(`${URL}?debug&lab=bench&part=redo`, { waitUntil: "networkidle0" });
   await page.waitForFunction(() => document.body.dataset.ready === "1", { timeout: 60000 });
   await sleep(300);
   await (await page.$("#redo")).screenshot({ path: join(dir, "redo-list.png") });

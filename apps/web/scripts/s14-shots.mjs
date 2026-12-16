@@ -22,7 +22,7 @@ async function page(phone) {
   if (phone) await p.emulate({ viewport: { width: 384, height: 832, deviceScaleFactor: 2.5, isMobile: true, hasTouch: true }, userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 7a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Mobile Safari/537.36" });
   else await p.setViewport({ width: 1440, height: 900 });
   p.on("pageerror", (e) => console.log("page error:", e.message));
-  await p.goto(URL, { waitUntil: "networkidle0" });
+  await p.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   return p;
 }
 const mapReady = (p) => p.waitForFunction(() => { const s = window.__conquerraMap?.stats?.(); return s && s.firstMapMs > 0 && s.tilesBaked === s.tileCount; }, { timeout: 120000, polling: 200 });

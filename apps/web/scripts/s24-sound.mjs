@@ -95,7 +95,7 @@ for (const [mapId, botsArg] of mapsArg.split(",").map((x) => x.split(":"))) {
     page.on("response", (res) => {
       if (/\/sound\/[\w-]+\.mp3$/.test(res.url())) void res.buffer().then((b) => fetched.push([res.url().split("/").pop(), b.length])).catch(() => {});
     });
-    await page.goto(URL, { waitUntil: "networkidle0" });
+    await page.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
     const lobbySound = fetched.length;
     await page.evaluate((m, b) => window.__conquerraStore.getState().setLobby({ mapId: m, bots: b, fog: false }), mapId, Number(botsArg));
     await page.evaluate(() => [...document.querySelectorAll("button")].find((x) => /^(Start|Start a new game)$/.test(x.textContent?.trim() ?? "")).click());

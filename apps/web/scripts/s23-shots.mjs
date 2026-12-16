@@ -61,7 +61,7 @@ if (want("handout")) {
   for (const phone of [false, true]) {
     const sfx = phone ? "-phone" : "";
     const p = await page(phone);
-    await p.goto(URL, { waitUntil: "networkidle0" });
+    await p.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
     await load(p, file("s20c-save.json"));
     // (The save's own queued orders are restored as they were: play that turn, so your leaders plan afresh.)
     await playTurn(p);
@@ -104,7 +104,7 @@ if (want("bonus")) {
   for (const phone of [false, true]) {
     const sfx = phone ? "-phone" : "";
     const p = await page(phone);
-    await p.goto(URL, { waitUntil: "networkidle0" });
+    await p.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
     let bonus = 0;
     for (let tries = 0; tries < 20 && !bonus; tries++) {
       await p.evaluate(() => { const s = window.__conquerraStore.getState(); s.playAgain?.(); });
@@ -137,7 +137,7 @@ if (want("comeback")) {
   for (const phone of [false, true]) {
     const sfx = phone ? "-phone" : "";
     const p = await page(phone);
-    await p.goto(URL, { waitUntil: "networkidle0" });
+    await p.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
     await load(p, JSON.stringify(raw));
     await p.evaluate(() => (window.__conquerraReplayAt = 0));
     await p.evaluate(() => void window.__conquerraStore.getState().lockIn());

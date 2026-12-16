@@ -12,7 +12,7 @@ const browser = await puppeteer.launch({ executablePath: CHROME, headless: true,
 const page = await browser.newPage();
 await page.setViewport({ width: 1600, height: 900, deviceScaleFactor: 1 });
 page.on("pageerror", (e) => console.log("page error:", e.message));
-await page.goto(`${URL}?lab=known`, { waitUntil: "networkidle0" });
+await page.goto(`${URL}?debug&lab=known`, { waitUntil: "networkidle0" });
 await page.waitForSelector(".lab-recipe select");
 await page.select(".lab-recipe select", map);
 await page.evaluate(

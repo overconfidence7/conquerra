@@ -23,7 +23,7 @@ const browser = await puppeteer.launch({ executablePath: "C:/Program Files/Googl
 const p = await browser.newPage();
 await p.setViewport({ width: 1440, height: 900 });
 await p.evaluateOnNewDocument(() => { localStorage.setItem("conquerra.effects", "full"); localStorage.setItem("conquerra.effects.noAuto", "1"); });
-await p.goto(URL, { waitUntil: "networkidle0" });
+await p.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
 await p.evaluate((f) => window.__conquerraStore.getState().load({ file: f }), readFileSync(join(root, "docs/art/screens/s20d-purse.json"), "utf8"));
 await p.waitForFunction(() => { const s = window.__conquerraMap?.stats?.(); return s && s.tilesBaked === s.tileCount; }, { timeout: 120000, polling: 200 });
 await p.evaluate(() => window.__conquerraStore.getState().setShowReport?.(false));

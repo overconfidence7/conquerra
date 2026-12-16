@@ -43,7 +43,7 @@ const launch = () =>
 const store = (page, f, arg) => page.evaluate(f, arg);
 
 async function start(page, lobby = {}) {
-  await page.goto(URL, { waitUntil: "networkidle0" });
+  await page.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   await store(page, (l) => window.__conquerraStore.getState().setLobby(l), lobby);
   await page.evaluate(() => [...document.querySelectorAll("button")].find((x) => x.textContent?.trim() === "Start").click());
   await page.waitForFunction(() => window.__conquerraMap?.stats && window.__conquerraMap.stats().tilesBaked === window.__conquerraMap.stats().tileCount, { timeout: 120000, polling: 100 });
@@ -81,7 +81,7 @@ async function screens() {
   const page = await browser.newPage();
   page.on("pageerror", (e) => console.log("page error:", e.message));
   await page.setViewport(DESKTOP);
-  await page.goto(URL, { waitUntil: "networkidle0" });
+  await page.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   await page.screenshot({ path: out("ui-lobby.png") });
   await start(page, { bots: 3 });
   // A few turns in, so there's something to see.
@@ -199,7 +199,7 @@ async function chain() {
     }
     console.log(`  ${name}: chain ${path.slice(0, 4).join(" > ")}`);
   }
-  await page.goto(`${URL}?debug=layout`, { waitUntil: "networkidle0" });
+  await page.goto(`${URL}?debug&debug=layout`, { waitUntil: "networkidle0" });
   await sleep(400);
   await page.screenshot({ path: out("ui-diagnostics.png") });
   console.log("  saved docs/art/screens/ui-chain-*.png, ui-share-chips*.png, ui-diagnostics.png");
@@ -301,7 +301,7 @@ async function fog() {
   page.on("pageerror", (e) => console.log("page error:", e.message));
   // The lobby, with the Bots row.
   await page.setViewport(DESKTOP);
-  await page.goto(URL, { waitUntil: "networkidle0" });
+  await page.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   await sleep(400);
   await page.screenshot({ path: out("ui-lobby-bots.png") });
   await page.screenshot({ path: out("ui-lobby.png") });
@@ -350,7 +350,7 @@ async function fog() {
     window.matchMedia = (q) => (q.includes("pointer: coarse") ? { matches: true, media: q, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false } : real(q));
   });
   await p2.setViewport({ width: 980, height: 2124, deviceScaleFactor: 1, hasTouch: true });
-  await p2.goto(URL, { waitUntil: "networkidle0" });
+  await p2.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   await sleep(500);
   await p2.screenshot({ path: out("ui-desktop-site-tip.png") });
   console.log(`  Desktop site tip shown: ${await p2.evaluate(() => !!document.querySelector(".desktop-site-tip"))}`);
@@ -372,7 +372,7 @@ async function clarity() {
   const page = await browser.newPage();
   page.on("pageerror", (e) => console.log("page error:", e.message));
   await page.setViewport(DESKTOP);
-  await page.goto(URL, { waitUntil: "networkidle0" });
+  await page.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   await page.evaluate(() => localStorage.setItem("conquerra.tactical", "0"));
   await start(page, { bots: 3, botLevel: "captain" });
   const g = (f, arg) => page.evaluate(f, arg);
@@ -553,7 +553,7 @@ async function clarity() {
   const phone = await browser.newPage();
   phone.on("pageerror", (e) => console.log("page error:", e.message));
   await phone.setViewport({ width: 384, height: 832, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-  await phone.goto(URL, { waitUntil: "networkidle0" });
+  await phone.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   await start(phone, { bots: 3, botLevel: "captain" });
   for (let i = 0; i < 3; i++) {
     await phone.evaluate(async () => {

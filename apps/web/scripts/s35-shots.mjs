@@ -22,7 +22,7 @@ page.on("pageerror", (e) => console.log("page error:", e.message));
 const PHONE = { width: 412, height: 915, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 
 async function start(mapId, bots) {
-  await page.goto(BASE, { waitUntil: "networkidle0" });
+  await page.goto(BASE + "?debug&debug", { waitUntil: "networkidle0" });
   // (Not a first game: the guide's tips would sit over the panels.)
   await page.evaluate(() => localStorage.setItem("conquerra.guided", "1"));
   await page.evaluate((m, b, fallen) => window.__conquerraStore.getState().setLobby({ mapId: m, bots: b, mode: "conquest", ...(fallen ? {} : { fog: false }) }), mapId, bots, process.env.FALLEN !== "0");
@@ -73,10 +73,10 @@ if (mode === "houses") {
   if (name === "iphone") {
     await page.setUserAgent("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1");
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-    await page.goto(BASE, { waitUntil: "networkidle0" });
+    await page.goto(BASE + "?debug&debug", { waitUntil: "networkidle0" });
   } else {
     await page.setViewport(PHONE);
-    await page.goto(BASE, { waitUntil: "networkidle0" });
+    await page.goto(BASE + "?debug&debug", { waitUntil: "networkidle0" });
     await page.evaluate(() => {
       const e = new Event("beforeinstallprompt");
       e.prompt = () => Promise.resolve();

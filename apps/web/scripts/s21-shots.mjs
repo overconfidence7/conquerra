@@ -59,7 +59,7 @@ if (want("art")) {
     const sfx = phone ? "-phone" : "";
     const p = await page(phone);
     // The lobby over the title art.
-    await p.goto(URL, { waitUntil: "networkidle0" });
+    await p.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
     await shot(p, "s21-lobby", sfx, { wait: 1500 });
     // A map at Mid: hills and pines (Wyrmland, the 20d game).
     await load(p, file("s20d-purse.json"));
@@ -88,12 +88,12 @@ if (want("art")) {
   // The bench: batch 4's pieces in the game's own renderer (figures at Near, the windmill, the sheet of trees).
   const p = await page(false);
   await p.setViewport({ width: 1440, height: 1700 });
-  await p.goto(`${URL}?lab=bench&part=redo`, { waitUntil: "networkidle0" });
+  await p.goto(`${URL}?debug&lab=bench&part=redo`, { waitUntil: "networkidle0" });
   await sleep(2500);
   const box = await (await p.$("#redo")).boundingBox();
   await shot(p, "s21-bench-trees", "", { clip: { x: box.x, y: box.y + 750, width: Math.min(box.width, 1400), height: 450 } });
   await p.setViewport({ width: 1440, height: 900 });
-  await p.goto(`${URL}?lab=bench&part=sprites`, { waitUntil: "networkidle0" });
+  await p.goto(`${URL}?debug&lab=bench&part=sprites`, { waitUntil: "networkidle0" });
   await sleep(4000);
   await p.evaluate(() => {
     const cam = window.__conquerraMap?.camera;
@@ -144,7 +144,7 @@ if (want("fx")) {
     const sfx = phone ? "-phone" : "";
     const p = await page(phone);
     await p.evaluateOnNewDocument(() => { localStorage.setItem("conquerra.effects", "full"); localStorage.setItem("conquerra.effects.noAuto", "1"); });
-    await p.goto(URL, { waitUntil: "networkidle0" });
+    await p.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
     const px = phone ? 120 : 170;
     // A busy Wyrmland turn (the 20d game): an army marching, the biggest battle mid-clash, a capture.
     await load(p, file("s20d-purse.json"));
@@ -218,7 +218,7 @@ if (want("cine")) {
     const sfx = phone ? "-phone" : "";
     const p = await page(phone);
     await p.evaluateOnNewDocument(() => { localStorage.setItem("conquerra.effects", "full"); localStorage.setItem("conquerra.effects.noAuto", "1"); });
-    await p.goto(URL, { waitUntil: "networkidle0" });
+    await p.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
     const px = phone ? 120 : 170;
     // The Wyrmland game (20d), played on: accept Baron Krell's offer, hire a spy and send it, the Steward raises
     // culture; keep playing until each moment has been seen once.
@@ -290,7 +290,7 @@ if (want("living")) {
   for (const phone of [false, true]) {
     const sfx = phone ? "-phone" : "";
     const p = await page(phone);
-    await p.goto(URL, { waitUntil: "networkidle0" });
+    await p.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
     await shot(p, "s21-lobby", sfx, { wait: 2500 });
     await load(p, file("s20d-purse.json"));
     const cap = await p.evaluate(() => window.__conquerraStore.getState().view.me.capital);
@@ -328,7 +328,7 @@ if (want("build")) {
   for (const phone of [false, true]) {
     const sfx = phone ? "-phone" : "";
     const p = await page(phone);
-    await p.goto(URL, { waitUntil: "networkidle0" });
+    await p.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
     // Session 20d's walled Wyrmland game: the wall with the most buildings in and around it.
     await load(p, file("s20d-wall-garrison.json"));
     const ids = await p.evaluate(() => {

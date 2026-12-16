@@ -22,7 +22,7 @@ for (const phone of [false, true]) {
   if (phone) await p.emulate({ viewport: { width: 384, height: 832, deviceScaleFactor: 2.5, isMobile: true, hasTouch: true }, userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 7a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Mobile Safari/537.36" });
   else await p.setViewport({ width: 1440, height: 900 });
   p.on("pageerror", (e) => console.log("page error:", e.message));
-  await p.goto(URL, { waitUntil: "networkidle0" });
+  await p.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
 
   // ---- The lobby: Mixed, 2 Marshals and 3 Captains, Show personalities ----
   await p.evaluate(() => window.__conquerraStore.getState().setLobby({ mapId: "embervale", bots: 5, botLevel: "mixed", marshals: 2, showPersonalities: false, turnSeconds: null }));

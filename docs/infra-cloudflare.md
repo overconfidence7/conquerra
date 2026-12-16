@@ -107,6 +107,12 @@
 - **Every visit to `/` is now a Worker request** (a few hundred a day at this size, against 100,000), taking well under a millisecond of CPU.
 - **The load test's method:** `apps/web/scripts/load-test-page.js` in a signed-in tab of the preview, `npx wrangler tail conquerra --format json` beside it; see `docs/10-online-plan.md` §9 for the numbers (20 tables, every turn under 0.33 s, the Worker's handlers at most 10 ms, no 1102 or 1027).
 
+### Backups (QA session 1a, product gap G5)
+- **D1 keeps its own history: Time Travel.** On Workers Paid it can put the whole database back as it was at any minute of the last 30 days (7 days on the Free plan). Nothing to switch on.
+- **The one command** (from the repository's folder, signed in with `npx wrangler login`): `npx wrangler d1 time-travel restore conquerra_db --timestamp=2026-12-01T12:00:00Z` (any time inside the window, in UTC). It replaces everything in the database with that moment's copy, so anything written after it is gone. `npx wrangler d1 time-travel info conquerra_db` shows the bookmark for "now" first, to come back to.
+- **The games themselves** live in each game's room (its Durable Object storage), not in D1. D1 holds accounts, tables, the game lists and blocks.
+- **Nobody has tried a restore yet.** A test restore, on a copy of the database and never on the real one, belongs to session 36.
+
 ## The one cost decision: Workers Paid ($5/month). Not needed for M4 (corrected Oct 13)
 - The Free plan's real limit is **10 ms of CPU per request on the Worker itself**. Resolving a turn with the bots planning takes 15 to 40 ms, so the Oct 2 note assumed the upgrade at the start of M4.
 - **Checked Oct 13 against Cloudflare's limits pages:** a **Durable Object gets 30 seconds of CPU per request on the Free plan too** (an HTTP request, a WebSocket message or an alarm each reset it). The game room is a Durable Object, and all the heavy work (the engine, the bots) happens inside it. The Worker's own handlers (checking the Access sign-in, opening the room) take well under a millisecond.

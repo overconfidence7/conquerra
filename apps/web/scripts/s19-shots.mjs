@@ -24,7 +24,7 @@ async function open(phone, mapId, bots) {
   if (phone) await page.emulate({ viewport: { width: 384, height: 832, deviceScaleFactor: 2.5, isMobile: true, hasTouch: true }, userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 7a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Mobile Safari/537.36" });
   else await page.setViewport({ width: 1440, height: 900 });
   page.on("pageerror", (e) => console.log("page error:", e.message));
-  await page.goto(URL, { waitUntil: "networkidle0" });
+  await page.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   await page.evaluate((m, b) => window.__conquerraStore.getState().setLobby({ mapId: m, bots: b, turnSeconds: null }), mapId, bots);
   await page.evaluate(() => [...document.querySelectorAll("button")].find((x) => /^(Start|Start a new game)$/.test(x.textContent?.trim() ?? "")).click());
   await page.waitForFunction(() => { const s = window.__conquerraMap?.stats?.(); return s && s.firstMapMs > 0 && s.tilesBaked === s.tileCount; }, { timeout: 120000, polling: 200 });

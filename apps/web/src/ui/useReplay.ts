@@ -7,6 +7,7 @@ import type { MapRenderer } from "../render/types";
 import { cardAt, titleCards, type TitleCard } from "../replay/titles";
 import { mixer } from "../sound/mixer";
 import { REPLAY_SOUND, soundPlan, soundsBetween } from "../sound/plan";
+import { exposeHook, readHook } from "../debugHooks";
 
 /**
  * Drives the animated replay: a clock from the timeline (replay/timeline.ts), each frame handed to the renderer
@@ -72,9 +73,9 @@ export function useReplay(
     };
     const step = (now: number) => {
       // (Screenshot scripts can hold the replay at a moment: window.__conquerraReplayAt = ms.)
-      const held = (window as unknown as { __conquerraReplayAt?: number }).__conquerraReplayAt;
+      const held = readHook<number>("__conquerraReplayAt");
       const t = skipRef.current ? timeline.total : typeof held === "number" ? held : now - t0;
-      (window as unknown as { __conquerraTimeline?: typeof timeline }).__conquerraTimeline = timeline;
+      exposeHook("__conquerraTimeline", timeline);
       while (!skipRef.current && nextMove < moves.length && moves[nextMove]!.at <= t) {
         const m = moves[nextMove++]!;
         if (yours()) nextMove = moves.length;
@@ -98,7 +99,7 @@ export function useReplay(
       const f: ReplayFrame = frameAt(timeline, t);
       renderer.current?.setReplay(f.done ? null : f);
       // For the screenshot script: what's on screen now.
-      (window as unknown as { __conquerraReplay?: ReplayFrame }).__conquerraReplay = f;
+      exposeHook("__conquerraReplay", f);
       // The map catches up at most every APPLY_EVERY_MS (session 21): each catch-up redraws the map and the panels, and
       // on a big table one per event (90 a turn) made the replay stutter on phones.
       if (f.applied !== lastApplied && (now - lastApplyAt >= APPLY_EVERY_MS || f.done)) {

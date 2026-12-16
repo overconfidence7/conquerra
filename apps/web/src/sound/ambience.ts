@@ -3,6 +3,7 @@ import type { Camera, Viewport } from "../map/camera";
 import { setGain } from "./duck";
 import { busGains, useSound } from "./settings";
 import { audioPool, unlockedAudio } from "./unlock";
+import { exposeHook } from "../debugHooks";
 
 /**
  * A quiet bed under the map while you plan (session 24, Part 4): wind always, the sea when the camera shows coast,
@@ -141,4 +142,4 @@ class Ambience {
 
 /** The one ambience bed. */
 export const ambience = new Ambience();
-if (typeof window !== "undefined") (window as unknown as { __conquerraAmbience?: Ambience }).__conquerraAmbience = ambience;
+exposeHook("__conquerraAmbience", ambience);

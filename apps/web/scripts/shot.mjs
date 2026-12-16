@@ -24,10 +24,10 @@ if (process.env.LAB) {
   const recipe = process.env.RECIPE ? JSON.parse(process.env.RECIPE) : Function(`return (${line.trim().replace(/,$/, "")})`)();
   // SEED=<seed>: the same recipe with another seed (to compare seeds before making one official).
   if (process.env.SEED) recipe.seed = process.env.SEED;
-  await page.goto(`${URL}?lab=maps&recipe=${encodeURIComponent(JSON.stringify(recipe))}&full=1`, { waitUntil: "networkidle0" });
+  await page.goto(`${URL}?debug&lab=maps&recipe=${encodeURIComponent(JSON.stringify(recipe))}&full=1`, { waitUntil: "networkidle0" });
   await page.waitForFunction(() => window.__labMade, { timeout: 600000, polling: 200 });
 } else {
-  await page.goto(URL, { waitUntil: "networkidle0" });
+  await page.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   await page.evaluate((t) => localStorage.setItem("conquerra.tactical", t ? "1" : "0"), !!tactical);
   await page.evaluate((m, fog) => window.__conquerraStore.getState().setLobby({ mapId: m, fog: fog !== "off" }), mapId, fog);
   await page.evaluate(() => [...document.querySelectorAll("button")].find((x) => x.textContent?.trim() === "Start").click());

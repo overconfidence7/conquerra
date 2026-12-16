@@ -16,6 +16,7 @@ import "./styles.css";
 import "./sound/unlock";
 import { artUrl } from "./ui/art";
 import { watchLoadFailures } from "./ui/loadFailure";
+import { exposeHook } from "./debugHooks";
 
 // A file from an old build that fails to load reloads the page once (session 28), never a blank page.
 watchLoadFailures();
@@ -87,8 +88,8 @@ function App() {
   );
 }
 
-// For the perf / screenshot script (scripts/map-check.ts): drive the game from outside.
-(window as unknown as { __conquerraStore?: typeof useGame }).__conquerraStore = useGame;
+// For the perf / screenshot script (scripts/map-check.ts): drive the game from outside (QA session 1a: with ?debug only).
+exposeHook("__conquerraStore", useGame);
 
 /**
  * Check pages for making maps and judging art (docs/07-map-tooling.md): the map lab, what a bot knew, the art test

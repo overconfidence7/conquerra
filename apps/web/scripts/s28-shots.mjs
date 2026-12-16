@@ -43,13 +43,13 @@ async function person(email, phone) {
 
 const nate = await person("nate@shots.test", false);
 const kit = await person("kit@shots.test", true);
-await nate.goto(URL, { waitUntil: "networkidle0" });
+await nate.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
 await nate.evaluate(() => fetch("/api/me", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: "Nate" }) }));
 const settings = { mapId: "embervale", bots: 3, botLevel: "marshal", luck: 0.3, fog: true, mode: "classic", turnSeconds: 600, house: 0 };
 const { id, code } = await nate.evaluate((s) => fetch("/api/games", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ settings: s, leadersRun: true }) }).then((r) => r.json()), settings);
-await nate.goto(`${URL}?game=${id}`, { waitUntil: "networkidle0" });
+await nate.goto(`${URL}?debug&game=${id}`, { waitUntil: "networkidle0" });
 await waitText(nate, "Start");
-await kit.goto(`${URL}?join=${code}`, { waitUntil: "networkidle0" });
+await kit.goto(`${URL}?debug&join=${code}`, { waitUntil: "networkidle0" });
 await waitText(kit, "Take a seat");
 await kit.evaluate(() => { const i = document.querySelector("input.name-input"); if (i) { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; set.call(i, "Kit"); i.dispatchEvent(new Event("input", { bubbles: true })); } });
 await click(kit, "Take a seat");

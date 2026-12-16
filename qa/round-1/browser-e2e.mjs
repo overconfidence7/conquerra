@@ -61,7 +61,7 @@ const st = (page) =>
   });
 
 async function startSingle(page, lobby = {}) {
-  await page.goto(URL, { waitUntil: "networkidle0", timeout: 120000 });
+  await page.goto(URL + "?debug&debug", { waitUntil: "networkidle0", timeout: 120000 });
   await page.waitForFunction(() => !!window.__conquerraStore, { timeout: 60000 });
   await page.evaluate((l) => window.__conquerraStore.getState().setLobby(l), lobby);
   await page.evaluate(() => [...document.querySelectorAll("button")].find((x) => x.textContent?.trim() === "Start")?.click());
@@ -238,7 +238,7 @@ async function E4() {
   const page = await browser.newPage();
   await page.setViewport(DESKTOP);
   const done = watch(page, "E4");
-  await page.goto(URL, { waitUntil: "networkidle0" });
+  await page.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   // Let the service worker install and precache.
   const t0 = Date.now();
   const ready = await page.evaluate(async () => {
@@ -303,7 +303,7 @@ async function E5() {
   const page = await browser.newPage();
   await page.emulate({ viewport: PHONE, userAgent: "Mozilla/5.0 (Linux; Android 14) Mobile" });
   const done = watch(page, "E5");
-  await page.goto(URL, { waitUntil: "networkidle0" });
+  await page.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   await sleep(1000);
   await axe(page, "lobby (phone)");
   await startSingle(page, { mapId: "embervale", bots: 3, turnSeconds: null });
@@ -333,7 +333,7 @@ async function E6() {
     const done = watch(page, "E6");
     for (const where of ["lobby", "game"]) {
       if (where === "lobby") {
-        await page.goto(URL, { waitUntil: "networkidle0" });
+        await page.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
         await sleep(800);
       } else await startSingle(page, { mapId: "embervale", bots: 3, turnSeconds: null });
       const lay = await page.evaluate(() => {
@@ -370,7 +370,7 @@ async function E7() {
   const page = await browser.newPage();
   await page.setViewport(DESKTOP);
   const done = watch(page, "E7");
-  await page.goto(URL, { waitUntil: "networkidle0" });
+  await page.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   await sleep(800);
   const seen = [];
   let reachedStart = false;

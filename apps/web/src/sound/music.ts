@@ -1,6 +1,7 @@
 import { setGain } from "./duck";
 import { busGains, useSound, type SoundLevels } from "./settings";
 import { audioPool, unlockedAudio } from "./unlock";
+import { exposeHook } from "../debugHooks";
 
 /**
  * The music (session 24; one loop since 25b): the game's loop from the lobby (after the first tap) through planning
@@ -171,4 +172,4 @@ class Music {
 /** The one music player. */
 export const music = new Music();
 // (For the scripts: which track plays, and where each one is.)
-if (typeof window !== "undefined") (window as unknown as { __conquerraMusic?: Music }).__conquerraMusic = music;
+exposeHook("__conquerraMusic", music);

@@ -4,7 +4,7 @@ const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
 const b=await puppeteer.launch({executablePath:"/usr/bin/google-chrome",headless:true,protocolTimeout:600000,args:["--use-angle=swiftshader","--enable-unsafe-swiftshader","--no-sandbox"]});
 const p=await b.newPage();
 await p.emulate({viewport:{width:412,height:915,deviceScaleFactor:2,isMobile:true,hasTouch:true},userAgent:"Mozilla/5.0 (Linux; Android 14; Pixel 8) Mobile"});
-await p.goto("http://127.0.0.1:8787/",{waitUntil:"networkidle0"});
+await p.goto("http://127.0.0.1:8787/?debug",{waitUntil:"networkidle0"});
 await p.evaluate(()=>window.__conquerraStore.getState().setLobby({mapId:"wyrmland",bots:5,botLevel:"marshal",turnSeconds:null}));
 await p.evaluate(()=>[...document.querySelectorAll("button")].find(x=>x.textContent?.trim()==="Start")?.click());
 await p.waitForFunction(()=>window.__conquerraMap?.stats && window.__conquerraMap.stats().tilesBaked===window.__conquerraMap.stats().tileCount,{timeout:180000});

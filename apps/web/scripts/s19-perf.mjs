@@ -29,7 +29,7 @@ const launch = () => puppeteer.launch({ executablePath: CHROME, headless: true, 
 
 async function start(page, device, mapId, bots) {
   await page.emulate(device);
-  await page.goto(URL, { waitUntil: "networkidle0" });
+  await page.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   await page.evaluate((m, b) => ((window.__perfMap = m), (window.__perfBots = b)), mapId, bots);
   await page.evaluate(() => window.__conquerraStore.getState().setLobby({ mapId: window.__perfMap, bots: window.__perfBots, fog: false }));
   const t0 = await page.evaluate(() => {

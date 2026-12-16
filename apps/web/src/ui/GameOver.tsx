@@ -119,10 +119,11 @@ export function GameOver() {
         <button className="primary big" onClick={playAgain}>
           Play again
         </button>
-        {/* Online (session 26): provably fair. The seed the dice came from, and the fingerprint shown before turn 1. */}
+        {/* Online (session 26): the seed the dice came from, and the fingerprint shown before turn 1. QA session 1a
+            (QA1-15): it proves the seed was fixed from the start, and says only that. */}
         {fair?.seed && (
           <p className="muted small fair-line">
-            Fair play: the dice came from the seed <code>{fair.seed}</code>. Its SHA-256 fingerprint, <code>{fair.seedHash}</code>, was fixed before turn 1, so nothing was changed along the way.
+            Fair play: the dice came from the seed <code>{fair.seed}</code>. Its SHA-256 fingerprint, <code>{fair.seedHash}</code>, was shown before turn 1, so the seed was fixed from the start.
           </p>
         )}
         {online && <WatchATurn last={view.turn} />}

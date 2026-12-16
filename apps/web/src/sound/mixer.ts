@@ -4,6 +4,7 @@ import { CUE_SPECS, type CueName } from "./cues";
 import { duck } from "./duck";
 import { busGains, useSound } from "./settings";
 import { unlockedAudio } from "./unlock";
+import { exposeHook, readHook } from "../debugHooks";
 
 /**
  * Plays the game's sounds (session 24). Sound effects on @pixi/sound v6 (MIT), loaded with the game screen: the
@@ -151,7 +152,7 @@ class Mixer {
     if (!verdict.play) return;
     const { file, speed } = pick(cue, seed);
     // (For the scripts: what played, and when.)
-    (window as unknown as { __conquerraSoundLog?: { cue: string; at: number; file: string }[] }).__conquerraSoundLog?.push({ cue, at: Math.round(now), file });
+    readHook<{ cue: string; at: number; file: string }[]>("__conquerraSoundLog")?.push({ cue, at: Math.round(now), file });
     const loaded = this.loaded.get(file);
     if (!loaded) return void this.load([file]);
     // Its place is taken now, not once it starts: several sounds in one frame must all count against the cap.
@@ -205,4 +206,4 @@ class Mixer {
 /** The one mixer. */
 export const mixer = new Mixer();
 // (For the scripts and the bench: how many sounds play, what was loaded.)
-if (typeof window !== "undefined") (window as unknown as { __conquerraMixer?: Mixer }).__conquerraMixer = mixer;
+exposeHook("__conquerraMixer", mixer);

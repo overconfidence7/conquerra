@@ -24,7 +24,7 @@ async function game(device) {
   const page = await (await browser.createBrowserContext()).newPage();
   page.on("pageerror", (e) => console.log("page error:", e.message));
   await page.emulate(device === "phone" ? PHONE : DESKTOP);
-  await page.goto(URL, { waitUntil: "networkidle0" });
+  await page.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   const log = {};
   log.beforeTap = await music(page);
   // A real tap on the lobby's title (not a button): phones allow sound after it.
@@ -64,7 +64,7 @@ for (const device of ["desktop", "phone"]) {
 // The sound bench.
 const bench = await (await browser.createBrowserContext()).newPage();
 await bench.setViewport({ width: 1280, height: 1000, deviceScaleFactor: 1 });
-await bench.goto(`${URL}?lab=sound`, { waitUntil: "networkidle0" });
+await bench.goto(`${URL}?debug&lab=sound`, { waitUntil: "networkidle0" });
 await sleep(800);
 await bench.screenshot({ path: join(out, "s24-bench.png") });
 await bench.screenshot({ path: join(out, "s24-bench-full.png"), fullPage: true });

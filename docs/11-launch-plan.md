@@ -9,7 +9,7 @@ A stranger can find the game, sign in, play against the bots for free, and buy i
 - **Nate's call (Oct 15): everything is free until a launch date.** The purchase code is built (session 37) behind a date switch, so nothing is gated before the day Nate picks; the lines below describe what the switch turns on.
 - **Free after the date:** single player against the bots on three maps (Embervale, The Shattered Isles, Wyrmland), every bot level, the tutorials, your council. Enough to know whether you like it.
 - **Bought (one time, $9.99, Nate's call):** every map, random maps, online tables (hosting and joining), long turns, notifications. A friend without the purchase can still **join** a bought player's table for their first three online games, then they're asked to buy.
-- **Not in 1.0:** ratings and matchmaking, spectators, replays by link, native apps, the player map builder (M6), 50-player tables (a stretch, §8).
+- **Not in 1.0:** ratings and matchmaking, spectators, replays by link, native apps, the player map builder (M6), 50-player tables (a stretch, §8), a downloadable record of every order, to replay the game yourself (QA1-15: today the fingerprint proves only that the seed was fixed before turn 1).
 
 ## 2. The order (sessions 30 to 37, one usage window each)
 
