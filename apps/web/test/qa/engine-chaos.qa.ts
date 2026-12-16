@@ -157,7 +157,14 @@ describe("A2. deep chains", () => {
           threw = `${(e as Error).name}: ${(e as Error).message}`.slice(0, 160);
         }
         const ms = performance.now() - t0;
-        console.log(`[A2] ${link} depth ${depth}: ${threw || "ok"} in ${ms.toFixed(0)} ms (JSON ${JSON.stringify(o).length} bytes)`);
+        // (QA session 1a: the log's own JSON.stringify overflows at 12,000 deep, after the engine has played the turn.)
+        let bytes = "too deep to measure";
+        try {
+          bytes = `${JSON.stringify(o).length} bytes`;
+        } catch {
+          /* the measurement, not the engine */
+        }
+        console.log(`[A2] ${link} depth ${depth}: ${threw || "ok"} in ${ms.toFixed(0)} ms (JSON ${bytes})`);
         expect(threw).toBe("");
       });
     }

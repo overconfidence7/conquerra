@@ -17,41 +17,41 @@ exists in the launch plan. Two cloud sessions do the code work; neither needs Na
 
 ## Where each finding goes
 
-| Finding | What | Home | Done when |
-| --- | --- | --- | --- |
-| QA1-23 | one junk order freezes a table | QA-1a part 1 | C6 passes in the main suite; a test for every order kind with each field missing; the alarm never throws |
-| QA1-24 | missing deal terms void everyone's turn | QA-1a part 1 | terms checked when offered; a throwing seat loses only its own orders, and is told |
-| QA1-01 | NaN gold, purse or troops from an order | QA-1a part 1 | A1 and C2 pass and live in the main suite; the three standard-fog checks unchanged |
-| QA1-02 | the repository is public | **Nate: stays public**; QA-1c part 1 takes his email and the account details out of the docs | no personal address or account id in tracked docs (`wrangler.jsonc` keeps the id) |
-| QA1-03 | big tables hit the 60-turn cap | **Nate: no hard limit online**; QA-1c part 2 (end by agreement, a safety cap once only bots are left) | room tests of the vote; single player and standard fog unchanged; game lengths with no cap measured |
-| QA1-04 | launch list untouched since Oct 26 | sessions 36 and 37 (as planned) | — |
-| QA1-05 | lookalike names and chat | QA-1a part 2 | C4 passes; a test with each trick character |
-| QA1-06 | no nesting limit on orders | QA-1a part 1 | a 6-deep chain is dropped; the page's deepest preset still works |
-| QA1-07 | raw error text to players | QA-1a part 2 | an unexpected error answers with the voice-guide line; the log keeps the real one |
-| QA1-08 | `$` in a name breaks the preview | QA-1a part 2 | a test with `$'`, `$&` and `` $` `` names |
-| QA1-09 | Settings off screen on ordinary phones | QA-1b part 1 | every top-bar button inside the screen at 320, 360, 384 and 412, in planning, replay and with purses |
-| QA1-10 | no security headers | QA-1b part 3 | headers in `_headers` and the Worker's HTML; Pixi's strict-page module so no `unsafe-eval`; zero CSP violations in a full headless game |
-| QA1-11 | dependency advisories | QA-1a part 3 | `pnpm audit` has no critical or high in packages we can update within their major |
-| QA1-12 | 2 players: seat 2 wins more | round 2 (2,000 games, two seeds), then a balance session if real | — |
-| QA1-13 | 12.4 MB first download | **Nate: download what's needed first**; QA-1c part 3 | first-visit MB before and after; offline still works for a map once played |
-| QA1-14 | cut emoji | QA-1a part 2 | names and chat cut by code point |
-| QA1-15 | the fair line overclaims | QA-1a part 4 (the words) | the line says what it proves; the full record download goes to the "later" list |
-| QA1-16 | debug hooks in the shipped page | QA-1a part 4 | hooks only with `?debug` or the labs build; the screenshot scripts pass `?debug` |
-| QA1-17 | odd settings accepted quietly | QA-1a part 2 | 400 for wrong types; the page never sends one (a test) |
-| QA1-18 | one join counter per address | session 36 (with sign-in, count failed lookups only) | — |
-| QA1-19 | key refetch on unknown key ids | session 36 (Access goes) | — |
-| QA1-20 | keyboard play and markup | QA-1b parts 1 and 2 | a turn played with the keyboard alone in headless Chrome; axe has no serious problems |
-| QA1-21 | turnReplay from turn 1 | later (replays by link) | — |
-| QA1-22 | (cleared: it was QA1-25) | — | — |
-| QA1-25 | first tap on Lock in lost over the report | QA-1b part 1 | one tap locks in from the report on a phone (headless test) |
-| QA1-26 | reload mid-replay skips that report | QA-1b part 1 | the unseen report opens after Continue |
-| G2 | delete my account, download my data | session 36 (add to its prompt) | — |
-| G3 | browser errors reach nobody | QA-1b part 4 | `/api/oops` logs a capped number of errors per page; a thrown test error shows in `wrangler dev`'s log |
-| G4 | admin view of reports | after 37 | — |
-| G5 | D1 backups never tried | a runbook line now (QA-1a part 4 writes it), a test restore at 36 | — |
-| G6 | saves only on the device | after 37 | — |
-| G7 | the turn cap isn't told to players | with QA1-03 | — |
-| G8 | no support line | 37's front page | — |
+| Finding | What | Home | Done when | Done |
+| --- | --- | --- | --- | --- |
+| QA1-23 | one junk order freezes a table | QA-1a part 1 | C6 passes in the main suite; a test for every order kind with each field missing; the alarm never throws | `d05fd70` |
+| QA1-24 | missing deal terms void everyone's turn | QA-1a part 1 | terms checked when offered; a throwing seat loses only its own orders, and is told | `d05fd70` |
+| QA1-01 | NaN gold, purse or troops from an order | QA-1a part 1 | A1 and C2 pass and live in the main suite; the three standard-fog checks unchanged | `d05fd70` |
+| QA1-02 | the repository is public | **Nate: stays public**; QA-1c part 1 takes his email and the account details out of the docs | no personal address or account id in tracked docs (`wrangler.jsonc` keeps the id) | |
+| QA1-03 | big tables hit the 60-turn cap | **Nate: no hard limit online**; QA-1c part 2 (end by agreement, a safety cap once only bots are left) | room tests of the vote; single player and standard fog unchanged; game lengths with no cap measured | |
+| QA1-04 | launch list untouched since Oct 26 | sessions 36 and 37 (as planned) | — | |
+| QA1-05 | lookalike names and chat | QA-1a part 2 | C4 passes; a test with each trick character | `a3a2f51` |
+| QA1-06 | no nesting limit on orders | QA-1a part 1 | a 6-deep chain is dropped; the page's deepest preset still works | `d05fd70` |
+| QA1-07 | raw error text to players | QA-1a part 2 | an unexpected error answers with the voice-guide line; the log keeps the real one | `a3a2f51` |
+| QA1-08 | `$` in a name breaks the preview | QA-1a part 2 | a test with `$'`, `$&` and `` $` `` names | `a3a2f51` |
+| QA1-09 | Settings off screen on ordinary phones | QA-1b part 1 | every top-bar button inside the screen at 320, 360, 384 and 412, in planning, replay and with purses | |
+| QA1-10 | no security headers | QA-1b part 3 | headers in `_headers` and the Worker's HTML; Pixi's strict-page module so no `unsafe-eval`; zero CSP violations in a full headless game | |
+| QA1-11 | dependency advisories | QA-1a part 3 | `pnpm audit` has no critical or high in packages we can update within their major | `8bdc13a` (10 left, each needs a new major) |
+| QA1-12 | 2 players: seat 2 wins more | round 2 (2,000 games, two seeds), then a balance session if real | — | |
+| QA1-13 | 12.4 MB first download | **Nate: download what's needed first**; QA-1c part 3 | first-visit MB before and after; offline still works for a map once played | |
+| QA1-14 | cut emoji | QA-1a part 2 | names and chat cut by code point | `a3a2f51` |
+| QA1-15 | the fair line overclaims | QA-1a part 4 (the words) | the line says what it proves; the full record download goes to the "later" list | `4873096` |
+| QA1-16 | debug hooks in the shipped page | QA-1a part 4 | hooks only with `?debug` or the labs build; the screenshot scripts pass `?debug` | `4873096` |
+| QA1-17 | odd settings accepted quietly | QA-1a part 2 | 400 for wrong types; the page never sends one (a test) | `a3a2f51` |
+| QA1-18 | one join counter per address | session 36 (with sign-in, count failed lookups only) | — | |
+| QA1-19 | key refetch on unknown key ids | session 36 (Access goes) | — | |
+| QA1-20 | keyboard play and markup | QA-1b parts 1 and 2 | a turn played with the keyboard alone in headless Chrome; axe has no serious problems | |
+| QA1-21 | turnReplay from turn 1 | later (replays by link) | — | |
+| QA1-22 | (cleared: it was QA1-25) | — | — | |
+| QA1-25 | first tap on Lock in lost over the report | QA-1b part 1 | one tap locks in from the report on a phone (headless test) | |
+| QA1-26 | reload mid-replay skips that report | QA-1b part 1 | the unseen report opens after Continue | |
+| G2 | delete my account, download my data | session 36 (add to its prompt) | — | |
+| G3 | browser errors reach nobody | QA-1b part 4 | `/api/oops` logs a capped number of errors per page; a thrown test error shows in `wrangler dev`'s log | |
+| G4 | admin view of reports | after 37 | — | |
+| G5 | D1 backups never tried | a runbook line now (QA-1a part 4 writes it), a test restore at 36 | — | `4873096` (the runbook line; the test restore waits for 36) |
+| G6 | saves only on the device | after 37 | — | |
+| G7 | the turn cap isn't told to players | with QA1-03 | — | |
+| G8 | no support line | 37's front page | — | |
 
 ## Nate's answers (Dec 15)
 1. The repo: **stay public**, and take his email and the account details out of the docs.
