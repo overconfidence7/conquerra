@@ -223,8 +223,10 @@ describe("the game room (session 26)", () => {
     await t.room.create({ gameId: "g10", settings, people: [nate], seed: "s10" });
     const stranger = await t.ask("p9", { type: "hello" });
     expect(stranger).toMatchObject({ ok: false, error: "You don't have a seat in this game." });
-    const junk = await t.ask("p1", { type: "lockIn", orders: [{ nope: 1 }] as unknown as Order[], turn: 1 });
-    expect(junk).toMatchObject({ ok: false });
+    // (QA session 1a: a junk order in a list is dropped by the cleaner and the rest lock in; something that isn't a list
+    // of orders at all is refused whole.)
+    const junk = await t.ask("p1", { type: "lockIn", orders: { nope: 1 } as unknown as Order[], turn: 1 });
+    expect(junk).toMatchObject({ ok: false, error: "Those orders couldn't be read." });
     const pause = await t.ask("p1", { type: "pause" } as unknown as RoomBody);
     // (Session 28: "pause" is the vote now; single player's plain pause, with no act, is still refused.)
     expect(pause).toMatchObject({ ok: false, error: "That can't be done with a pause." });

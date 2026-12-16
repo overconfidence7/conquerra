@@ -132,6 +132,50 @@ export function oathPenalty(rules: Rules, size: number): { fine: number; unrest:
   return { fine: Math.round(o.fineBase + o.finePerSize * size), unrest: Math.round(o.unrestPerSize * size) };
 }
 
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+const strs = (v: unknown): boolean => Array.isArray(v) && v.every((x) => typeof x === "string");
+
+/**
+ * QA session 1a: are these terms the right shape to be read at all (each field of the right type, whatever its value)?
+ * The values are `termsProblem`'s business; this only keeps junk from a page from crashing the engine.
+ */
+export function termsReadable(terms: unknown): terms is DealTerms {
+  if (!isObj(terms)) return false;
+  const opt = (v: unknown, t: string) => v === undefined || typeof v === t;
+  switch (terms.kind) {
+    case "truce": {
+      const s = terms.scope;
+      if (!isObj(s) || !opt(terms.until, "string")) return false;
+      if (s.kind === "all") return true;
+      if (s.kind === "province") return typeof s.province === "string";
+      return s.kind === "borders" && Array.isArray(s.borders) && s.borders.every((b) => strs(b) && (b as unknown[]).length === 2);
+    }
+    case "trade": {
+      const side = (x: unknown) => isObj(x) && opt(x.gold, "number") && opt(x.perTurn, "number") && (x.land === undefined || strs(x.land));
+      return side(terms.give) && side(terms.get) && opt(terms.turns, "number");
+    }
+    case "war":
+      return typeof terms.target === "string";
+    case "passage":
+      return true;
+  }
+  return false;
+}
+
+/** An offer whose ids, bond, note and terms are each of the right type (QA session 1a: see `termsReadable`). */
+export function offerReadable(o: unknown): o is Offer {
+  return (
+    isObj(o) &&
+    typeof o.id === "string" &&
+    typeof o.from === "string" &&
+    typeof o.to === "string" &&
+    (o.bond === "handshake" || o.bond === "binding") &&
+    (o.counterTo === undefined || typeof o.counterTo === "string") &&
+    (o.note === undefined || typeof o.note === "string") &&
+    termsReadable(o.terms)
+  );
+}
+
 const okTurns = (n: number, r: { minTurns: number; maxTurns: number }, max: number) => Number.isInteger(n) && n >= r.minTurns && n <= Math.min(r.maxTurns, max);
 const okGold = (n: number | undefined) => n === undefined || (Number.isInteger(n) && n >= 0);
 
@@ -141,6 +185,8 @@ const okGold = (n: number | undefined) => n === undefined || (Number.isInteger(n
  */
 export function termsProblem(rules: Rules, terms: DealTerms): DealProblem | null {
   const r = rules.diplomacy;
+  // (QA session 1a: terms from a page can be any shape at all; one that isn't readable is invalid, never a crash.)
+  if (!termsReadable(terms)) return "invalid";
   switch (terms.kind) {
     case "truce":
       if (!okTurns(terms.turns, r.truce, r.maxTurns)) return "invalid";
@@ -277,12 +323,13 @@ export function diplomacyStart(h: DiplomacyHost, seats: readonly PlayerId[], ord
     for (const o of list(pid)) {
       if (o.kind !== "break") continue;
       const d = s.deals.find((x) => x.id === o.deal);
-      if (d && isParty(d, pid) && d.bond === "handshake") breakDeal(h, d, pid, "renounced", undefined, o.note);
+      if (d && isParty(d, pid) && d.bond === "handshake") breakDeal(h, d, pid, "renounced", undefined, typeof o.note === "string" ? o.note : undefined);
     }
   const offers = new Map<string, Offer>();
   for (const pid of seats)
     for (const o of list(pid)) {
-      if (o.kind !== "propose" || o.offer.from !== pid || o.offer.to === pid || !living(s, pid) || !s.players.some((p) => p.id === o.offer.to)) continue;
+      // (QA session 1a: an offer that can't even be read, from a page that sent junk, is no offer at all.)
+      if (o.kind !== "propose" || !offerReadable(o.offer) || o.offer.from !== pid || o.offer.to === pid || !living(s, pid) || !s.players.some((p) => p.id === o.offer.to)) continue;
       const key = `${pid}|${o.offer.id}`;
       if (!offers.has(key)) offers.set(key, JSON.parse(JSON.stringify(o.offer)) as Offer);
     }

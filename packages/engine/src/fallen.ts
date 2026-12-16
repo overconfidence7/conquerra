@@ -137,8 +137,9 @@ export function playWorldEvents(h: WorldEventHost, orders: OrdersByPlayer) {
     if (p.eliminatedTurn === null) continue;
     left.set(p.id, p.influence);
     for (const o of (Array.isArray(orders[p.id]) ? orders[p.id]! : []) as Order[]) {
-      if (o.kind !== "worldEvent" || !WORLD_EVENT_KINDS.includes(o.event) || !h.idx.byId.has(o.target)) continue;
-      const pledge = Math.min(Math.max(0, Math.floor(o.influence)), left.get(p.id)!);
+      if (o.kind !== "worldEvent" || !WORLD_EVENT_KINDS.includes(o.event) || !h.idx.byId.has(o.target) || (o.across !== undefined && typeof o.across !== "string")) continue;
+      // (QA session 1a: influence that isn't a finite number, from a page that sent junk, pledges nothing.)
+      const pledge = typeof o.influence === "number" && Number.isFinite(o.influence) ? Math.min(Math.max(0, Math.floor(o.influence)), left.get(p.id)!) : 0;
       if (pledge <= 0) continue;
       left.set(p.id, left.get(p.id)! - pledge);
       const across = o.event === "storm" ? o.across : undefined;

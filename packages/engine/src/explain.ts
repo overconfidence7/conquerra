@@ -1,4 +1,5 @@
 import { terrainDefense } from "./combat";
+import { own } from "./clean";
 import { indexMap } from "./mapIndex";
 import { PRESETS } from "./presets";
 import type { FizzleCode, FizzleDetail, FizzledOrder, GameContext, GameEvent, PlayerId, PresetId, TerritoryId } from "./types";
@@ -32,7 +33,7 @@ export function describeFizzledOrder(o: FizzledOrder, n: PlaceNames): string {
     case "hire":
       return `hiring ${o.specialist ?? "a specialist"} at ${at(o.territory)}`;
     case "build":
-      return `${BUILDING[o.building] ?? "building"} at ${at(o.territory)}`;
+      return `${own(BUILDING, o.building) ?? "building"} at ${at(o.territory)}`;
     case "invest":
       return `culture raise at ${at(o.territory)}`;
     case "retreat":

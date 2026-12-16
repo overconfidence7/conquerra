@@ -267,7 +267,7 @@ export function commandLeaders(h: LeadersHost, p: PlayerState, list: readonly Or
     if (o.takeBack !== undefined && r.command?.kind === "report") r.command = null;
     if (typeof o.takeBack === "number" && o.takeBack > 0 && r.purse > 0) {
       const gold = Math.min(r.purse, Math.floor(o.takeBack));
-      if (gold <= 0) continue;
+      if (!Number.isFinite(gold) || gold <= 0) continue;
       r.purse -= gold;
       p.gold += gold;
       h.emit({ type: "purseTaken", player: p.id, leader: refOf(r), gold });
@@ -285,8 +285,11 @@ export function handBack(h: LeadersHost, p: PlayerState, list: readonly Order[])
     if (o.kind !== "budget" || !o.handBack) continue;
     const r = findLeader(p, { kind: o.role === "steward" ? "steward" : "leader", of: o.general });
     if (!r) continue;
-    const gold = Math.floor(r.purse - Math.max(0, o.handBack.keep));
-    if (gold <= 0) continue;
+    // (QA session 1a, QA1-01: a `keep` that isn't a finite number, from a page that sent junk, hands nothing back.)
+    const keep = o.handBack.keep;
+    if (typeof keep !== "number" || !Number.isFinite(keep)) continue;
+    const gold = Math.floor(r.purse - Math.max(0, keep));
+    if (!Number.isFinite(gold) || gold <= 0) continue;
     r.purse -= gold;
     p.gold += gold;
     h.emit({ type: "purseTaken", player: p.id, leader: refOf(r), gold, handout: true });

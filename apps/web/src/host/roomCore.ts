@@ -4,7 +4,7 @@ import { PEOPLE_HOUSES } from "../map/houses";
 
 /** Session 34: the most people at one table (up to 20 seats; the rest are bots). */
 export const MAX_PEOPLE = 10;
-import { LocalGame, PAUSES_EACH, PEOPLE_DEAL_TEXT, type PauseNews, type PersonSeat, type SeatLeft } from "./localGame";
+import { HELD_GROUND_TEXT, LocalGame, ORDERS_UNREADABLE, PAUSES_EACH, PEOPLE_DEAL_TEXT, type PauseNews, type PersonSeat, type SeatLeft } from "./localGame";
 import { cleanName } from "./names";
 import { TABLE_TEXT } from "./roomText";
 import { SAFETY_LIMITS, SAFETY_TEXT } from "./safetyText";
@@ -186,8 +186,8 @@ export const BOT_CHAT_TEXT = {
 /** Session 28: what a lock-in during a pause is told. */
 export const PAUSED_LOCK = "The game is paused. Your orders are kept: press Ready to go on.";
 
-/** The orders a page may send: at most this many, each an object with an id and a kind. */
-const MAX_ORDERS = 400;
+/** QA session 1a: an alarm that failed tries again this much later (ms). */
+const ALARM_RETRY_MS = 60_000;
 /** How long a seat's queue must be still before the room saves it (ms). */
 const QUEUE_SAVE_MS = 1500;
 
@@ -202,10 +202,6 @@ export { newSeed } from "./seed";
 /** Session 30: an offer as a chat line knows it (`ChatLine.offer`): its sender and id. */
 export const offerKey = (o: Pick<Offer, "from" | "id">) => `${o.from}:${o.id}`;
 
-/** A page's orders, checked for shape (the engine ignores orders that can't be carried out; this keeps out junk). */
-function ordersOk(orders: unknown): orders is Order[] {
-  return Array.isArray(orders) && orders.length <= MAX_ORDERS && orders.every((o) => !!o && typeof o === "object" && typeof (o as Order).id === "string" && typeof (o as Order).kind === "string");
-}
 
 export class RoomCore {
   private game: LocalGame | null = null;
@@ -537,6 +533,7 @@ export class RoomCore {
     const t0 = this.timer();
     this.game = new LocalGame(map, setup.settings, setup.seed, this.now, { table: { gameId: setup.gameId, people: setup.people }, autosave: this.autosave });
     this.game.blocks = (reader, from) => this.blockedSeat(reader, from);
+    this.game.log = (line) => this.io.log(`game ${this.meta?.gameId ?? "?"}: ${line}`);
     this.io.log(`game ${setup.gameId}: made on ${map.id} with ${setup.people.length} people, opening plans in ${(this.timer() - t0).toFixed(1)} ms`);
     await this.flush();
     this.afterChange();
@@ -796,6 +793,7 @@ export class RoomCore {
     this.meta = meta;
     this.game = LocalGame.restore(map, read.save, this.now, this.autosave);
     this.game.blocks = (reader, from) => this.blockedSeat(reader, from);
+    this.game.log = (line) => this.io.log(`game ${this.meta?.gameId ?? "?"}: ${line}`);
     // The clock again (session 27): if the alarm was lost (a restart between a turn and its alarm), a deadline that has
     // passed fires at once and the turn resolves as it would have.
     this.io.wakeAt(this.game.over ? null : this.game.alarmAt);
@@ -949,7 +947,8 @@ export class RoomCore {
           return;
         }
         case "saveOrders":
-          if (!ordersOk(req.orders) || typeof req.turn !== "number") return;
+          // (QA session 1a: every order through the engine's cleaner, in `saveOrders` itself; junk is dropped.)
+          if (typeof req.turn !== "number") return;
           if (!g.saveOrders(req.orders, req.turn, Array.isArray(req.paused) ? req.paused.filter((x) => typeof x === "string") : [], seat)) return;
           // Kept once the queue has been still for a moment (or at once: the tab is closing).
           if (this.queuedTimer) clearTimeout(this.queuedTimer);
@@ -957,17 +956,19 @@ export class RoomCore {
           else this.queuedTimer = setTimeout(() => this.saveNow(), QUEUE_SAVE_MS);
           return;
         case "lockIn": {
-          if (!ordersOk(req.orders) || typeof req.turn !== "number") throw new Error("Those orders couldn't be read.");
+          // (QA session 1a: the orders go through the engine's cleaner in `lockInFor` and `saveOrders`.)
+          const orders = g.cleanQueue(req.orders);
+          if (!orders || typeof req.turn !== "number") throw new Error(ORDERS_UNREADABLE);
           // Session 28: paused, orders are kept but not locked in (the page presses Ready instead).
           if (g.isPausedOnline) {
-            g.saveOrders(req.orders, req.turn, [], seat);
+            g.saveOrders(orders, req.turn, [], seat);
             throw new Error(PAUSED_LOCK);
           }
           if (req.turn !== g.turn) {
             this.reply(seat, { id: req.id, ok: true, update: this.withFair(g.update(null, 0, seat)) });
             return;
           }
-          const resolved = this.timed(() => g.lockInFor(seat, req.orders, req.turn));
+          const resolved = this.timed(() => g.lockInFor(seat, orders, req.turn));
           if (resolved) this.deliver(resolved, new Map([[seat, req.id]]));
           else {
             // Waiting on someone else: the answer comes when the turn resolves. Their lock-in is kept now.
@@ -1049,8 +1050,27 @@ export class RoomCore {
     }
   }
 
-  /** The alarm: if the clock has run out, the turn resolves with everyone's orders as they stand. */
+  /**
+   * The alarm: if the clock has run out, the turn resolves with everyone's orders as they stand.
+   * QA session 1a (QA1-23): it never throws (a Durable Object's alarm that throws is tried again and again): anything
+   * that goes wrong is logged, and the clock is set again so the table isn't left without one.
+   */
   async alarm(): Promise<void> {
+    try {
+      await this.alarmOnce();
+    } catch (e) {
+      this.io.log(`game ${this.meta?.gameId ?? "?"}: the alarm failed: ${e instanceof Error ? e.message : String(e)}`);
+      // Whatever it can still deliver: the game list, and the clock again (in a minute, not at once over and over).
+      try {
+        if (this.game) this.afterChange();
+      } catch (again) {
+        this.io.log(`game ${this.meta?.gameId ?? "?"}: and the game list couldn't be told: ${again instanceof Error ? again.message : String(again)}`);
+      }
+      if (this.game && !this.game.over) this.io.wakeAt(this.now() + ALARM_RETRY_MS);
+    }
+  }
+
+  private async alarmOnce(): Promise<void> {
     const g = await this.ensureLoaded();
     // (Session 34: a turn's offer notes and their endings go through the readers' blocks too.)
     await this.ensureBlocks();
@@ -1098,6 +1118,8 @@ export class RoomCore {
       const sent = id !== undefined ? this.reply(seat, { id, ok: true, update: u }) : this.reply(seat, { id: 0, ok: true, pushed: u });
       if (sent && u.report) this.markSeen(seat, u.report.turn);
     }
+    // QA session 1a: anyone whose orders the turn couldn't be played with is told it went ahead without them.
+    for (const seat of this.g.takeHeldGround()) this.reply(seat, { id: 0, ok: true, notice: HELD_GROUND_TEXT });
     if (this.game?.over) this.io.log(`game ${this.meta!.gameId}: over on turn ${this.game.turn}, seed revealed`);
     this.announceLeft();
     this.afterChange();

@@ -31,6 +31,8 @@ export {
   passageFor,
   scopeHas,
   termsProblem,
+  termsReadable,
+  offerReadable,
   tradeTotals,
   type DealBoard,
   type DiplomacyHost,
@@ -45,6 +47,7 @@ export { TurnVision, recordTurnSightings, sightingOf, applyLand, type VisionDelt
 export { checkMissions, drawFate, type FateHost } from "./fate";
 export { SPOILS_MARKS, setsIn, withoutSet, homeOf, laurelLand, autoSpoils, turnInSpoils, spoilsEndOfTurn, type SpoilsHost } from "./spoils";
 export { PRESETS, expandPreset, type PresetInfo } from "./presets";
+export { cleanOrder, cleanOrders, cleanOffer, cleanInstruction, own, MAX_ORDERS, MAX_NESTING, type CleanContext } from "./clean";
 export { expectBattle, rollLosses, healerReduction, cultureDefense, wallDefense, terrainDefense, bannerBonus, type BattleExpectation, type BattleInput } from "./combat";
 export { SHARES, amountLabel, fewestToTake, isShare, recruitCount, recruitLabel, troopsFor, type RecruitAmount, type Share, type TroopAmount } from "./amounts";
 export { previewAttack, recruitSitesIn, isRecruitSiteIn, type AttackPlan } from "./preview";

@@ -24,6 +24,9 @@ import {
 import { defaultRules, marshalData, type MapDef, type PersonalityId } from "@conquerra/content";
 import { LAYOUT_VERSION } from "@conquerra/content/bigTables";
 import {
+  cleanInstruction,
+  cleanOffer,
+  cleanOrders,
   createGame,
   LEADER_STYLES,
   STEWARD_STYLES,
@@ -47,6 +50,7 @@ import {
   type PlayerView,
   type ReplayEvent,
   type SaveFile,
+  type CleanContext,
 } from "@conquerra/engine";
 import { buildTimeline } from "../replay/timeline";
 import { chronicleOf } from "../logic/chronicleKeep";
@@ -238,6 +242,13 @@ export const PAUSE_TEXT = {
   noVote: "There's no pause to answer.",
   notPaused: "The game isn't paused.",
 } as const;
+
+/**
+ * QA session 1a (QA1-23): told to a person whose orders made the turn fail to play (the room found whose by trying each
+ * person's alone): the turn was played without them.
+ */
+export const ORDERS_UNREADABLE = "Those orders couldn't be read.";
+export const HELD_GROUND_TEXT = "Your orders this turn couldn't be played, so your House held its ground.";
 
 /** Session 28: at most this many offers from one person to another in one turn (counters aside). */
 export const OFFERS_PER_PERSON = 3;
@@ -515,8 +526,11 @@ export class LocalGame {
     for (const person of this.people.values()) {
       const d = host.people?.[person.id];
       const queued = d ? d.queued : person.id === HUMAN_ID ? host.queued : undefined;
-      if (queued && queued.turn === this.state.turn && Array.isArray(queued.orders) && !this.state.winner && !this.isOut(person.id)) {
-        person.saved = queued.orders;
+      // (QA session 1a: through the cleaner too, so a queue a room saved before it had one can't stop the game.)
+      const clean = queued && queued.turn === this.state.turn ? this.cleanQueue(queued.orders) : null;
+      if (queued && clean && !this.state.winner && !this.isOut(person.id)) {
+        queued.orders = clean;
+        person.saved = clean;
         person.savedPaused = Array.isArray(queued.paused) ? queued.paused : [];
         person.restored = { orders: queued.orders, paused: person.savedPaused };
         if (d) {
@@ -545,6 +559,41 @@ export class LocalGame {
     return p;
   }
 
+  // ---------- QA session 1a: what comes in from a page ----------
+
+  /** What a page's orders are checked against: this map and rules, and the seats in this game. */
+  private cleanContext(): CleanContext {
+    return { ...this.ctx, players: this.state.players.map((p) => p.id) };
+  }
+
+  /**
+   * A page's queue through the engine's order cleaner (`cleanOrders`): each order rebuilt from its own fields and
+   * checked, the ones that fail dropped. Null if it isn't a list of orders at all (or is over the 400 cap).
+   */
+  cleanQueue(orders: unknown): Order[] | null {
+    return cleanOrders(orders, this.cleanContext())?.orders ?? null;
+  }
+
+  /** The Leaders panel's planning request: commands checked like an order's, purses whole and not negative. */
+  private cleanPlan(instructions: unknown, purses: unknown): { instructions: Record<string, Instruction | null>; purses?: Record<string, number> } {
+    const ctx = this.cleanContext();
+    const seats = new Set(ctx.players);
+    const keyOk = (k: string) => {
+      const m = /^(leader|steward):(.{1,64})$/.exec(k);
+      return !!m && seats.has(m[2]!);
+    };
+    const entries = (v: unknown) => (typeof v === "object" && v !== null && !Array.isArray(v) ? Object.entries(v).filter(([k]) => keyOk(k)).slice(0, 64) : []);
+    const commands: Record<string, Instruction | null> = {};
+    for (const [k, v] of entries(instructions)) {
+      const i = cleanInstruction(v, ctx);
+      if (i !== undefined) commands[k] = i;
+    }
+    if (purses === undefined || purses === null) return { instructions: commands };
+    const gold: Record<string, number> = {};
+    for (const [k, v] of entries(purses)) if (typeof v === "number" && Number.isFinite(v) && v >= 0) gold[k] = Math.min(v, 1e9);
+    return { instructions: commands, purses: gold };
+  }
+
   /**
    * A new turn's planning starts: start the countdown (after `replayMs` of replay plus a moment for the report; online,
    * the longest replay at the table plus 10 s), and save the game (Continue, or the room's storage, picks it up).
@@ -553,6 +602,8 @@ export class LocalGame {
     // The bots talk first (offers between them answered at once; offers to people wait for them), then each person's
     // generals plan.
     if (this.talk.turn !== this.state.turn) this.botTalks();
+    // (QA session 1a: last turn's queues are over: nobody's leaders plan from them, whatever was in them.)
+    for (const p of this.people.values()) p.saved = [];
     for (const p of this.people.values()) {
       // Their generals' orders go in even if they never touch the turn.
       p.saved = this.generalOrders({}, undefined, p.id);
@@ -570,7 +621,7 @@ export class LocalGame {
     this.deadline = this.opensAt !== null ? this.opensAt + (nobody ? 0 : this.turnMs!) : null;
     // (Single player's autosave goes when the game ends; an online room keeps its game to the end, session 27: a room
     // that wakes after a deploy must find the game over, not the turn before it.)
-    if (autosave && (!this.state.winner || this.online)) this.autosave?.(this.snapshot());
+    if (autosave && !this.trying && (!this.state.winner || this.online)) this.autosave?.(this.snapshot());
   }
 
   /** The current turn's clock, for the page's countdown (with the time left while paused). */
@@ -824,10 +875,12 @@ export class LocalGame {
    * Null if it went, else the sentence saying why not. Nothing is answered for anyone: the other person answers in
    * their own planning window, or the offer lapses when they lock in.
    */
-  offerToPerson(raw: Offer, from: PlayerId): string | null {
-    const to = raw?.to;
-    if (!raw || typeof raw !== "object" || raw.from !== from || to === from || !this.dealing(from) || !this.people.has(to) || !this.dealing(to) || typeof raw.id !== "string" || !raw.terms || typeof raw.terms !== "object") return PEOPLE_DEAL_TEXT.cant;
-    if (raw.bond !== "handshake" && raw.bond !== "binding") return PEOPLE_DEAL_TEXT.cant;
+  offerToPerson(sent: Offer, from: PlayerId): string | null {
+    // (QA session 1a, QA1-24: rebuilt from its own fields and every one checked, terms too, before it's kept.)
+    const raw = cleanOffer(sent, this.cleanContext());
+    if (!raw) return PEOPLE_DEAL_TEXT.cant;
+    const to = raw.to;
+    if (raw.from !== from || to === from || !this.dealing(from) || !this.people.has(to) || !this.dealing(to)) return PEOPLE_DEAL_TEXT.cant;
     if (termsProblem(this.ctx.rules, raw.terms)) return PEOPLE_DEAL_TEXT.cant;
     if (this.person(from).locked) return PEOPLE_DEAL_TEXT.youLocked;
     const note = typeof raw.note === "string" && raw.note.trim() ? raw.note.trim().slice(0, NOTE_MAX) : undefined;
@@ -913,7 +966,7 @@ export class LocalGame {
     const out: Record<PlayerId, Order[]> = Object.fromEntries(Object.entries(orders).map(([id, o]) => [id, [...o]]));
     if (!this.online) return out;
     const people = new Set(this.peopleIds);
-    for (const id of Object.keys(out)) out[id] = out[id]!.filter((o) => !(o.kind === "propose" && people.has(o.offer.to)) && !(o.kind === "answer" && people.has(o.from)));
+    for (const id of Object.keys(out)) out[id] = out[id]!.filter((o) => !(o.kind === "propose" && people.has(o.offer?.to)) && !(o.kind === "answer" && people.has(o.from)));
     const add = (p: PlayerId, o: Order) => void out[p]?.push(o);
     for (const r of this.between) {
       const { offer, counter } = r;
@@ -936,9 +989,11 @@ export class LocalGame {
    * A person offers a bot a deal: it answers at once, from its own view, with its reason (and maybe a counteroffer).
    * Its answer is kept as its order for this turn; the offer goes in with the person's orders (the page adds it).
    */
-  propose(offer: Offer, from: PlayerId = HUMAN_ID): Answer {
-    const bot = this.state.players.find((p) => p.id === offer.to);
-    if (offer.from !== from || !this.playing(from) || !bot || this.playing(bot.id) || bot.eliminatedTurn !== null || this.state.winner || this.isOut(from) || !this.state.settings.diplomacy)
+  propose(sent: Offer, from: PlayerId = HUMAN_ID): Answer {
+    // (QA session 1a: a page's offer, rebuilt and checked first.)
+    const offer = cleanOffer(sent, this.cleanContext());
+    const bot = offer && this.state.players.find((p) => p.id === offer.to);
+    if (!offer || offer.from !== from || !this.playing(from) || !bot || this.playing(bot.id) || bot.eliminatedTurn !== null || this.state.winner || this.isOut(from) || !this.state.settings.diplomacy)
       return { accept: false, reason: "That offer can't be made." };
     const view = withAgreed(viewFor(this.ctx, this.state, bot.id), this.agreed());
     const answer = judgeBy(this.ctx, this.diplomatOf(bot.id), view, offer, this.lastTurn.get(bot.id));
@@ -961,8 +1016,10 @@ export class LocalGame {
   }
 
   /** Your leaders' orders, and what each is up to this turn (a line for the Leaders panel). */
-  leaderOrders(instructions: Record<string, Instruction | null> = {}, purses?: Record<string, number>, id: PlayerId = HUMAN_ID): { orders: Order[]; notes: Record<string, LeaderNote> } {
+  leaderOrders(sentInstructions: Record<string, Instruction | null> = {}, sentPurses?: Record<string, number>, id: PlayerId = HUMAN_ID): { orders: Order[]; notes: Record<string, LeaderNote> } {
     const p = this.person(id);
+    // (QA session 1a: what a page asks its leaders to plan with is checked like its orders.)
+    const { instructions, purses } = this.cleanPlan(sentInstructions, sentPurses);
     // (Session 32: no leaders planning, no notes either: a knocked-out person was sent last turn's notes.)
     if (this.state.winner || this.isOut(id) || p.left) return { orders: [], notes: (p.leaderNotes = {}) };
     // Your leaders plan knowing the deals you've agreed this turn (they start before any move).
@@ -1001,8 +1058,119 @@ export class LocalGame {
   /**
    * Resolve one turn with each person's orders (null: nobody at the table orders anything, as when the bots play on
    * to the end) and return each person's report of it.
+   *
+   * QA session 1a (QA1-23): a turn that can't be played (resolving it, or planning the next, throws) never stops the
+   * table. Everything is put back as it was, each person's orders are tried alone to find whose stop it, and the turn
+   * is played without just those (each of them is told: `takeHeldGround`). Only if it still can't be played with
+   * nobody's orders at all does the error go on.
    */
   private play(peopleOrders: Record<PlayerId, Order[]> | null, beforeNextTurn?: () => void): Map<PlayerId, TurnReport> {
+    const cp = this.checkpoint();
+    try {
+      return this.playOnce(peopleOrders, beforeNextTurn);
+    } catch (e) {
+      this.rollback(cp);
+      this.log(`turn ${this.state.turn} couldn't be played as ordered: ${errorText(e)}`);
+      if (!peopleOrders) throw e;
+      const ids = Object.keys(peopleOrders);
+      const alone = (id: PlayerId) => Object.fromEntries(ids.map((x) => [x, x === id ? peopleOrders[x]! : []]));
+      const seats = ids.filter((id) => peopleOrders[id]!.length > 0);
+      const blocked = seats.filter((id) => !this.trial(alone(id), beforeNextTurn));
+      // (Nobody's alone: it's how they meet. Then nobody's orders go in, as before session 1a.)
+      const drop = new Set(blocked.length ? blocked : seats);
+      const without = (gone: Set<PlayerId>) => Object.fromEntries(ids.map((x) => [x, gone.has(x) ? [] : peopleOrders[x]!]));
+      let reports: Map<PlayerId, TurnReport>;
+      try {
+        reports = this.playOnce(without(drop), beforeNextTurn);
+      } catch {
+        this.rollback(cp);
+        seats.forEach((x) => drop.add(x));
+        try {
+          reports = this.playOnce(without(drop), beforeNextTurn);
+        } catch (again) {
+          // (Not the people's orders at all: the game stays exactly as it was, and the error goes on.)
+          this.rollback(cp);
+          throw again;
+        }
+      }
+      this.log(`turn ${cp.state.turn} played without the orders of ${[...drop].join(", ")}`);
+      this.ranNow = this.ranNow.filter((x) => !drop.has(x));
+      for (const id of drop) if (!this.heldGround.includes(id)) this.heldGround.push(id);
+      return reports;
+    }
+  }
+
+  /** People whose orders a turn was played without (QA session 1a); the room tells each of them, once. */
+  private heldGround: PlayerId[] = [];
+  takeHeldGround(): PlayerId[] {
+    const out = this.heldGround;
+    this.heldGround = [];
+    return out;
+  }
+
+  /** Where the room's log lines go (the room sets it; single player says nothing). */
+  log: (line: string) => void = () => {};
+
+  /** Does the turn play with these orders? Tried on the game as it stands, then everything is put back. */
+  private trial(peopleOrders: Record<PlayerId, Order[]>, beforeNextTurn?: () => void): boolean {
+    const cp = this.checkpoint();
+    this.trying = true;
+    try {
+      this.playOnce(peopleOrders, beforeNextTurn);
+      return true;
+    } catch {
+      return false;
+    } finally {
+      this.rollback(cp);
+      this.trying = false;
+    }
+  }
+
+  /** A trial run is going on: nothing is saved. */
+  private trying = false;
+
+  /** Everything a turn's play changes, so a turn that throws can be put back as if it never started. */
+  private checkpoint() {
+    return {
+      state: this.state,
+      lastTurn: this.lastTurn,
+      talk: { ...this.talk, ...(this.talk.between ? { between: this.talk.between.map((r) => ({ ...r })) } : {}) },
+      talkChanged: new Set(this.talkChanged),
+      ranNow: [...this.ranNow],
+      pauseState: this.pauseState,
+      cloudLifted: this.cloudLifted,
+      history: this.history?.turns.length ?? 0,
+      clock: { deadline: this.deadline, opensAt: this.opensAt, pausedLeft: this.pausedLeft },
+      leftNow: this.leftNow.length,
+      people: [...this.people.values()].map((p) => ({ p, copy: { ...p }, chronicle: p.chronicle.length })),
+      seats: new Map(this.seats),
+      memories: [...this.seats].flatMap(([id, seat]) => (seat.level === "marshal" ? [{ id, bot: seat.bot as MarshalBot, memory: (seat.bot as MarshalBot).memoryOf(this.state.gameId, id) }] : [])),
+    };
+  }
+
+  private rollback(cp: ReturnType<LocalGame["checkpoint"]>) {
+    this.state = cp.state;
+    this.lastTurn = cp.lastTurn;
+    this.talk = cp.talk;
+    this.talkChanged = cp.talkChanged;
+    this.ranNow = cp.ranNow;
+    this.pauseState = cp.pauseState;
+    this.cloudLifted = cp.cloudLifted;
+    if (this.history) this.history.turns.length = cp.history;
+    ({ deadline: this.deadline, opensAt: this.opensAt, pausedLeft: this.pausedLeft } = cp.clock);
+    this.leftNow.length = cp.leftNow;
+    for (const { p, copy, chronicle } of cp.people) {
+      Object.assign(p, copy);
+      p.chronicle.length = chronicle;
+    }
+    this.seats = cp.seats;
+    for (const m of cp.memories) m.bot.restore(this.state.gameId, m.id, m.memory ?? freshMemory());
+  }
+
+  /** One try at the turn (see `play`). */
+  private playOnce(sent: Record<PlayerId, Order[]> | null, beforeNextTurn?: () => void): Map<PlayerId, TurnReport> {
+    // (Online, the people's deals as the room relayed them stand in for their own propose and answer orders.)
+    const peopleOrders = sent ? this.withPeopleDeals(sent) : null;
     const before = this.state;
     // Their leaders take this turn in (what they remember for next turn's plans).
     for (const p of this.people.values())
@@ -1072,9 +1240,11 @@ export class LocalGame {
   }
 
   /** Lock in your orders for `turn`. If that turn has already been locked in (the timer beat you to it), nothing changes. */
-  lockIn(humanOrders: Order[], turn: number = this.state.turn): HostUpdate {
+  lockIn(sent: Order[], turn: number = this.state.turn): HostUpdate {
     if (this.state.winner) throw new Error("The game is over");
     if (this.isOut(HUMAN_ID)) throw new Error("You've been knocked out");
+    const humanOrders = this.cleanQueue(sent);
+    if (!humanOrders) throw new Error(ORDERS_UNREADABLE);
     if (turn !== this.state.turn) return this.update();
     return this.update(this.play({ [HUMAN_ID]: humanOrders }).get(HUMAN_ID)!);
   }
@@ -1084,11 +1254,13 @@ export class LocalGame {
    * a turn ends early when everyone has locked in). Returns each person's update if it resolved, or null if the table
    * is still waiting on someone (or the turn has already moved on).
    */
-  lockInFor(id: PlayerId, orders: Order[], turn: number): Map<PlayerId, HostUpdate> | null {
+  lockInFor(id: PlayerId, sent: Order[], turn: number): Map<PlayerId, HostUpdate> | null {
     const p = this.person(id);
     if (this.state.winner) throw new Error("The game is over");
     if (this.isOut(id)) throw new Error("You've been knocked out");
     if (p.left) throw new Error(SEAT_LEFT_TEXT);
+    const orders = this.cleanQueue(sent);
+    if (!orders) throw new Error(ORDERS_UNREADABLE);
     if (turn !== this.state.turn) return null;
     p.saved = orders;
     p.touched = true;
@@ -1137,25 +1309,23 @@ export class LocalGame {
         const view = viewFor(this.ctx, this.state, p.id);
         // Their own commands and budgets, kept from the first missed turn in a row (they come back with the person).
         p.own ??= ownLeaders(view);
-        const run = leadersRunHouse(this.ctx, withAgreed(view, this.agreed()), p.leaderMemory, last);
-        orders[p.id] = run.orders;
-        this.ranNow.push(p.id);
+        // (QA session 1a: if their leaders can't plan, the House holds still rather than the table stopping.)
+        try {
+          orders[p.id] = leadersRunHouse(this.ctx, withAgreed(view, this.agreed()), p.leaderMemory, last).orders;
+          this.ranNow.push(p.id);
+        } catch (e) {
+          this.log(`leaders couldn't run ${p.id}'s House: ${errorText(e)}`);
+          orders[p.id] = [];
+        }
       } else orders[p.id] = [];
     }
     const locked = new Set(this.peopleIds.filter((id) => this.person(id).locked));
     // Someone who played this turn themselves sent their own commands back with it (or chose new ones).
     for (const p of this.people.values()) if (p.locked || p.touched) p.own = null;
-    let reports: Map<PlayerId, TurnReport>;
     // (The Marshal takes over between this turn's resolution and the next turn's planning.)
     const handOver = () => takeOver.forEach((id) => this.handOver(id, "taken"));
-    try {
-      reports = this.play(this.withPeopleDeals(orders), handOver);
-    } catch {
-      // Orders from a page that the engine couldn't carry out: the turn resolves without the people's orders rather
-      // than stopping the game for everyone.
-      this.ranNow = [];
-      reports = this.play(Object.fromEntries(Object.keys(orders).map((id) => [id, [] as Order[]])), handOver);
-    }
+    // (QA session 1a: if the turn can't be played, `play` finds whose orders stop it and plays it without them.)
+    const reports = this.play(orders, handOver);
     return new Map(this.peopleIds.map((id) => [id, { ...this.update(reports.get(id)!, 0, id), ...(auto && !locked.has(id) ? { autoLocked: true } : {}) }]));
   }
 
@@ -1163,11 +1333,13 @@ export class LocalGame {
    * The page's latest orders for this turn; these lock in if time runs out, and Continue puts them back. Returns
    * whether they were for this turn (so the host knows to save them).
    */
-  saveOrders(orders: Order[], turn: number, paused: PlayerId[] = [], id: PlayerId = HUMAN_ID): boolean {
+  saveOrders(sent: Order[], turn: number, paused: PlayerId[] = [], id: PlayerId = HUMAN_ID): boolean {
     const p = this.person(id);
     if (turn !== this.state.turn || this.state.winner || this.isOut(id) || p.locked || p.left) return false;
+    const orders = this.cleanQueue(sent);
+    if (!orders) return false;
     p.saved = orders;
-    p.savedPaused = paused;
+    p.savedPaused = Array.isArray(paused) ? paused.filter((x) => typeof x === "string").slice(0, 64) : [];
     p.touched = true;
     return true;
   }
@@ -1373,7 +1545,7 @@ export class LocalGame {
   watchNext(orders: Order[] = []): HostUpdate {
     if (this.state.winner) throw new Error("The game is over");
     if (!this.isOut(HUMAN_ID)) throw new Error("You're still in the game");
-    return this.update(this.play({ [HUMAN_ID]: orders.filter((o) => o.kind === "worldEvent") }).get(HUMAN_ID)!);
+    return this.update(this.play({ [HUMAN_ID]: (this.cleanQueue(orders) ?? []).filter((o) => o.kind === "worldEvent") }).get(HUMAN_ID)!);
   }
 
   /**
@@ -1443,4 +1615,9 @@ function personFrom(id: PlayerId, d: PersonData): Person {
   if (typeof d.missed === "number") p.missed = d.missed;
   if (d.left) p.left = d.left;
   return p;
+}
+
+/** An error's message, for a log line. */
+function errorText(e: unknown): string {
+  return e instanceof Error ? e.message : String(e);
 }

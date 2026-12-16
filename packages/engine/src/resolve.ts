@@ -1,4 +1,5 @@
-import type { BorderType, SpecialistType } from "@conquerra/content";
+import { SPECIALIST_TYPES, type BorderType, type SpecialistType } from "@conquerra/content";
+import { own } from "./clean";
 import { fewestToTake, recruitCount, troopsFor } from "./amounts";
 import { expectBattle, rollLosses, type BattleExpectation } from "./combat";
 import { canRecruitAt, cultureKept, cultureProtection, incomeFor, investCost, provinceCulture, scoreFor, specialistUnlocked } from "./economy";
@@ -44,6 +45,8 @@ export type TurnObserver = (e: StepEvent, live: Readonly<GameState>) => void;
 
 const MAX_FALLBACK_DEPTH = 5;
 const MAX_CHAIN_DEPTH = 5;
+/** "not" conditions nested deeper than this count as false (a page's are refused at 3: `cleanOrder`). */
+const MAX_NOT_DEPTH = 8;
 
 type MoveOrder = Extract<OrderBody, { kind: "move" }>;
 
@@ -145,7 +148,7 @@ class Turn {
     return p;
   }
   terr(id: TerritoryId): TerritoryState | undefined {
-    return this.s.territories[id];
+    return own(this.s.territories, id);
   }
   alive(id: PlayerId) {
     return this.player(id).eliminatedTurn === null;
@@ -197,7 +200,9 @@ class Turn {
   }
 
   // ---------- conditions ----------
-  check(pid: PlayerId, c: Condition, order: Order): boolean {
+  check(pid: PlayerId, c: Condition, order: Order, depth = 0): boolean {
+    // (QA session 1a: a condition from a page that isn't one at all, or "not" nested past reason, is false.)
+    if (typeof c !== "object" || c === null || depth > MAX_NOT_DEPTH) return false;
     // No peeking through fog: a condition about a territory you can't see counts as false.
     if ("territory" in c && !this.sees(pid, c.territory)) return false;
     const terr = (id: TerritoryId) => this.terr(id);
@@ -232,13 +237,14 @@ class Turn {
       case "attackedThisTurn":
         return this.attacked.has(c.territory);
       case "not":
-        return !this.check(pid, c.condition, order);
+        return !this.check(pid, c.condition, order, depth + 1);
     }
   }
 
   /** The live facts behind a failed condition, for the turn report ("Ashfell held 14 troops"). */
-  conditionDetail(pid: PlayerId, c: Condition, order: Order, negated = false): FizzleDetail {
-    if (c.kind === "not") return this.conditionDetail(pid, c.condition, order, !negated);
+  conditionDetail(pid: PlayerId, c: Condition, order: Order, negated = false, depth = 0): FizzleDetail {
+    if (typeof c !== "object" || c === null) return {};
+    if (c.kind === "not") return depth > MAX_NOT_DEPTH ? {} : this.conditionDetail(pid, c.condition, order, !negated, depth + 1);
     const d: FizzleDetail = { condition: c.kind, ...(negated ? { negated } : {}) };
     if ("territory" in c) {
       d.territory = c.territory;
@@ -298,7 +304,7 @@ class Turn {
     }
     this.lastCapture = null;
     this.author = order.general;
-    const failed = (order.conditions ?? []).find((c) => !this.check(pid, c, order));
+    const failed = (Array.isArray(order.conditions) ? order.conditions : []).find((c) => !this.check(pid, c, order));
     const reason = failed ? fz("condition", this.conditionDetail(pid, failed, order)) : this.apply(pid, order);
     if (reason === null) {
       const chainDepth = (q.chainDepth ?? 0) + 1;
@@ -360,7 +366,8 @@ class Turn {
         if (this.terr(o.territory)?.owner !== pid) return fz("notHeld", { territory: o.territory });
         if (!this.canHireAt(p, o.territory)) return fz("hireSite", { territory: o.territory });
         const t = this.terr(o.territory)!;
-        const def = rules.specialists[o.specialist];
+        // (Looked up only among the specialists themselves: never `maxPerArmy` or one of JavaScript's own names.)
+        const def = (SPECIALIST_TYPES as readonly string[]).includes(o.specialist) ? rules.specialists[o.specialist] : undefined;
         if (!def) return fz("invalid");
         if (t.specialists.length >= rules.specialists.maxPerArmy) return fz("armyFull", { territory: o.territory });
         if (t.troops < 1) return fz("noTroopsForSpecialist", { territory: o.territory });
@@ -377,7 +384,7 @@ class Turn {
         const t = this.terr(o.territory);
         if (!t || t.owner !== pid) return fz("notHeld", { territory: o.territory });
         if (t.building || t.construction) return fz("hasBuilding", { territory: o.territory });
-        const def = rules.buildings[o.building];
+        const def = own(rules.buildings, o.building);
         if (!def) return fz("invalid");
         if (w.gold < def.cost) return fz("notEnoughGold", { gold: w.gold, cost: def.cost });
         w.spend(def.cost);

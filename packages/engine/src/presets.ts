@@ -16,15 +16,24 @@ export const PRESETS: readonly PresetInfo[] = [
   { id: "reinforceIfHit", name: "Reinforce if hit", description: "Send these troops only if the destination was attacked earlier this turn." },
 ];
 
+/** Deeper than the engine ever plays an order's fallbacks and follow-ups together (5 + 6 x 5 = 35 links). */
+const MAX_EXPAND_DEPTH = 40;
+
 /**
  * Turn a preset into plain conditions, fallbacks and follow-ups. Applied by the engine when the turn starts,
  * so clients only need to send the preset's name. Presets on order types they don't fit are ignored.
  * Fallbacks and follow-ups are expanded too.
  */
-export function expandPreset(order: Order): Order {
+export function expandPreset(order: Order, depth = 0): Order {
   const o: Order = { ...order };
-  if (o.fallback) o.fallback = expandPreset(o.fallback);
-  if (o.then) o.then = expandPreset(o.then);
+  // QA session 1a (QA1-06): a chain nested deeper than any the engine plays (5 fallbacks at each of 5 follow-ups) is
+  // cut there, so a page can't make the engine walk thousands of levels. Pages are refused at 5 (`cleanOrder`).
+  if (depth >= MAX_EXPAND_DEPTH) {
+    delete o.fallback;
+    delete o.then;
+  }
+  if (o.fallback) o.fallback = expandPreset(o.fallback, depth + 1);
+  if (o.then) o.then = expandPreset(o.then, depth + 1);
   const p = o.preset;
   if (!p) return o;
   const add = (...c: Condition[]) => (o.conditions = [...(o.conditions ?? []), ...c]);

@@ -1,7 +1,7 @@
 import type { MapDef } from "@conquerra/content";
 import type { Answer } from "@conquerra/bots";
 import { readSave, type Instruction, type Offer, type Order, type PlayerId, type SaveFile } from "@conquerra/engine";
-import { LocalGame } from "./localGame";
+import { HELD_GROUND_TEXT, LocalGame } from "./localGame";
 import type { HostStart, HostUpdate, LeaderOrders, LobbySettings, LoadSource } from "./protocol";
 import { saveErrorFor, type SaveStore, type SlotId, type SlotInfo } from "./saves";
 import { SCENARIO_FILE_PROBLEM } from "../tutorials/goal";
@@ -53,6 +53,8 @@ export class HostCore {
     if (this.queuedTimer) clearTimeout(this.queuedTimer);
     this.queuedTimer = null;
     if (this.game?.over && !this.lesson) this.writing = this.writing.then(() => this.store.remove("auto").catch(() => undefined));
+    // (QA session 1a: the turn couldn't be played with your orders, so it was played without them.)
+    if (this.game?.takeHeldGround().length) this.notice(HELD_GROUND_TEXT);
     return u;
   }
 

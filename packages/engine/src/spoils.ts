@@ -1,4 +1,5 @@
 import type { MapIndex } from "./mapIndex";
+import { own } from "./clean";
 import { Rng } from "./rng";
 import type { BuildingType } from "@conquerra/content";
 import type { FizzleCode, GameContext, GameEvent, GameState, LandChange, PlayerId, SpoilsMark, SpoilsSet, TerritoryId } from "./types";
@@ -131,7 +132,7 @@ export function turnInSpoils(h: SpoilsHost, pid: PlayerId, set: SpoilsSet, terri
       if (!t || t.owner !== pid) return { code: "notHeld", territory };
       if (t.building || t.construction) return { code: "hasBuilding", territory };
     }
-    if (!ctx.rules.buildings[building]) return { code: "invalid" };
+    if (!own(ctx.rules.buildings, building)) return { code: "invalid" };
     spread = spreadTroops(idx, terr, pid, cfg.mixed.troops, home);
     if (spot) {
       s.territories[spot]!.building = building;
