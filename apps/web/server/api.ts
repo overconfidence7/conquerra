@@ -1,4 +1,5 @@
 import { withSecurityHeaders } from "./securityHeaders";
+import { oops } from "./oops";
 import type { NewOnlineGame, OnlineGameInfo } from "../src/host/protocol";
 import { newSeed } from "../src/host/seed";
 import { AccessCache, accessKeys, verifyAccess, type SignedIn } from "./access";
@@ -331,6 +332,8 @@ export const worker = {
     const user = await userFor(env, who);
     const path = url.pathname.replace(/\/+$/, "");
     if (path === "/api/me" && request.method === "GET") return json(meOf(env, user));
+    // QA session 1b (G3): an uncaught error from this person's page, to the Worker's log (capped).
+    if (path === "/api/oops" && request.method === "POST") return oops(env.DB, user.id, await body(request), Date.now());
     if (path === "/api/push" && (request.method === "POST" || request.method === "DELETE")) return pushSub(env, user, request);
     if (path === "/api/me" && request.method === "PATCH") return updateMe(env, user, await body(request));
     if (path === "/api/games" && request.method === "GET") return json({ games: await listGames(env, user) });

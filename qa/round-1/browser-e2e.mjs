@@ -64,7 +64,8 @@ async function startSingle(page, lobby = {}) {
   await page.goto(URL + "?debug&debug", { waitUntil: "networkidle0", timeout: 120000 });
   await page.waitForFunction(() => !!window.__conquerraStore, { timeout: 60000 });
   await page.evaluate((l) => window.__conquerraStore.getState().setLobby(l), lobby);
-  await page.evaluate(() => [...document.querySelectorAll("button")].find((x) => x.textContent?.trim() === "Start")?.click());
+  // (QA session 1b: with a game saved from an earlier track the button reads "Start a new game".)
+  await page.evaluate(() => [...document.querySelectorAll("button")].find((x) => /^Start( a new game)?$/.test(x.textContent?.trim() ?? ""))?.click());
   await page.waitForFunction(() => window.__conquerraMap?.stats && window.__conquerraMap.stats().tilesBaked === window.__conquerraMap.stats().tileCount, { timeout: 180000, polling: 200 });
   await sleep(500);
   // (A fresh profile gets the guided first game; these tracks play past it.)
@@ -281,6 +282,8 @@ async function E4() {
 }
 
 async function axe(page, label) {
+  // (QA session 1b: axe-core goes in as an inline script, which the page's CSP rightly refuses; E5 sets
+  // page.setBypassCSP(true) before loading the page, for axe's sake only.)
   await page.addScriptTag({ content: readFileSync(AXE, "utf8") });
   const res = await page.evaluate(async () => {
     const r = await window.axe.run(document, { resultTypes: ["violations"] });
@@ -302,6 +305,7 @@ async function E5() {
   const browser = await launch();
   const page = await browser.newPage();
   await page.emulate({ viewport: PHONE, userAgent: "Mozilla/5.0 (Linux; Android 14) Mobile" });
+  await page.setBypassCSP(true);
   const done = watch(page, "E5");
   await page.goto(URL + "?debug&debug", { waitUntil: "networkidle0" });
   await sleep(1000);

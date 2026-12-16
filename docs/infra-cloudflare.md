@@ -113,6 +113,16 @@
 - **The games themselves** live in each game's room (its Durable Object storage), not in D1. D1 holds accounts, tables, the game lists and blocks.
 - **Nobody has tried a restore yet.** A test restore, on a copy of the database and never on the real one, belongs to session 36.
 
+### Security headers (QA session 1b, QA1-10)
+- **Every response carries them:** `apps/web/public/_headers` for the files Cloudflare serves by itself, and `apps/web/server/securityHeaders.ts` for what the Worker returns (the page at `/`, built files, the invite preview), because `_headers` doesn't reach a Worker's own responses. A test keeps the two the same.
+- **The policy:** everything from the game's own address only, no `unsafe-eval` (the map loads Pixi's strict-page module), no framing by other sites, no camera, microphone or location. If a future feature needs something from another address (a font service, an analytics script, an image host), the policy has to name it first, or the browser blocks it and says "Refused to load" in the console.
+- **Checked:** `qa/qa1b/csp-check.mjs` (a whole single-player game, an online table) and `qa/round-1/browser-e2e.mjs` show no violations under `wrangler dev`, which sends the real headers. On the preview: `curl -sI https://conquerra.overconfidenceonline.com/` lists them.
+
+### Errors from players' browsers (QA session 1b, product gap G3)
+- **What arrives:** an uncaught error on a signed-in player's page (or a promise nobody caught) is posted to `POST /api/oops` once per distinct message: the message, the stack's first 5 lines, the build ("0.1.0 · 16 Dec · abc1234"), the screen (lobby, game, table, over) and the browser's user agent. Nothing of the game. The Worker writes it as one log line starting `oops {`. At most 5 a page a minute and 50 an account a day; D1 keeps only those counters (`oops_hits`, migration `0006_oops.sql`, applied by `pnpm deploy:preview` like the others), never the error. Single player offline sends nothing.
+- **Where Nate reads them:** live, from the repository's folder: `npx wrangler tail conquerra --format pretty --search oops` (signed in with `npx wrangler login`). Afterwards: the Cloudflare dashboard, Workers & Pages, `conquerra`, **Logs** (Workers Logs is on), search for `oops`. Workers Logs keeps 3 days on the Free plan and 7 on Workers Paid.
+- **Locally:** under `wrangler dev`, the line shows in the terminal that runs it.
+
 ## The one cost decision: Workers Paid ($5/month). Not needed for M4 (corrected Oct 13)
 - The Free plan's real limit is **10 ms of CPU per request on the Worker itself**. Resolving a turn with the bots planning takes 15 to 40 ms, so the Oct 2 note assumed the upgrade at the start of M4.
 - **Checked Oct 13 against Cloudflare's limits pages:** a **Durable Object gets 30 seconds of CPU per request on the Free plan too** (an HTTP request, a WebSocket message or an alarm each reset it). The game room is a Durable Object, and all the heavy work (the engine, the bots) happens inside it. The Worker's own handlers (checking the Access sign-in, opening the room) take well under a millisecond.

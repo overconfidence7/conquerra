@@ -1,3 +1,4 @@
+import { reportErrors } from "./oops";
 import { lazy, StrictMode, Suspense, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { useGame } from "./store";
@@ -90,6 +91,9 @@ function App() {
     </>
   );
 }
+
+// QA session 1b (G3): uncaught errors go to the Worker's log, once each.
+reportErrors(() => useGame.getState().screen);
 
 // For the perf / screenshot script (scripts/map-check.ts): drive the game from outside (QA session 1a: with ?debug only).
 exposeHook("__conquerraStore", useGame);
