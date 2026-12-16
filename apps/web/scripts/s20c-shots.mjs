@@ -81,11 +81,11 @@ for (const phone of [false, true]) {
   await shot(p, "s20c-leaders", sfx);
 
   // The queue: the leaders' orders (the mass, the sweep, the blanket), and how many.
-  if (phone) await p.evaluate(() => document.querySelector('button[aria-label="Orders"]')?.click());
+  if (phone) await p.evaluate(() => document.querySelector('button.orders-btn')?.click());
   else await p.evaluate(() => document.querySelector(".order-queue, .queue")?.scrollIntoView({ block: "start" }));
   await sleep(800);
   await shot(p, "s20c-finishing-queue", sfx);
-  if (phone) await p.evaluate(() => document.querySelector('button[aria-label="Orders"]')?.click());
+  if (phone) await p.evaluate(() => document.querySelector('button.orders-btn')?.click());
 
   // The same turn on the map: centred on the rivals' land.
   const rivals = await store(p, (s) => Object.entries(s.view.territories).filter(([, t]) => (t.detail === "full" ? t.owner : t.lastSeen?.owner) && (t.detail === "full" ? t.owner : t.lastSeen?.owner) !== s.view.me.id).map(([id]) => id));

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { HOUSES } from "../../map/houses";
 import { mixer } from "../../sound/mixer";
 import { useGame } from "../../store";
+import { Icon } from "../icons";
 import { closeChat, openChat, unreadAll, useChat } from "./chatStore";
 import { COUNCIL_ID, councilItems, councilUnread } from "./councilStore";
 import "./chat.css";
@@ -34,15 +35,60 @@ function firstChat(phone: boolean, council: number): string | null {
   return unread?.chat ?? (council ? COUNCIL_ID : (s.selected ?? "table"));
 }
 
-export function ChatButton({ phone }: { phone: boolean }) {
+function useChatToggle(phone: boolean) {
   const council = useCouncilUnread();
   const unread = useChat(unreadAll) + council;
   const open = useChat((s) => s.open);
+  return { unread, open, toggle: () => (open ? closeChat() : openChat(firstChat(phone, council))) };
+}
+
+const badge = (unread: number) => unread > 0 && <span className="chat-badge">{unread > 99 ? "99+" : unread}</span>;
+
+export function ChatButton({ phone }: { phone: boolean }) {
+  const { unread, open, toggle } = useChatToggle(phone);
   return (
-    <button className={`chat-btn ${open ? "on" : ""}`} onClick={() => (open ? closeChat() : openChat(firstChat(phone, council)))} aria-label={unread ? `Chat, ${unread} unread` : "Chat"} aria-pressed={open} title="Chat with the table">
+    <button className={`chat-btn ${open ? "on" : ""}`} onClick={toggle} aria-label={unread ? `Chat, ${unread} unread` : "Chat"} aria-pressed={open} title="Chat with the table">
       <span aria-hidden>💬</span>
-      {unread > 0 && <span className="chat-badge">{unread > 99 ? "99+" : unread}</span>}
+      {badge(unread)}
     </button>
+  );
+}
+
+/**
+ * QA session 1b: on a phone too narrow for both, chat and Settings share one top-bar button (the CSS shows it below
+ * 380 px). It opens a small list of the two; the unread count rides on the button.
+ */
+export function BarMenu({ phone, onSettings }: { phone: boolean; onSettings(): void }) {
+  const { unread, toggle } = useChatToggle(phone);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: Event) => !(e.target as Element | null)?.closest?.(".bar-menu-wrap") && setOpen(false);
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [open]);
+  return (
+    <span className="bar-menu-wrap">
+      <button className={`icon-btn bar-menu ${open ? "on" : ""}`} onClick={() => setOpen((o) => !o)} aria-label={unread ? `Chat and Settings, ${unread} unread` : "Chat and Settings"} aria-expanded={open} aria-controls="bar-menu-list">
+        <Icon.menu />
+        {badge(unread)}
+      </button>
+      {open && (
+        <span className="bar-menu-list frame slim" id="bar-menu-list">
+          <button onClick={() => (setOpen(false), toggle())}>
+            <span aria-hidden>💬</span> Chat{unread > 0 ? ` (${unread} unread)` : ""}
+          </button>
+          <button onClick={() => (setOpen(false), onSettings())}>
+            <Icon.gear /> Settings
+          </button>
+        </span>
+      )}
+    </span>
   );
 }
 

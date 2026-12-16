@@ -15,7 +15,7 @@ export function VersionLine() {
   const open = useDiagnostics((s) => s.setOpen);
   return (
     <button
-      className="link small muted version-line"
+      className="link small muted version-line tap"
       onClick={() => {
         const now = Date.now();
         taps.current = [...taps.current.filter((t) => now - t < 3000), now];

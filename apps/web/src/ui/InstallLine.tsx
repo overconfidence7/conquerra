@@ -55,7 +55,7 @@ export function InstallLine() {
     <div className="install-line small">
       {form === "prompt" ? (
         <button
-          className="link"
+          className="link tap"
           onClick={() => {
             const p = offered;
             if (!p) return;
@@ -74,7 +74,7 @@ export function InstallLine() {
           <span className="muted">{INSTALL_TEXT.ios}</span>
         </span>
       )}
-      <button className="link muted" onClick={dismiss}>
+      <button className="link muted tap" onClick={dismiss}>
         {INSTALL_TEXT.dismiss}
       </button>
     </div>

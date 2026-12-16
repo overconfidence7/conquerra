@@ -34,7 +34,9 @@ export function Rolling({ value }: { value: number }) {
     };
   }, [value]);
   return (
-    <span className="rolling" aria-label={String(value)}>
+    // (QA session 1b: the new value as hidden text, not an aria-label, which a plain span may not carry.)
+    <span className="rolling">
+      <span className="sr-only">{value}</span>
       <span aria-hidden>{shown}</span>
     </span>
   );

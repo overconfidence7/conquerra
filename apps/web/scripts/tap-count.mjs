@@ -25,7 +25,7 @@ let taps = 0;
 const tapAt = async ([x, y], what) => { await page.touchscreen.tap(x, y); taps++; await sleep(500); console.log(taps, what, JSON.stringify(await st())); };
 const tapBtn = async (sel, what) => { await page.tap(sel); taps++; await sleep(500); console.log(taps, what, JSON.stringify(await st())); };
 const info = await page.evaluate(() => { const g = window.__conquerraStore.getState(); const cap = g.view.me.capital; const nb = g.ctx.map.borders.flatMap((b) => (b.a === cap ? [b.b] : b.b === cap ? [b.a] : [])); return { cap, nb }; });
-await tapBtn('.phonebar button[aria-label^="Recruit"]', "Recruit");
+await tapBtn('.phonebar button[title^="Recruit"], .phonebar .round:nth-child(2)', "Recruit");
 await tapAt(await screenOf(info.nb[0]), "neighbour 1 (draft)");
 await tapBtn(".sheet button.primary.wide, .panel button.primary.wide", "add attack 1");
 await tapAt(await screenOf(info.nb[1]), "neighbour 2 (draft)");

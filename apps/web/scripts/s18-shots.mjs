@@ -155,7 +155,7 @@ for (const phone of [false, true]) {
     st.add({ kind: "recruit", territory: cap, count: "all" });
     st.add({ kind: "invest", territory: cap });
   });
-  if (phone) await p.evaluate(() => document.querySelector('button[aria-label="Orders"]')?.click());
+  if (phone) await p.evaluate(() => document.querySelector('button.orders-btn')?.click());
   await sleep(800);
   await shot(p, "s18-queue-mixed", sfx);
   await p.close();

@@ -1,0 +1,42 @@
+/* QA session 1b (QA1-09): the game's top bar on an ordinary phone. Buttons never shrink; words do. */
+.topbar .deltas { display: inline-flex; align-items: center; gap: 6px; }
+.tp-icon { display: none; }
+.tp-icon svg { width: 15px; height: 15px; vertical-align: -2px; }
+.bar-menu-wrap { display: none; position: relative; flex: none; }
+.bar-menu { position: relative; }
+.bar-menu .chat-badge { position: absolute; top: -6px; right: -6px; margin: 0; }
+.bar-menu-list { position: absolute; top: calc(100% + 6px); right: 0; z-index: 26; display: flex; flex-direction: column; gap: 6px; padding: 8px; min-width: 180px; }
+.bar-menu-list button { min-height: 44px; display: flex; align-items: center; gap: 10px; justify-content: flex-start; padding: 6px 14px; }
+.bar-menu-list svg { width: 20px; height: 20px; }
+.game.phone .topbar .icon-btn, .game.phone .topbar .chat-btn { flex: none; }
+.game.phone .topbar .chat-btn { min-height: 44px; }
+.game.phone .topbar .stat { min-width: 0; overflow: hidden; }
+.game.phone .topbar .turn { min-width: 0; flex: 0 1 auto; }
+.game.phone .topbar .pause-online { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 429.98px) {
+  .game.phone .topbar { gap: 6px; padding-left: 6px; padding-right: 6px; }
+  .game.phone .topbar .emblem { display: none; }
+  .game.phone .topbar .stat { gap: 4px; font-size: 0.95rem; }
+  .game.phone .topbar .stat img { width: 20px; height: 20px; }
+  .game.phone .topbar .deltas { flex-direction: column; align-items: flex-start; gap: 0; line-height: 1.05; }
+  .game.phone .topbar .deltas > span { font-size: 0.7rem; }
+  .game.phone .topbar .purses { display: none; }
+  .game.phone .topbar .turn { font-size: 0.8rem; gap: 4px; }
+  .game.phone .topbar .timer { min-width: 0; padding: 2px 7px; font-size: 0.95rem; }
+  .game.phone .topbar .tp-icon { display: inline; }
+  .game.phone .topbar .timer.none, .game.phone .topbar .timer.paused { padding: 4px 8px; line-height: 1; }
+  /* The words stay for screen readers. */
+  .game.phone .topbar .tp-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .game.phone .topbar .pause-btn { min-width: 32px; min-height: 32px; }
+}
+@media (max-width: 379.98px) {
+  .game.phone .topbar .chat-btn, .game.phone .topbar .settings-btn { display: none; }
+  .game.phone .topbar .bar-menu-wrap { display: inline-flex; }
+}
+
+/* QA1-25: the turn's report stops above the phone's bottom bar, so the bar (and its wax seal) stays live. */
+.game.phone .report-overlay { bottom: calc(76px + env(safe-area-inset-bottom)); }
+@media (max-width: 390px) { .game.phone .report-overlay { bottom: calc(70px + env(safe-area-inset-bottom)); } }
+/* (The unread count stays on the screen at the very top of a phone.) */
+.game.phone .topbar .chat-badge { top: -3px; right: -4px; }

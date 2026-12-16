@@ -53,7 +53,7 @@ const scrollQueueTo = (p, re) =>
     line?.scrollIntoView({ block: "start" });
     return !!line;
   }, re);
-const openQueue = (p, phone) => (phone ? p.evaluate(() => document.querySelector('button[aria-label="Orders"]')?.click()) : p.evaluate(() => document.querySelector(".order-queue, .queue")?.scrollIntoView({ block: "start" })));
+const openQueue = (p, phone) => (phone ? p.evaluate(() => document.querySelector('button.orders-btn')?.click()) : p.evaluate(() => document.querySelector(".order-queue, .queue")?.scrollIntoView({ block: "start" })));
 
 for (const phone of [false, true]) {
   const sfx = phone ? "-phone" : "";

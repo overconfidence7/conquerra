@@ -27,10 +27,16 @@ export function ActionBar({ ctx, view, plan, spendOpen, onSpend, onMove, disable
   const a = actionBarState(ctx, view, plan, selected);
   const mineSelected = a.spend.ok;
   const btn = (key: string, label: string, icon: ReactElement, ok: boolean, why: string | undefined, onClick: () => void, on = false, count?: number, tip?: string) => (
-    <button key={key} className={`round ${on ? "on" : ""}`} disabled={disabled || !ok} title={ok ? (tip ?? label) : why} aria-label={count ? `${label} ${count}` : label} onClick={onClick}>
+    // (QA session 1b: the name is the button's own words, "Recruit 13", so voice control finds it by what it shows.)
+    <button key={key} className={`round ${on ? "on" : ""}`} disabled={disabled || !ok} title={ok ? (tip ?? label) : why} onClick={onClick}>
       {icon}
       <span>{label}</span>
-      {count ? <b className="count">{count}</b> : null}
+      {count ? (
+        <>
+          {" "}
+          <b className="count">{count}</b>
+        </>
+      ) : null}
     </button>
   );
   return (

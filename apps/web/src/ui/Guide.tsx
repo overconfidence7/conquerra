@@ -98,7 +98,7 @@ export function Guide() {
   return (
     <Frame className={`slim guide-card guide-${step}`} style={style} role="status">
       <p>{GUIDE_TEXT[step]}</p>
-      <button className="link small" onClick={skipGuide}>
+      <button className="link small tap" onClick={skipGuide}>
         {GUIDE_TEXT.skip}
       </button>
       {arrow && <i className="guide-arrow" aria-hidden />}

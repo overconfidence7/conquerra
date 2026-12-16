@@ -59,6 +59,16 @@ export const Icon = {
       <path d="M7 4.5l12 7.5-12 7.5z" />
     </svg>
   ),
+  hourglass: () => (
+    <svg viewBox="0 0 24 24" {...P}>
+      <path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9" />
+    </svg>
+  ),
+  menu: () => (
+    <svg viewBox="0 0 24 24" {...P}>
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  ),
   scroll: () => (
     <svg viewBox="0 0 24 24" {...P}>
       <path d="M6 4h11a2 2 0 012 2v12a2 2 0 01-2 2H8a2 2 0 01-2-2z" />

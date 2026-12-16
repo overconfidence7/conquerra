@@ -61,7 +61,8 @@ const ranByLeaders = (view: PlayerView, report: Report) => !!report.ranByLeaders
 
 export function TurnReportDialog({ ctx, view, report, autoLocked, onClose, onWatchAgain }: { ctx: GameContext; view: PlayerView; report: Report; autoLocked: boolean; onClose(): void; onWatchAgain(): void }) {
   return (
-    <div className="overlay" onClick={onClose}>
+    // (QA session 1b: on a phone the overlay stops above the bottom bar, so one tap on the wax seal locks in: QA1-25.)
+    <div className="overlay report-overlay" onClick={onClose}>
       <Frame className="dialog" role="dialog" label="Turn report" title={`Turn ${report.turn} report`}>
         <div className="scroll" onClick={(e) => e.stopPropagation()}>
           {autoLocked && !ranByLeaders(view, report) && <p className="tcard-intel">Time ran out, so your orders were locked in for you.</p>}

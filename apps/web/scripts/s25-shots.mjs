@@ -64,7 +64,7 @@ for (const phone of [false, true]) {
   // On the phone the selection shows a strip with a "Card" button that opens the card.
   if (phone) {
     // A store selection doesn't open the phone's sheet (a tap on the map does): open it, then its Card tab.
-    await p.evaluate(() => document.querySelector('button[aria-label="Orders"]')?.click());
+    await p.evaluate(() => document.querySelector('button.orders-btn')?.click());
     await sleep(500);
     await p.evaluate(() => [...document.querySelectorAll("button")].find((x) => x.textContent?.trim() === "Card")?.click());
   }

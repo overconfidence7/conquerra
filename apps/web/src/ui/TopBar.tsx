@@ -7,6 +7,7 @@ import { formatClock, opensInMs, remainingMs, timerTone, type TurnClock } from "
 import { useArtUrl } from "./art";
 import { Frame } from "./Frame";
 import { Icon } from "./icons";
+import "./topbar.css";
 
 /** The countdown: calm, gold at one minute, red at fifteen seconds. Counts down to the host's deadline. */
 export function TimerPill({ clock, paused }: { clock: TurnClock | null; paused: boolean }) {
@@ -24,7 +25,16 @@ export function TimerPill({ clock, paused }: { clock: TurnClock | null; paused: 
     if (tickSec !== null && tickSec !== ticked.current) mixer.play("timer-tick", tickSec);
     ticked.current = tickSec;
   }, [tickSec]);
-  if (!clock) return <span className="timer none">No timer</span>;
+  // QA session 1b: on a narrow phone the pill keeps its icon and time; its words stay for screen readers only.
+  if (!clock)
+    return (
+      <span className="timer none" title="No timer">
+        <span className="tp-icon" aria-hidden>
+          <Icon.hourglass />
+        </span>
+        <span className="tp-word">No timer</span>
+      </span>
+    );
   // The window hasn't opened yet (the replay, then a moment for the report; online, the table's longest replay plus
   // 10 s): no frozen full clock (session 27). During the replay the label beside it says "Replay"; after it, the time
   // until the countdown starts.
@@ -32,13 +42,20 @@ export function TimerPill({ clock, paused }: { clock: TurnClock | null; paused: 
   if (opensIn > 0)
     return paused ? null : (
       <span className="timer waiting" role="timer" aria-label={`The turn starts in ${Math.ceil(opensIn / 1000)} seconds`} data-tone="waiting">
-        in {formatClock(opensIn)}
+        <span className="tp-icon" aria-hidden>
+          <Icon.hourglass />
+        </span>
+        <span className="tp-word">in </span>
+        {formatClock(opensIn)}
       </span>
     );
   if (clock.pausedLeft !== undefined)
     return (
       <span className="timer paused" role="timer" aria-label={`Paused, ${formatClock(left)} left to give orders`} data-tone="paused" title={`${formatClock(left)} left when you resume`}>
-        Paused
+        <span className="tp-icon" aria-hidden>
+          <Icon.pause />
+        </span>
+        <span className="tp-word">Paused</span>
       </span>
     );
   const tone = paused ? "calm" : timerTone(left);
@@ -72,6 +89,11 @@ interface Props {
   /** Online (session 28): a tap on the countdown asks the table for a pause. */
   onClockTap?: (() => void) | null;
   onSettings(): void;
+  /**
+   * QA session 1b: chat and Settings behind one button, for a phone too narrow for both (CSS shows it below 380 px
+   * and hides the two buttons it stands for).
+   */
+  menu?: React.ReactNode;
 }
 
 /** Logo · gold (+N per turn), or Influence for the Fallen · Turn N, the timer and Pause · settings. */
@@ -105,7 +127,7 @@ function CoinsIn({ gold, replaying, target }: { gold: number; replaying: boolean
   );
 }
 
-export function TopBar({ view, gold, goldAfter, purses = 0, income, clock, replaying, phone, fallen, onPause, onChronicle, chat, pausedLabel, onClockTap, onSettings }: Props) {
+export function TopBar({ view, gold, goldAfter, purses = 0, income, clock, replaying, phone, fallen, onPause, onChronicle, chat, pausedLabel, onClockTap, onSettings, menu }: Props) {
   const emblem = useArtUrl("emblem");
   const coin = useArtUrl("icon-gold");
   const goldRef = useRef<HTMLSpanElement | null>(null);
@@ -120,12 +142,15 @@ export function TopBar({ view, gold, goldAfter, purses = 0, income, clock, repla
           <span className="plus">+{fallen.perTurn}</span>
         </span>
       ) : (
-        <span className="stat" ref={goldRef} title="Gold now, after your queued orders, and what you'll earn this turn">
+        <span className="stat" ref={goldRef} title={`Gold now, after your queued orders, and what you'll earn this turn${purses > 0 ? `. ${purses} more in your leaders' purses.` : ""}`}>
           {coin && <img src={coin} alt="Gold" />}
           <Rolling value={gold} />
           <CoinsIn gold={gold} replaying={!!replaying} target={goldRef} />
-          {goldAfter !== gold && <span className="after">→{goldAfter}</span>}
-          <span className="plus">+{income}</span>
+          {/* (On a narrow phone these two stack beside the gold, and the purses fold into its tooltip.) */}
+          <span className="deltas">
+            {goldAfter !== gold && <span className="after">→{goldAfter}</span>}
+            <span className="plus">+{income}</span>
+          </span>
           {purses > 0 && (
             <span className="purses" title="Gold left in your leaders' purses once their orders this turn are paid for (yours: take it back any time)">
               {purses} in purses
@@ -159,9 +184,10 @@ export function TopBar({ view, gold, goldAfter, purses = 0, income, clock, repla
         </button>
       )}
       {chat}
-      <button className="icon-btn" onClick={onSettings} aria-label="Settings">
+      <button className="icon-btn settings-btn" onClick={onSettings} aria-label="Settings">
         <Icon.gear />
       </button>
+      {menu}
     </Frame>
   );
 }

@@ -48,7 +48,9 @@ console.log(`Start-up bundle (what loads before the lobby):\n${rows.join("\n")}\
 // stands, checked by a test) plus 2 KB. (Session 31: 468.1 plus 2.) A deploy stops above it.
 // Session 34: 400.0 for this session (the opponents to 19 and the twenty Houses add a little; the report and block
 // panels load with the game or the table).
-const ALLOWANCE_KB = 400.0;
+// QA session 1b: 401.4 (the store remembers which replay you saw, one main landmark, the small-button and hidden-text
+// rules; the CSP's strict-page module for Pixi loads with the map, not here).
+const ALLOWANCE_KB = 401.4;
 if (raw / 1024 > ALLOWANCE_KB) {
   console.log(`
 The start-up bundle is over its allowance of ${ALLOWANCE_KB} KB. Move something out of the lobby's first paint.`);

@@ -201,6 +201,11 @@ export interface LocalHostData {
   /** What your leaders remember for what they say (session 22: grudges, when your Leader last judged a move of yours). */
   voiceMemory?: VoiceMemory;
   /**
+   * QA session 1b (QA1-26): the last turn's replay as you saw it, so Continue after a reload in the middle of it can
+   * play it (and its report) again. Older saves don't have it, and carry on without.
+   */
+  last?: { before: PlayerView; report: TurnReport };
+  /**
    * An online game (session 26): each person at the table, by player id in seat order (single player keeps you in
    * the fields above instead, so its saves are as they were), and the room's clock.
    */
@@ -427,7 +432,7 @@ export class LocalGame {
       else
         this.people.set(
           HUMAN_ID,
-          personFrom(HUMAN_ID, { ...(Array.isArray(host.chronicle) ? { chronicle: host.chronicle } : {}), ...(host.leaderMemory ? { leaderMemory: host.leaderMemory } : {}), ...(host.voiceMemory ? { voiceMemory: host.voiceMemory } : {}) }),
+          personFrom(HUMAN_ID, { ...(Array.isArray(host.chronicle) ? { chronicle: host.chronicle } : {}), ...(host.leaderMemory ? { leaderMemory: host.leaderMemory } : {}), ...(host.voiceMemory ? { voiceMemory: host.voiceMemory } : {}), ...(host.last ? { last: host.last } : {}) }),
         );
       // Each seat as it was saved (a save from before session 17: every bot at the game's one level).
       for (const p of this.state.players) {
@@ -703,7 +708,10 @@ export class LocalGame {
     const p = this.person(id);
     const restored = p.restored;
     p.restored = null;
-    return { ...this.update(null, 0, id), map: this.ctx.map, rules: this.ctx.rules, chronicle: p.chronicle, ...(restored ? { queued: restored } : {}) };
+    // Single player (QA session 1b): the last replay comes along, not marked to play; the page knows whether you saw
+    // it (online, the room keeps that and adds `replay` itself).
+    const last = !this.online && p.last && p.last.report.turn === this.state.turn - 1 ? { replay: { ...p.last, play: false } } : {};
+    return { ...this.update(null, 0, id), map: this.ctx.map, rules: this.ctx.rules, chronicle: p.chronicle, ...(restored ? { queued: restored } : {}), ...last };
   }
 
   /** What this person gets: their own fogged view and report, and nothing from anyone else's seat. */
@@ -1236,7 +1244,8 @@ export class LocalGame {
         ...(this.ranNow.length ? { ranByLeaders: [...this.ranNow] } : {}),
       };
       p.chronicle.push(chronicleOf(report));
-      if (this.online) p.last = { before: viewFor(this.ctx, before, p.id), report };
+      // (Single player too since QA session 1b: Continue plays a replay a reload cut short.)
+      p.last = { before: viewFor(this.ctx, before, p.id), report };
       reports.set(p.id, report);
       longest = Math.max(longest, buildTimeline(report.events).total);
     }
@@ -1585,7 +1594,7 @@ export class LocalGame {
       host = { ...base, talk: this.talk, people, online: { deadline: this.deadline, opensAt: this.opensAt, ...(this.pauseState.vote || this.pauseState.paused || Object.keys(this.pauseState.used).length ? { pause: this.pauseState } : {}) } };
     } else {
       const you = this.person(HUMAN_ID);
-      host = { ...base, queued: queuedOf(you), talk: this.talk, chronicle: you.chronicle, leaderMemory: you.leaderMemory, voiceMemory: you.voiceMemory };
+      host = { ...base, queued: queuedOf(you), talk: this.talk, chronicle: you.chronicle, leaderMemory: you.leaderMemory, voiceMemory: you.voiceMemory, ...(you.last ? { last: you.last } : {}) };
     }
     return makeSave(this.ctx, this.state, this.peopleIds[0]!, this.now(), {
       host: host as unknown as Record<string, unknown>,

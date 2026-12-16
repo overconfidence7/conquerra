@@ -80,7 +80,10 @@ function Screen() {
 function App() {
   return (
     <>
-      <Screen />
+      {/* (QA session 1b: one main landmark for whichever screen is up.) */}
+      <main>
+        <Screen />
+      </main>
       <DesktopSiteTip />
       <UpdatePrompt />
       <Diagnostics />

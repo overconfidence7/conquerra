@@ -33,7 +33,7 @@
 }
 
 * { box-sizing: border-box; }
-html, body, #root { margin: 0; height: 100%; }
+html, body, #root, #root > main { margin: 0; height: 100%; }
 body {
   background: var(--navy);
   color: var(--parch);
@@ -73,6 +73,9 @@ button.wide { width: 100%; }
 button.big { padding: 12px 20px; font-size: 1.1rem; }
 button.link { background: none; border: none; color: var(--gold-hi); padding: 4px 6px; min-height: 0; text-decoration: underline; text-underline-offset: 3px; }
 /* The Recruit panel's Done (session 25b): a bigger target, easy to hit on a phone. */
+/* QA session 1b: hidden text for screen readers; small text buttons a thumb can hit (40 px tall on a phone). */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 700px), (pointer: coarse) { button.link.tap { min-height: 40px; padding-top: 0; padding-bottom: 0; } }
 button.link.done { padding: 8px 12px; margin: -4px -8px -4px 0; min-height: 36px; }
 select { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--gold); background: var(--raised); color: var(--parch); min-height: 44px; }
 .muted { color: var(--muted); }

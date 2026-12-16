@@ -898,8 +898,9 @@ export const useGame = create<GameStore>((set, get) => ({
   },
 
   endReplay() {
-    const { view } = get();
+    const { view, report } = get();
     if (!view) return;
+    if (report) markReplaySeen(view.gameId, report.turn);
     const over = view.winner !== null;
     const out = knockedOut(view);
     // Knocked out: the "Watch to the end / See the result" choice shows instead of the report.
@@ -962,6 +963,28 @@ export const useGame = create<GameStore>((set, get) => ({
 }));
 
 /**
+ * QA session 1b (QA1-26): the last turn whose replay this browser played to the end (or skipped), by game. Continue
+ * plays a single-player replay again only if a reload cut it short.
+ */
+const SEEN_KEY = "conquerra.replaySeen";
+function replaySeen(gameId: string, turn: number): boolean {
+  try {
+    const v = JSON.parse(localStorage.getItem(SEEN_KEY) ?? "null") as { game?: string; turn?: number } | null;
+    return v?.game === gameId && typeof v.turn === "number" && v.turn >= turn;
+  } catch {
+    // No storage (a private window): treat it as seen, so nothing replays twice.
+    return true;
+  }
+}
+function markReplaySeen(gameId: string, turn: number) {
+  try {
+    localStorage.setItem(SEEN_KEY, JSON.stringify({ game: gameId, turn }));
+  } catch {
+    // Private browsing: nothing to remember it in.
+  }
+}
+
+/**
  * Start or load a game on a host (a fresh one unless `reuse` is given) and show it. Returns false (with `error` set
  * in plain words) if it couldn't: a save from an older version, a damaged file, ...
  */
@@ -988,7 +1011,9 @@ export async function enterGame(begin: (host: GameHost) => Promise<HostStart>, r
     // Online, back after missed turns: your own leaders' commands and budgets, as changes of yours this turn.
     const back = u.leadersBack ? restoredQueue(u.leadersBack) : null;
     // Online, coming back: the last turn's replay (it plays if you missed it; otherwise it's there for Watch again).
-    const missed = u.replay ?? null;
+    // Single player (QA session 1b, QA1-26): it plays if this browser never saw it to the end (a reload cut it short).
+    const single = !make && !(reuse && get().online);
+    const missed = u.replay ? { ...u.replay, play: u.replay.play || (single && !replaySeen(u.view.gameId, u.replay.report.turn)) } : null;
     set({
       host,
       online: make && "gameId" in host ? (host as { gameId(): string | null }).gameId() : reuse ? get().online : null,

@@ -30,7 +30,7 @@ import { TerritoryCard, vistaFor } from "./TerritoryCard";
 import { useArtUrl } from "./art";
 import { Toasts, type ShownToast } from "./Toasts";
 import { TopBar } from "./TopBar";
-import { ChatButton, ChatPopup, useCouncilUnread } from "./chat/ChatBits";
+import { BarMenu, ChatButton, ChatPopup, useCouncilUnread } from "./chat/ChatBits";
 import { useLocalChat } from "./chat/localChat";
 import { closeChat, holdBotLines, unreadAll, useChat } from "./chat/chatStore";
 import { PauseCard, PausedLabel, usePause } from "./pause/pause";
@@ -151,7 +151,7 @@ function Settings({ phone, online, tactical, onTactical, onFit, onReport, onSave
       </Suspense>
     );
   return (
-    <Frame className="popover" title="Settings" extra={<button className="link" onClick={onClose}>Close</button>}>
+    <Frame className="popover" title="Settings" extra={<button className="link tap" onClick={onClose}>Close</button>}>
       <PlacementSwitch />
       <button className="menu-item" onClick={onTactical} aria-pressed={tactical}>
         Tactical view <span className="muted">{tactical ? "On" : "Off"}</span>
@@ -742,6 +742,7 @@ export function GameScreen() {
       pausedLabel={pausedOnline ? <PausedLabel /> : null}
       onClockTap={canAskPause ? () => usePause.setState({ asking: true }) : null}
       onSettings={() => setSettings((s) => !s)}
+      menu={phone ? <BarMenu phone onSettings={() => setSettings((s) => !s)} /> : null}
     />
   );
   const minimap = <Minimap ctx={ctx} view={shownView} rect={rect} onJump={(x, y) => renderer.current?.centreOn(x, y)} />;
@@ -948,9 +949,12 @@ export function GameScreen() {
           </BottomSheet>
         )}
         {!out && (
-          <Frame className="phonebar slim">
+          // QA1-25: a tap anywhere on the bar puts the turn's report away and still does what it was for (one tap on
+          // the seal locks in).
+          <Frame className="phonebar slim" onClickCapture={showReport ? () => g.setShowReport(false) : undefined}>
             {actions}
-            <button className="icon-btn orders-btn" aria-label="Orders" onClick={() => (setTab("orders"), setSheet((s) => (s === "closed" || tab !== "orders" ? "half" : "closed")))}>
+            <button className="icon-btn orders-btn" onClick={() => (setTab("orders"), setSheet((s) => (s === "closed" || tab !== "orders" ? "half" : "closed")))}>
+              <span className="sr-only">Orders </span>
               {queue.length}
             </button>
             {seal}
@@ -1012,7 +1016,7 @@ export function GameScreen() {
                 <OrderQueue ctx={ctx} view={view} plan={plan} queue={shownQueue} onFold={() => setDockOpen(false)} />
               </>
             ) : (
-              <button className="dock-bar" onClick={() => setDockOpen(true)} aria-label="Show the order queue and minimap" aria-expanded={false}>
+              <button className="dock-bar" onClick={() => setDockOpen(true)} title="Show the order queue and minimap" aria-expanded={false}>
                 <span className="dock-caret" aria-hidden>
                   ▴
                 </span>
