@@ -1,0 +1,106 @@
+
+ RUN  v3.2.7 /home/claude/conquerra
+
+stdout | apps/web/test/qa/room-abuse.qa.ts > C1. a queue the engine can't play > the same chain sent as a lock-in is answered with an error, and the turn still resolves
+[C1b] answer: {"id":5,"ok":false,"error":"Maximum call stack size exceeded","now":1000000}
+
+stdout | apps/web/test/qa/room-abuse.qa.ts > C2. a gold value that isn't a number > handBack.keep as text: the player's gold stays a number, and the room's memory matches its storage
+[C2] Kit's gold after the turn: NaN
+
+stdout | apps/web/test/qa/room-abuse.qa.ts > C2. a gold value that isn't a number > handBack.keep as text: the player's gold stays a number, and the room's memory matches its storage
+[C2] memory 62a8d98f8b249f59 vs reloaded no game
+
+stdout | apps/web/test/qa/room-abuse.qa.ts > C3. junk of every shape from a seated player > the room never throws out of receive, answers every request with an id, and the game goes on for Nate
+[C3] 34 junk requests, 36 answers, thrown: 0
+
+stdout | apps/web/test/qa/room-abuse.qa.ts > C3. junk of every shape from a seated player > an offer to a bot or person with negative or huge gold is refused, not carried out
+[C3b] {"id":5,"ok":false,"error":"That offer can't be made.","now":1000000} | {"id":6,"ok":true,"answer":{"accept":false,"reason":"That offer can't be made."},"now":1000000}
+
+stdout | apps/web/test/qa/room-abuse.qa.ts > C4. chat and names a person types > text that could fool a reader is cleaned: bidi overrides, zero-width, control characters, a very long line
+[C4] names:
+  "Nate‮etan" -> "Nate‮etan"
+  "N​ate" -> "N​ate"
+  "Nate\u0000" -> "Nate"
+  "<img src=x onerror=alert(1)>" -> "img src=x onerror=alert("
+  "  " -> "Kit"
+  "😀😀😀😀😀😀😀😀😀😀😀😀😀😀� -> "Kit"
+  "Ｎａｔｅ" -> "Ｎａｔｅ"
+[C4] chat lines Nate got:
+  
+
+stdout | apps/web/test/qa/room-abuse.qa.ts > C5. cost of asking for old turns > a finished long game: 'watch turn N again' replays the whole game every time; time a late turn
+[C5] game at turn 22, over true, played in 768 ms
+[C5] one late-turn replay: 132 ms (30 such requests fit in 10 s)
+
+ ❯ apps/web/test/qa/room-abuse.qa.ts (7 tests | 3 failed) 1142ms
+   × C1. a queue the engine can't play > a deep fallback chain under the 256 KB cap, saved as Kit's queue, does not stall the table at the deadline 34ms
+     → Maximum call stack size exceeded
+   ✓ C1. a queue the engine can't play > the same chain sent as a lock-in is answered with an error, and the turn still resolves 66ms
+   × C2. a gold value that isn't a number > handBack.keep as text: the player's gold stays a number, and the room's memory matches its storage 73ms
+     → expected false to be true // Object.is equality
+   ✓ C3. junk of every shape from a seated player > the room never throws out of receive, answers every request with an id, and the game goes on for Nate 18ms
+   ✓ C3. junk of every shape from a seated player > an offer to a bot or person with negative or huge gold is refused, not carried out 11ms
+   × C4. chat and names a person types > text that could fool a reader is cleaned: bidi overrides, zero-width, control characters, a very long line 10ms
+     → expected [ '"Ｎａｔｅ" -> "Ｎａｔｅ"' ] to deeply equal []
+   ✓ C5. cost of asking for old turns > a finished long game: 'watch turn N again' replays the whole game every time; time a late turn  922ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/web/test/qa/room-abuse.qa.ts > C1. a queue the engine can't play > a deep fallback chain under the 256 KB cap, saved as Kit's queue, does not stall the table at the deadline
+RangeError: Maximum call stack size exceeded
+ ❯ apps/web/test/qa/room-abuse.qa.ts:41:17
+     39|     // Find the deepest chain under 256 KB.
+     40|     let depth = 8000;
+     41|     while (JSON.stringify({ id: 1, type: "saveOrders", orders: [chain(…
+       |                 ^
+     42|     console.log(`[C1] chain depth ${depth}, ${JSON.stringify(chain(dep…
+     43|     await t.askAs(KIT, { type: "saveOrders", orders: [chain(depth, fro…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  apps/web/test/qa/room-abuse.qa.ts > C2. a gold value that isn't a number > handBack.keep as text: the player's gold stays a number, and the room's memory matches its storage
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ apps/web/test/qa/room-abuse.qa.ts:88:39
+     86|     const reloaded = t2.table ? stateFingerprint(t2.table.fullState) :…
+     87|     console.log(`[C2] memory ${memory} vs reloaded ${reloaded}`);
+     88|     expect(Number.isFinite(kit.gold)).toBe(true);
+       |                                       ^
+     89|     expect(reloaded).toBe(memory);
+     90|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  apps/web/test/qa/room-abuse.qa.ts > C4. chat and names a person types > text that could fool a reader is cleaned: bidi overrides, zero-width, control characters, a very long line
+AssertionError: expected [ '"Ｎａｔｅ" -> "Ｎａｔｅ"' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "\"Ｎａｔｅ\" -> \"Ｎａｔｅ\"",[39m
+[31m+ ][39m
+
+ ❯ apps/web/test/qa/room-abuse.qa.ts:186:17
+    184|     console.log(`[C4] names:\n  ${named.join("\n  ")}\n[C4] chat lines…
+    185|     const bad = named.filter((x) => /\\u202e|\\u200b|\\u0000|Ｎ/i.test(…
+    186|     expect(bad).toEqual([]);
+       |                 ^
+    187|   });
+    188| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  21:39:11
+   Duration  3.47s (transform 1.28s, setup 0ms, collect 2.11s, tests 1.14s, environment 0ms, prepare 60ms)
+

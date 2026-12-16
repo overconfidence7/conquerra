@@ -1,0 +1,204 @@
+### --games 40 --players 2 --map rootholm --bots marshal --seed qa1
+=== 2 players — Rootholm, mixed table (marshal), luck 0.3, classic, fog on, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 40 finished, 0 crashed, in 18.2s
+Win rate by seat (fair ≈ 50.0% each): 32.5% / 67.5%   draws 0.0%
+How games ended: lastStanding 100.0%
+Game length (turns): avg 30.6, median 29, min 20, max 59; 95.0% within 40, 42.5% in 30–40
+Battles by border (per game, % that captured): normal 599.1 (94%), river 33.3 (96%), pass 68.7 (93%), sea 20.2 (97%)
+Predictability (lower = more exciting): winner locked in the lead at 44% of the game; 3.5 lead changes per game
+Runaway, two clearer measures: the leader at the halfway point went on to win 70% of games; comebacks (the winner was not the leader after turn 10) 45% of games that went past turn 10
+Spoils: 17.8 sets turned in per game (0.1 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 27% of games (by chance: 30%)
+CPU per turn (this machine): resolve avg 4.22 ms, p95 9.17 ms, worst 26.67 ms | bots planning (all seats) avg 7.90 ms, worst 42.59 ms | total avg 12.11 ms, worst 58.66 ms
+
+### --games 30 --players 2 --map rootholm --bots marshal --fog blackout --seed qa2
+=== 2 players — Rootholm, mixed table (marshal), luck 0.3, classic, fog blackout, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 30 finished, 0 crashed, in 16.0s
+Win rate by seat (fair ≈ 50.0% each): 50.0% / 50.0%   draws 0.0%
+How games ended: lastStanding 96.7%, turnCap 3.3%
+Game length (turns): avg 35.1, median 33, min 27, max 60; 86.7% within 40, 56.7% in 30–40
+Battles by border (per game, % that captured): normal 524.6 (93%), river 20.0 (97%), pass 51.1 (92%), sea 21.8 (86%)
+Predictability (lower = more exciting): winner locked in the lead at 27% of the game; 2.1 lead changes per game
+Runaway, two clearer measures: the leader at the halfway point went on to win 73% of games; comebacks (the winner was not the leader after turn 10) 20% of games that went past turn 10
+Spoils: 20.2 sets turned in per game (0.1 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 3% of games (by chance: 31%)
+CPU per turn (this machine): resolve avg 4.14 ms, p95 10.35 ms, worst 21.09 ms | bots planning (all seats) avg 8.67 ms, worst 46.45 ms | total avg 12.82 ms, worst 57.21 ms
+
+### --games 60 --players 2 --map krakenmere --bots captain --seed qa3
+=== 2 players — Krakenmere, Captain bots, luck 0.3, classic, fog on, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 60 finished, 0 crashed, in 20.9s
+Win rate by seat (fair ≈ 50.0% each): 43.3% / 56.7%   draws 0.0%
+How games ended: lastStanding 86.7%, turnCap 13.3%
+Game length (turns): avg 48.9, median 48, min 36, max 60; 11.7% within 40, 11.7% in 30–40
+Battles by border (per game, % that captured): normal 687.1 (93%), river 40.8 (98%), pass 50.5 (97%), sea 12.7 (98%)
+Predictability (lower = more exciting): winner locked in the lead at 36% of the game; 4.4 lead changes per game
+Runaway, two clearer measures: the leader at the halfway point went on to win 93% of games; comebacks (the winner was not the leader after turn 10) 33% of games that went past turn 10
+Spoils: 29.9 sets turned in per game (0.1 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 29% of games (by chance: 31%)
+CPU per turn (this machine): resolve avg 2.60 ms, p95 4.56 ms, worst 15.55 ms | bots planning (all seats) avg 3.30 ms, worst 22.36 ms | total avg 5.90 ms, worst 33.90 ms
+
+### --games 100 --players 4 --bots marshal --luck 0 --seed qa4
+=== 4 players — Embervale, mixed table (marshal), luck 0, classic, fog on, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 100 finished, 0 crashed, in 15.5s
+Win rate by seat (fair ≈ 25.0% each): 17.0% / 28.0% / 30.0% / 25.0%   draws 0.0%
+How games ended: lastStanding 99.0%, turnCap 1.0%
+Game length (turns): avg 24.1, median 23, min 11, max 60; 94.0% within 40, 15.0% in 30–40
+Battles by border (per game, % that captured): normal 183.8 (92%), river 38.5 (97%), pass 7.7 (96%), sea 7.5 (96%)
+Predictability (lower = more exciting): winner locked in the lead at 58% of the game; 5.5 lead changes per game
+Runaway, two clearer measures: the leader at the halfway point went on to win 54% of games; comebacks (the winner was not the leader after turn 10) 43% of games that went past turn 10
+Spoils: 16.2 sets turned in per game (0.1 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 26% of games (by chance: 24%)
+CPU per turn (this machine): resolve avg 2.05 ms, p95 4.64 ms, worst 21.70 ms | bots planning (all seats) avg 3.35 ms, worst 20.42 ms | total avg 5.41 ms, worst 32.84 ms
+
+### --games 100 --players 4 --bots marshal --luck 1 --seed qa5
+=== 4 players — Embervale, mixed table (marshal), luck 1, classic, fog on, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 100 finished, 0 crashed, in 16.6s
+Win rate by seat (fair ≈ 25.0% each): 23.0% / 29.0% / 20.0% / 28.0%   draws 0.0%
+How games ended: lastStanding 99.0%, turnCap 1.0%
+Game length (turns): avg 25.0, median 23, min 10, max 60; 91.0% within 40, 14.0% in 30–40
+Battles by border (per game, % that captured): normal 193.9 (91%), river 40.8 (93%), pass 7.4 (94%), sea 8.0 (93%)
+Predictability (lower = more exciting): winner locked in the lead at 60% of the game; 5.4 lead changes per game
+Runaway, two clearer measures: the leader at the halfway point went on to win 42% of games; comebacks (the winner was not the leader after turn 10) 59% of games that went past turn 10
+Spoils: 16.6 sets turned in per game (0.1 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 25% of games (by chance: 23%)
+CPU per turn (this machine): resolve avg 2.14 ms, p95 4.78 ms, worst 17.01 ms | bots planning (all seats) avg 3.43 ms, worst 24.76 ms | total avg 5.57 ms, worst 34.55 ms
+
+### --games 100 --players 4 --bots captain --fallen off --spoils off --fate off --diplomacy off --spies off --walls off --seed qa6
+=== 4 players — Embervale, Captain bots, luck 0.3, classic, fog on, the Fallen off, Spoils off, Fate off, diplomacy off, spies off ===
+Games: 100 finished, 0 crashed, in 4.2s
+Win rate by seat (fair ≈ 25.0% each): 26.0% / 23.0% / 29.0% / 22.0%   draws 0.0%
+How games ended: lastStanding 100.0%
+Game length (turns): avg 16.3, median 16, min 7, max 48; 99.0% within 40, 0.0% in 30–40
+Battles by border (per game, % that captured): normal 122.6 (91%), river 22.2 (98%), pass 3.3 (99%), sea 2.2 (95%)
+Predictability (lower = more exciting): winner locked in the lead at 27% of the game; 1.6 lead changes per game
+Runaway, two clearer measures: the leader at the halfway point went on to win 93% of games; comebacks (the winner was not the leader after turn 10) 8% of games that went past turn 10
+CPU per turn (this machine): resolve avg 0.86 ms, p95 1.69 ms, worst 13.61 ms | bots planning (all seats) avg 1.12 ms, worst 13.22 ms | total avg 1.98 ms, worst 26.83 ms
+
+### --games 60 --players 2 --mode conquest --bots marshal --seed qa7
+=== 2 players — Embervale, mixed table (marshal), luck 0.3, conquest, fog on, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 60 finished, 0 crashed, in 4.9s
+Win rate by seat (fair ≈ 50.0% each): 36.7% / 63.3%   draws 0.0%
+How games ended: lastStanding 93.3%, turnLimit 6.7%
+Game length (turns): avg 12.0, median 11, min 7, max 20; 100.0% within 40, 0.0% in 30–40
+Battles by border (per game, % that captured): normal 94.0 (96%), river 17.5 (98%), pass 4.5 (99%), sea 5.0 (96%)
+Predictability (lower = more exciting): winner locked in the lead at 46% of the game; 2.3 lead changes per game
+Runaway, two clearer measures: the leader at the halfway point went on to win 75% of games; comebacks (the winner was not the leader after turn 10) 9% of games that went past turn 10
+Spoils: 5.6 sets turned in per game (0.1 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 20% of games (by chance: 24%)
+CPU per turn (this machine): resolve avg 1.97 ms, p95 5.75 ms, worst 15.91 ms | bots planning (all seats) avg 3.85 ms, worst 21.28 ms | total avg 5.82 ms, worst 28.87 ms
+
+### --games 40 --players 3 --map ringsea --bots recruit --seed qa8
+=== 3 players — The Ringsea, Recruit bots, luck 0.3, classic, fog on, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 40 finished, 0 crashed, in 5.0s
+Win rate by seat (fair ≈ 33.3% each): 30.0% / 42.5% / 27.5%   draws 0.0%
+How games ended: lastStanding 100.0%
+Game length (turns): avg 27.5, median 26, min 18, max 60; 95.0% within 40, 17.5% in 30–40
+Battles by border (per game, % that captured): normal 284.1 (89%), river 22.7 (98%), pass 13.1 (95%), sea 9.1 (97%)
+Predictability (lower = more exciting): winner locked in the lead at 23% of the game; 2.4 lead changes per game
+Runaway, two clearer measures: the leader at the halfway point went on to win 93% of games; comebacks (the winner was not the leader after turn 10) 15% of games that went past turn 10
+Spoils: 20.2 sets turned in per game (0.0 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 33% of games (by chance: 29%)
+CPU per turn (this machine): resolve avg 2.27 ms, p95 4.34 ms, worst 12.83 ms | bots planning (all seats) avg 1.36 ms, worst 11.20 ms | total avg 3.63 ms, worst 21.27 ms
+
+### --games 20 --players 10 --map rootholm --mix recruit,recruit,recruit,recruit,recruit,marshal,marshal,marshal,marshal,marshal --seed qa9
+=== 10 players — Rootholm, mixed table (recruit, recruit, recruit, recruit, recruit, marshal, marshal, marshal, marshal, marshal), luck 0.3, classic, fog on, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 20 finished, 0 crashed, in 33.1s
+Win rate by seat (fair ≈ 10.0% each): 15.0% / 10.0% / 5.0% / 5.0% / 15.0% / 10.0% / 20.0% / 10.0% / 5.0% / 5.0%   draws 0.0%
+How games ended: turnCap 35.0%, lastStanding 65.0%
+Game length (turns): avg 49.2, median 49, min 32, max 60; 25.0% within 40, 25.0% in 30–40
+Battles by border (per game, % that captured): normal 1274.3 (93%), river 34.0 (95%), pass 116.6 (95%), sea 39.0 (94%)
+Predictability (lower = more exciting): winner locked in the lead at 46% of the game; 7.2 lead changes per game
+Runaway, two clearer measures: the leader at the halfway point went on to win 65% of games; comebacks (the winner was not the leader after turn 10) 70% of games that went past turn 10
+Spoils: 78.5 sets turned in per game (0.3 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 30% of games (by chance: 28%)
+CPU per turn (this machine): resolve avg 12.86 ms, p95 23.68 ms, worst 78.05 ms | bots planning (all seats) avg 14.17 ms, worst 76.12 ms | total avg 27.04 ms, worst 118.82 ms
+
+### --games 10 --players 20 --map rootholm --bots marshal --fog blackout --seed qa10
+=== 20 players — Rootholm, mixed table (marshal), luck 0.3, classic, fog blackout, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 10 finished, 0 crashed, in 43.2s
+Win rate by seat (fair ≈ 5.0% each): 0.0% / 0.0% / 0.0% / 0.0% / 0.0% / 10.0% / 10.0% / 0.0% / 0.0% / 20.0% / 10.0% / 0.0% / 0.0% / 0.0% / 0.0% / 0.0% / 10.0% / 20.0% / 10.0% / 0.0%   draws 10.0%
+How games ended: lastStanding 50.0%, turnCap 50.0%
+Game length (turns): avg 55.9, median 60, min 44, max 60; 0.0% within 40, 0.0% in 30–40
+Battles by border (per game, % that captured): normal 1596.9 (93%), river 54.5 (96%), pass 152.1 (93%), sea 46.5 (93%)
+Predictability (lower = more exciting): winner locked in the lead at 57% of the game; 10.7 lead changes per game
+Runaway, two clearer measures: the leader at the halfway point went on to win 33% of games; comebacks (the winner was not the leader after turn 10) 78% of games that went past turn 10
+Spoils: 118.7 sets turned in per game (0.6 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 22% of games (by chance: 28%)
+CPU per turn (this machine): resolve avg 24.79 ms, p95 54.18 ms, worst 146.13 ms | bots planning (all seats) avg 35.89 ms, worst 256.23 ms | total avg 60.68 ms, worst 307.12 ms
+
+### --games 30 --players 2 --map greatmarch --bots marshal --seed qa-greatmarch
+=== 2 players — Greatmarch, mixed table (marshal), luck 0.3, classic, fog on, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 30 finished, 0 crashed, in 12.9s
+Win rate by seat (fair ≈ 50.0% each): 40.0% / 60.0%   draws 0.0%
+How games ended: lastStanding 96.7%, turnCap 3.3%
+Game length (turns): avg 18.4, median 17, min 8, max 60; 96.7% within 40, 3.3% in 30–40
+Battles by border (per game, % that captured): normal 171.2 (95%), river 28.9 (98%), pass 13.9 (94%), sea 5.1 (97%)
+Predictability (lower = more exciting): winner locked in the lead at 37% of the game; 1.8 lead changes per game
+Runaway, two clearer measures: the leader at the halfway point went on to win 83% of games; comebacks (the winner was not the leader after turn 10) 21% of games that went past turn 10
+Spoils: 8.4 sets turned in per game (0.1 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 33% of games (by chance: 24%)
+CPU per turn (this machine): resolve avg 6.85 ms, p95 20.27 ms, worst 38.77 ms | bots planning (all seats) avg 13.14 ms, worst 81.04 ms | total avg 19.98 ms, worst 97.17 ms
+
+### --games 30 --players 2 --map shattered-isles --bots marshal --seed qa-shattered-isles
+=== 2 players — The Shattered Isles, mixed table (marshal), luck 0.3, classic, fog on, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 30 finished, 0 crashed, in 10.6s
+Win rate by seat (fair ≈ 50.0% each): 46.7% / 53.3%   draws 0.0%
+How games ended: lastStanding 96.7%, turnCap 3.3%
+Game length (turns): avg 20.6, median 18, min 10, max 60; 96.7% within 40, 6.7% in 30–40
+Battles by border (per game, % that captured): normal 181.5 (95%), river 12.3 (96%), pass 3.1 (92%), sea 26.6 (96%)
+Predictability (lower = more exciting): winner locked in the lead at 50% of the game; 2.7 lead changes per game
+Runaway, two clearer measures: the leader at the halfway point went on to win 67% of games; comebacks (the winner was not the leader after turn 10) 17% of games that went past turn 10
+Spoils: 9.9 sets turned in per game (0.1 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 37% of games (by chance: 26%)
+CPU per turn (this machine): resolve avg 5.26 ms, p95 17.34 ms, worst 37.06 ms | bots planning (all seats) avg 9.37 ms, worst 68.25 ms | total avg 14.62 ms, worst 70.74 ms
+
+### --games 30 --players 2 --map twin-realms --bots marshal --seed qa-twin-realms
+=== 2 players — The Twin Realms, mixed table (marshal), luck 0.3, classic, fog on, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 30 finished, 0 crashed, in 9.9s
+Win rate by seat (fair ≈ 50.0% each): 40.0% / 60.0%   draws 0.0%
+How games ended: lastStanding 100.0%
+Game length (turns): avg 15.5, median 15, min 10, max 29; 100.0% within 40, 0.0% in 30–40
+Battles by border (per game, % that captured): normal 187.9 (95%), river 17.5 (97%), pass 10.7 (97%), sea 2.8 (99%)
+Predictability (lower = more exciting): winner locked in the lead at 36% of the game; 1.6 lead changes per game
+Runaway, two clearer measures: the leader at the halfway point went on to win 77% of games; comebacks (the winner was not the leader after turn 10) 15% of games that went past turn 10
+Spoils: 8.0 sets turned in per game (0.1 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 30% of games (by chance: 26%)
+CPU per turn (this machine): resolve avg 5.96 ms, p95 18.47 ms, worst 48.32 ms | bots planning (all seats) avg 12.22 ms, worst 56.27 ms | total avg 18.18 ms, worst 80.47 ms
+
+### --games 30 --players 2 --map moon-coast --bots marshal --seed qa-moon-coast
+=== 2 players — The Moon Coast, mixed table (marshal), luck 0.3, classic, fog on, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 30 finished, 0 crashed, in 8.5s
+Win rate by seat (fair ≈ 50.0% each): 50.0% / 50.0%   draws 0.0%
+How games ended: lastStanding 100.0%
+Game length (turns): avg 16.1, median 16, min 10, max 26; 100.0% within 40, 0.0% in 30–40
+Battles by border (per game, % that captured): normal 164.1 (96%), river 24.8 (97%), pass 16.2 (98%), sea 7.8 (91%)
+Predictability (lower = more exciting): winner locked in the lead at 45% of the game; 2.1 lead changes per game
+Runaway, two clearer measures: the leader at the halfway point went on to win 53% of games; comebacks (the winner was not the leader after turn 10) 32% of games that went past turn 10
+Spoils: 8.2 sets turned in per game (0.1 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 14% of games (by chance: 27%)
+CPU per turn (this machine): resolve avg 5.21 ms, p95 16.07 ms, worst 29.06 ms | bots planning (all seats) avg 10.05 ms, worst 46.24 ms | total avg 15.26 ms, worst 66.23 ms
+
+### --games 30 --players 2 --map crownlands --bots marshal --seed qa-crownlands
+=== 2 players — The Crownlands, mixed table (marshal), luck 0.3, classic, fog on, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 30 finished, 0 crashed, in 11.0s
+Win rate by seat (fair ≈ 50.0% each): 46.7% / 53.3%   draws 0.0%
+How games ended: lastStanding 100.0%
+Game length (turns): avg 21.2, median 21, min 11, max 38; 100.0% within 40, 16.7% in 30–40
+Battles by border (per game, % that captured): normal 310.1 (94%), river 26.4 (98%), pass 17.0 (95%), sea 13.8 (92%)
+Predictability (lower = more exciting): winner locked in the lead at 42% of the game; 2.2 lead changes per game
+Runaway, two clearer measures: the leader at the halfway point went on to win 77% of games; comebacks (the winner was not the leader after turn 10) 33% of games that went past turn 10
+Spoils: 11.9 sets turned in per game (0.1 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 27% of games (by chance: 28%)
+CPU per turn (this machine): resolve avg 5.41 ms, p95 15.92 ms, worst 33.43 ms | bots planning (all seats) avg 9.46 ms, worst 75.29 ms | total avg 14.87 ms, worst 88.82 ms
+
+### --games 30 --players 2 --map ashwing --bots marshal --seed qa-ashwing
+=== 2 players — Ashwing, mixed table (marshal), luck 0.3, classic, fog on, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 30 finished, 0 crashed, in 19.0s
+Win rate by seat (fair ≈ 50.0% each): 43.3% / 56.7%   draws 0.0%
+How games ended: lastStanding 96.7%, turnCap 3.3%
+Game length (turns): avg 27.3, median 25, min 15, max 60; 90.0% within 40, 23.3% in 30–40
+Battles by border (per game, % that captured): normal 460.4 (95%), river 49.1 (94%), pass 18.4 (93%), sea 12.6 (97%)
+Predictability (lower = more exciting): winner locked in the lead at 35% of the game; 2.7 lead changes per game
+Runaway, two clearer measures: the leader at the halfway point went on to win 77% of games; comebacks (the winner was not the leader after turn 10) 30% of games that went past turn 10
+Spoils: 15.7 sets turned in per game (0.2 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 33% of games (by chance: 29%)
+CPU per turn (this machine): resolve avg 6.48 ms, p95 18.46 ms, worst 50.08 ms | bots planning (all seats) avg 12.63 ms, worst 92.22 ms | total avg 19.12 ms, worst 137.50 ms
+
+### --games 30 --players 2 --map sundered-crowns --bots marshal --seed qa-sundered-crowns
+=== 2 players — The Sundered Crowns, mixed table (marshal), luck 0.3, classic, fog on, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 30 finished, 0 crashed, in 17.4s
+Win rate by seat (fair ≈ 50.0% each): 56.7% / 43.3%   draws 0.0%
+How games ended: turnCap 10.0%, lastStanding 90.0%
+Game length (turns): avg 26.4, median 22, min 15, max 60; 86.7% within 40, 10.0% in 30–40
+Battles by border (per game, % that captured): normal 349.0 (95%), river 28.2 (98%), pass 27.0 (94%), sea 11.5 (88%)
+Predictability (lower = more exciting): winner locked in the lead at 20% of the game; 1.0 lead changes per game
+Runaway, two clearer measures: the leader at the halfway point went on to win 93% of games; comebacks (the winner was not the leader after turn 10) 3% of games that went past turn 10
+Spoils: 11.9 sets turned in per game (0.0 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 23% of games (by chance: 26%)
+CPU per turn (this machine): resolve avg 5.88 ms, p95 15.98 ms, worst 37.98 ms | bots planning (all seats) avg 12.78 ms, worst 94.37 ms | total avg 18.66 ms, worst 109.29 ms
+
+DONE

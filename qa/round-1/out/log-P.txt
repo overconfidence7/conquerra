@@ -1,0 +1,3 @@
+turn 1: Nate's lock-in answer: {"id":4,"ok":false,"error":"Cannot read properties of undefined (reading 'to')","now":1797392159444}; Kit's: {"timeout":true}
+waiting out the 3-minute clock twice...
+after 6.7 minutes: Nate's hello says turn undefined (error "Cannot read properties of undefined (reading 'to')"); pushes to Nate's page since: 0 (); his list says turn 1

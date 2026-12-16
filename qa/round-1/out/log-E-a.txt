@@ -1,0 +1,19 @@
+[E5] lobby (phone): 2 kinds of accessibility problem
+    moderate landmark-one-main ×1: Document should have one main landmark (e.g. html)
+    moderate region ×10: All page content should be contained by landmarks (e.g. .logo | .tagline)
+[E5] lobby (phone): 3 tap targets under 40 px: Version 0.1.0 · 16 Dec · 184x27; Install Conquerra: it op 268x23; Not now 59x23
+[E5] TRACK CRASHED: Waiting failed: 180000ms exceeded
+[E7] Tab reached 7 controls, Start among them; 7 showed a focus ring; order: Version 0.1.0 · 16 Dec · › Embervale · 40 territori › 1 bot2 bots3 bots4 bots5 › Marshal (hard)Captain (m › ▸Your HouseGules (red),  › ▸Rulesnormal luck, fog o › Start
+[E7] Enter on Start: game started
+[E7] in the game, Tab goes: Resume the timer › Chronicle › 💬 › Settings › + › − › ⤢ › Lady MorwenHouse A › Baron KrellHouse O › Queen IsoldeHouse  › Cyneric your Leade › Walter your Stewar › Attack › Recruit10 › ▾ (can a territory be picked or an order given by keyboard?)
+[E7] no console errors, warnings, failed requests or page errors
+[E6] 320x568 small phone, lobby: sideways scroll false; cut off: []; buttons on top of each other: ["▸Your HouseGul / Start"]
+[E6] TRACK CRASHED: Waiting failed: 180000ms exceeded
+[E3] TRACK CRASHED: Waiting failed: 180000ms exceeded
+[E4] service worker active; after 23 s it had cached 333 files, 12.4 MB (what a phone downloads on its first visit)
+[E4] offline reload shows: "Conquerra Set your orders, lock in, and watch everyone's plans collide. Versio"
+[E4] offline: a single-player game starts and the map draws
+[E4] errors and warnings (4, 3 distinct):
+    requestfailed: http://127.0.0.1:8787/api/games net::ERR_INTERNET_DISCONNECTED
+    console.error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+    requestfailed: http://127.0.0.1:8787/version.json?t=1797389634819 net::ERR_INTERNET_DISCONNECTED

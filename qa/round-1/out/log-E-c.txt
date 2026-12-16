@@ -1,0 +1,6 @@
+[E2] 150 random actions (0 stuck); blank screens: 0; most clicked: Chronicle×6, Settings×5, Minimap: tap to jump there×5, ⤢×4, Attack×4, Jocelyn your StewardRunning th×4, ▾×3, Propose a deal×3, Lock in1×3, Mixed in×3, −×3, ▸ Take the field Take Moonmoor×3
+[E2] no console errors, warnings, failed requests or page errors
+[E1] map ready on a phone in 9.1 s (headless, software GPU)
+[E1] turn 2: nothing happened 120 s after locking in
+[E1] turn 3: nothing happened 120 s after locking in
+[E1] TRACK CRASHED: Attempted to use detached Frame '29BBE6C82B72275A34C0A30D1834F829'.

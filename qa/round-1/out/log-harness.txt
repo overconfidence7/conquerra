@@ -1,0 +1,33 @@
+table mbk7y23fn8jy, link ?join=8p3s3q9udr
+Nate's table: [{"name":"Nate","house":0,"host":true,"you":true},null,null,null]
+  ✓ Kit writes in the table chat at the table screen
+  ✓ Wren reads it there
+started: Nate p1, Kit p2, Wren p3, 4 seats, turn 1
+  ✓ the table chat carried into the game
+  ✓ Nate's offer to Kit is relayed (no instant answer: Kit is a person)
+  ✓ Kit's page gets the offer at once, with its note
+  ✓ Kit counters (two turns)
+  ✓ Nate accepts the counter
+  ✓ Kit is told at once
+  ✓ Nate makes a group with Kit
+  ✓ Nate reads Kit's message in the group
+  ✓ Wren's page never heard "HARNESS-NOTE"
+  ✓ Wren's page never heard "HARNESS-COUNTER"
+  ✓ Wren's page never heard "HARNESS-GROUP"
+  ✓ Wren's page never heard "HARNESS-SCHEME"
+  ✓ Wren's page never heard "cei537z"
+  ✓ Wren's page never heard "p1-t1-1"
+  ✓ Wren's page never heard "p2-t1-1"
+  ✓ Wren's own "where are we" has only the table chat
+  ✓ Nate's one-to-one with a bot offers him three lines to say
+  ✓ the bot answers in character: "Thank you. Now if you'll excuse me, the mortar is setting."
+  ✓ the bot in the group: "Put Wren in a deal and I'll consider it. Carefully." (a joint war on Wren, ready for Nate to send)
+  ✓ Wren never hears of the group with the bot
+chat message on the wire: 193 bytes; a hello with chat: 9.3 KB
+  ✓ the deal between Nate and Kit started, and Wren's report tells of it (public)
+turn 1: resolved in 38 ms (wall, both lock-ins), 11.0 KB to the two pages, now turn 2
+turn 2: resolved in 26 ms (wall, both lock-ins), 13.3 KB to the two pages, now turn 3
+  Nate answers his council ("Purse is empty. A share of income?"): Give it 10% of income
+  ✓ the answered question didn't lapse
+turn 3: resolved in 27 ms (wall, both lock-ins), 15.3 KB to the two pages, now turn 4
+"where are we" (trimmed): 22.2 KB

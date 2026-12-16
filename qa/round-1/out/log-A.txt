@@ -1,0 +1,153 @@
+
+ RUN  v3.2.7 /home/claude/conquerra
+
+stdout | apps/web/test/qa/engine-chaos.qa.ts > A2. deep chains > a fallback chain 50 deep is refused or played without a crash
+[A2] fallback depth 50: ok in 0 ms (JSON 4198 bytes)
+
+stdout | apps/web/test/qa/engine-chaos.qa.ts > A2. deep chains > a then chain 50 deep is refused or played without a crash
+[A2] then depth 50: ok in 0 ms (JSON 3998 bytes)
+
+stdout | apps/web/test/qa/engine-chaos.qa.ts > A2. deep chains > a fallback chain 500 deep is refused or played without a crash
+[A2] fallback depth 500: ok in 0 ms (JSON 41948 bytes)
+
+stdout | apps/web/test/qa/engine-chaos.qa.ts > A2. deep chains > a then chain 500 deep is refused or played without a crash
+[A2] then depth 500: ok in 0 ms (JSON 39948 bytes)
+
+stdout | apps/web/test/qa/engine-chaos.qa.ts > A2. deep chains > a fallback chain 3000 deep is refused or played without a crash
+[A2] fallback depth 3000: ok in 1 ms (JSON 253948 bytes)
+
+stdout | apps/web/test/qa/engine-chaos.qa.ts > A2. deep chains > a then chain 3000 deep is refused or played without a crash
+[A2] then depth 3000: ok in 1 ms (JSON 241948 bytes)
+
+stdout | apps/web/test/qa/engine-chaos.qa.ts > A3. the 400-order cap filled, at a 20-seat table > Rootholm 20: 20 seats x 400 legal-looking moves resolve under the room's 30 s with time to spare
+[A3] Rootholm 20 x 400 orders: 73, 84, 96 ms a turn
+
+ ❯ apps/web/test/qa/engine-chaos.qa.ts (25 tests | 6 failed) 1198ms
+   × A1. hostile orders of every kind, on every official map > embervale: 12 turns of hostile and junk orders keep every invariant, never throw, never pollute Object.prototype 74ms
+     → expected [ 'turn 6: p4 gold NaN', …(4) ] to deeply equal []
+   ✓ A1. hostile orders of every kind, on every official map > greatmarch: 12 turns of hostile and junk orders keep every invariant, never throw, never pollute Object.prototype 80ms
+   × A1. hostile orders of every kind, on every official map > shattered-isles: 12 turns of hostile and junk orders keep every invariant, never throw, never pollute Object.prototype 62ms
+     → expected [ 'turn 11: p6 gold NaN', …(3) ] to deeply equal []
+   ✓ A1. hostile orders of every kind, on every official map > twin-realms: 12 turns of hostile and junk orders keep every invariant, never throw, never pollute Object.prototype 82ms
+   ✓ A1. hostile orders of every kind, on every official map > moon-coast: 12 turns of hostile and junk orders keep every invariant, never throw, never pollute Object.prototype 50ms
+   × A1. hostile orders of every kind, on every official map > ringsea: 12 turns of hostile and junk orders keep every invariant, never throw, never pollute Object.prototype 61ms
+     → expected [ 'turn 7: p2 gold NaN', …(4) ] to deeply equal []
+   ✓ A1. hostile orders of every kind, on every official map > crownlands: 12 turns of hostile and junk orders keep every invariant, never throw, never pollute Object.prototype 42ms
+   ✓ A1. hostile orders of every kind, on every official map > wyrmland: 12 turns of hostile and junk orders keep every invariant, never throw, never pollute Object.prototype 60ms
+   ✓ A1. hostile orders of every kind, on every official map > ashwing: 12 turns of hostile and junk orders keep every invariant, never throw, never pollute Object.prototype 40ms
+   × A1. hostile orders of every kind, on every official map > sundered-crowns: 12 turns of hostile and junk orders keep every invariant, never throw, never pollute Object.prototype 42ms
+     → expected [ 'turn 11: p6 gold NaN', …(3) ] to deeply equal []
+   ✓ A1. hostile orders of every kind, on every official map > krakenmere: 12 turns of hostile and junk orders keep every invariant, never throw, never pollute Object.prototype 51ms
+   ✓ A1. hostile orders of every kind, on every official map > rootholm: 12 turns of hostile and junk orders keep every invariant, never throw, never pollute Object.prototype 46ms
+   ✓ A2. deep chains > a fallback chain 50 deep is refused or played without a crash 3ms
+   ✓ A2. deep chains > a then chain 50 deep is refused or played without a crash 1ms
+   ✓ A2. deep chains > a fallback chain 500 deep is refused or played without a crash 1ms
+   ✓ A2. deep chains > a then chain 500 deep is refused or played without a crash 1ms
+   ✓ A2. deep chains > a fallback chain 3000 deep is refused or played without a crash 6ms
+   ✓ A2. deep chains > a then chain 3000 deep is refused or played without a crash 5ms
+   × A2. deep chains > a fallback chain 12000 deep is refused or played without a crash 9ms
+     → Maximum call stack size exceeded
+   × A2. deep chains > a then chain 12000 deep is refused or played without a crash 10ms
+     → Maximum call stack size exceeded
+   ✓ A3. the 400-order cap filled, at a 20-seat table > Rootholm 20: 20 seats x 400 legal-looking moves resolve under the room's 30 s with time to spare 259ms
+   ✓ A4. a game stored mid-way carries on the same > embervale: through JSON at every turn, the next turn is byte for byte the same 83ms
+   ✓ A4. a game stored mid-way carries on the same > wyrmland: through JSON at every turn, the next turn is byte for byte the same 59ms
+   ✓ A4. a game stored mid-way carries on the same > rootholm: through JSON at every turn, the next turn is byte for byte the same 61ms
+   ✓ A5. orders don't change the state they were given > resolveTurn leaves its input state and orders untouched 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/web/test/qa/engine-chaos.qa.ts > A1. hostile orders of every kind, on every official map > embervale: 12 turns of hostile and junk orders keep every invariant, never throw, never pollute Object.prototype
+AssertionError: expected [ 'turn 6: p4 gold NaN', …(4) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "turn 6: p4 gold NaN",[39m
+[31m+   "turn 6: non-finite number at state.players.3.gold",[39m
+[31m+   "turn 6: non-finite number at state.players.3.leaders.0.purse",[39m
+[31m+   "turn 6: non-finite number at state.players.3.leaders.1.purse",[39m
+[31m+   "turn 6: non-finite number at state.territories.t20.construction.doneAtEndOfTurn",[39m
+[31m+ ][39m
+
+ ❯ apps/web/test/qa/engine-chaos.qa.ts:137:37
+    135|       }
+    136|       expect(protoClean(), "Object.prototype was polluted").toBe(true);
+    137|       expect(problems.slice(0, 15)).toEqual([]);
+       |                                     ^
+    138|     });
+    139|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  apps/web/test/qa/engine-chaos.qa.ts > A1. hostile orders of every kind, on every official map > shattered-isles: 12 turns of hostile and junk orders keep every invariant, never throw, never pollute Object.prototype
+ FAIL  apps/web/test/qa/engine-chaos.qa.ts > A1. hostile orders of every kind, on every official map > sundered-crowns: 12 turns of hostile and junk orders keep every invariant, never throw, never pollute Object.prototype
+AssertionError: expected [ 'turn 11: p6 gold NaN', …(3) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "turn 11: p6 gold NaN",[39m
+[31m+   "turn 11: non-finite number at state.players.5.gold",[39m
+[31m+   "turn 11: non-finite number at state.players.5.leaders.0.purse",[39m
+[31m+   "turn 11: non-finite number at state.players.5.leaders.1.purse",[39m
+[31m+ ][39m
+
+ ❯ apps/web/test/qa/engine-chaos.qa.ts:137:37
+    135|       }
+    136|       expect(protoClean(), "Object.prototype was polluted").toBe(true);
+    137|       expect(problems.slice(0, 15)).toEqual([]);
+       |                                     ^
+    138|     });
+    139|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  apps/web/test/qa/engine-chaos.qa.ts > A1. hostile orders of every kind, on every official map > ringsea: 12 turns of hostile and junk orders keep every invariant, never throw, never pollute Object.prototype
+AssertionError: expected [ 'turn 7: p2 gold NaN', …(4) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "turn 7: p2 gold NaN",[39m
+[31m+   "turn 7: non-finite number at state.players.1.gold",[39m
+[31m+   "turn 7: non-finite number at state.players.1.leaders.0.purse",[39m
+[31m+   "turn 7: non-finite number at state.players.1.leaders.1.purse",[39m
+[31m+   "turn 7: non-finite number at state.territories.t92.construction.doneAtEndOfTurn",[39m
+[31m+ ][39m
+
+ ❯ apps/web/test/qa/engine-chaos.qa.ts:137:37
+    135|       }
+    136|       expect(protoClean(), "Object.prototype was polluted").toBe(true);
+    137|       expect(problems.slice(0, 15)).toEqual([]);
+       |                                     ^
+    138|     });
+    139|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  apps/web/test/qa/engine-chaos.qa.ts > A2. deep chains > a fallback chain 12000 deep is refused or played without a crash
+ FAIL  apps/web/test/qa/engine-chaos.qa.ts > A2. deep chains > a then chain 12000 deep is refused or played without a crash
+RangeError: Maximum call stack size exceeded
+ ❯ apps/web/test/qa/engine-chaos.qa.ts:160:104
+    158|         }
+    159|         const ms = performance.now() - t0;
+    160|         console.log(`[A2] ${link} depth ${depth}: ${threw || "ok"} in …
+       |                                                                                                        ^
+    161|         expect(threw).toBe("");
+    162|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 19 passed (25)
+   Start at  21:37:38
+   Duration  2.86s (transform 841ms, setup 0ms, collect 1.45s, tests 1.20s, environment 0ms, prepare 74ms)
+
