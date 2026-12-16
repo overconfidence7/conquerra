@@ -6,7 +6,7 @@ steps to see it again, and ends with a fix plan and a harder plan for the next r
 
 | Round | Plan | Report | Fixes | Next |
 | --- | --- | --- | --- | --- |
-| 1 (Dec 15) | `round-1-plan.md` | `round-1-report.md` | `fix-plan-1.md` (`docs/prompts/qa-session-1a.md`, `qa-session-1b.md`) | `round-2-plan.md` (`docs/prompts/qa-round-2.md`) |
+| 1 (Dec 15) | `round-1-plan.md` | `round-1-report.md` | `fix-plan-1.md` (`docs/prompts/qa-session-1a.md`, `1b`, `1c`) | `round-2-plan.md` (`docs/prompts/qa-round-2.md`) |
 
 ## Running round 1's checks yourself (any Linux box or a cloud session)
 

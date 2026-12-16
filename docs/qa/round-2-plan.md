@@ -1,6 +1,6 @@
 # QA round 2: the deeper plan
 
-Runs after QA-1a and QA-1b (or on its date even if they slipped: then it reports what's still open). Cloud only.
+Runs after QA-1a, QA-1b and QA-1c (or on its date even if they slipped: then it reports what's still open). Cloud only.
 The session prompt is `docs/prompts/qa-round-2.md`; it writes `docs/qa/round-2-report.md`, `fix-plan-2.md` and
 `round-3-plan.md`, so the loop carries on.
 
@@ -13,6 +13,9 @@ the game feel on a slow phone.
   `propose-poison.mjs`, `room-restart.mjs` (both halves, with a restart), `browser-e2e.mjs` E1 to E7 and
   `reroll-probe.mjs`. A table of every QA1 finding: fixed (with the commit and the test that now guards it), still
   open (and where it's scheduled), or Nate's call.
+- Nate's three calls as QA-1c built them: no personal address or account id left in tracked docs; an online table
+  with no turn cap that ends by agreement (two people say yes; a no; a timeout; a knocked-out person not asked) and the
+  bots-only safety cap; the first visit's MB on an empty profile (round 1: 12.4) and offline after one game.
 - The three standard-fog checks at the tip, against the numbers pinned in `docs/prompts/orchestrator-13.md` (or a newer
   orchestrator prompt), so the fixes are proven to have moved nothing.
 

@@ -10,8 +10,10 @@ exists in the launch plan. Two cloud sessions do the code work; neither needs Na
 2. **QA-1b (cloud): the page** (`docs/prompts/qa-session-1b.md`). The top bar on ordinary phones, the lost first tap
    on Lock in, keyboard play on the map, the accessibility markup, security headers, and error reports from players'
    browsers.
-3. **QA round 2 (cloud)** (`round-2-plan.md`): every round-1 check again as a regression, then the deeper plan.
-4. Then the launch plan as before: session 36 (sign-in) on Nate's computer, 37, 38.
+3. **QA-1c (cloud): Nate's three calls** (`docs/prompts/qa-session-1c.md`): personal details out of the docs, no turn
+   limit online with an end-by-agreement vote, and a lighter first visit.
+4. **QA round 2 (cloud)** (`round-2-plan.md`): every round-1 check again as a regression, then the deeper plan.
+5. Then the launch plan as before: session 36 (sign-in) on Nate's computer, 37, 38.
 
 ## Where each finding goes
 
@@ -20,8 +22,8 @@ exists in the launch plan. Two cloud sessions do the code work; neither needs Na
 | QA1-23 | one junk order freezes a table | QA-1a part 1 | C6 passes in the main suite; a test for every order kind with each field missing; the alarm never throws |
 | QA1-24 | missing deal terms void everyone's turn | QA-1a part 1 | terms checked when offered; a throwing seat loses only its own orders, and is told |
 | QA1-01 | NaN gold, purse or troops from an order | QA-1a part 1 | A1 and C2 pass and live in the main suite; the three standard-fog checks unchanged |
-| QA1-02 | the repository is public | **Nate's call** (question below) | his answer is in `decisions.md` |
-| QA1-03 | big tables hit the 60-turn cap | **Nate's call**, then a rules session | his answer; round 2 measures 60 games at 20 seats first |
+| QA1-02 | the repository is public | **Nate: stays public**; QA-1c part 1 takes his email and the account details out of the docs | no personal address or account id in tracked docs (`wrangler.jsonc` keeps the id) |
+| QA1-03 | big tables hit the 60-turn cap | **Nate: no hard limit online**; QA-1c part 2 (end by agreement, a safety cap once only bots are left) | room tests of the vote; single player and standard fog unchanged; game lengths with no cap measured |
 | QA1-04 | launch list untouched since Oct 26 | sessions 36 and 37 (as planned) | — |
 | QA1-05 | lookalike names and chat | QA-1a part 2 | C4 passes; a test with each trick character |
 | QA1-06 | no nesting limit on orders | QA-1a part 1 | a 6-deep chain is dropped; the page's deepest preset still works |
@@ -31,7 +33,7 @@ exists in the launch plan. Two cloud sessions do the code work; neither needs Na
 | QA1-10 | no security headers | QA-1b part 3 | headers in `_headers` and the Worker's HTML; Pixi's strict-page module so no `unsafe-eval`; zero CSP violations in a full headless game |
 | QA1-11 | dependency advisories | QA-1a part 3 | `pnpm audit` has no critical or high in packages we can update within their major |
 | QA1-12 | 2 players: seat 2 wins more | round 2 (2,000 games, two seeds), then a balance session if real | — |
-| QA1-13 | 12.4 MB first download | **Nate's call** | his answer; QA-1b or a later session does it |
+| QA1-13 | 12.4 MB first download | **Nate: download what's needed first**; QA-1c part 3 | first-visit MB before and after; offline still works for a map once played |
 | QA1-14 | cut emoji | QA-1a part 2 | names and chat cut by code point |
 | QA1-15 | the fair line overclaims | QA-1a part 4 (the words) | the line says what it proves; the full record download goes to the "later" list |
 | QA1-16 | debug hooks in the shipped page | QA-1a part 4 | hooks only with `?debug` or the labs build; the screenshot scripts pass `?debug` |
@@ -51,11 +53,7 @@ exists in the launch plan. Two cloud sessions do the code work; neither needs Na
 | G7 | the turn cap isn't told to players | with QA1-03 | — |
 | G8 | no support line | 37's front page | — |
 
-## Questions for Nate (to ask in chat)
-1. **The repo (QA1-02):** make it private and pay for CI minutes (recommended: GitHub Pro is $4 a month and gives
-   3,000), private with CI only on the last push of a session, or keep it public and move your email and the account
-   id out of the docs?
-2. **The turn cap (QA1-03):** grow it with the table (60, plus 2 a seat past 8: 84 at 20 seats; recommended), keep 60
-   and say so in the lobby, or no hard cap online (a game ends when one House is left or everyone agrees)?
-3. **The first download (QA1-13):** cache the start-up and the map in play first and the rest as it's used
-   (recommended: a first visit downloads a few MB instead of 12), or keep caching everything for offline?
+## Nate's answers (Dec 15)
+1. The repo: **stay public**, and take his email and the account details out of the docs.
+2. The turn cap: **no hard limit online** (a game ends when one House is left or everyone still playing agrees).
+3. The first download: **download what's needed first**, the rest as it's used.
