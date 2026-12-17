@@ -16,7 +16,9 @@ the detail a developer needs.
    (the `qa/node_modules` link, Stryker, c8 and axe in a scratch folder): `qa/round-2/README.md`.
 3. 2 cores: run long jobs in the background with output to a file under `qa/round-3/out/`; check the file. One headless
    page at a time (a second WebGL page in one browser can stall the map's drawing in software GL: round 1).
-4. Install what you need into a scratch folder outside the repo (axe-core, Stryker) unless it should stay as a
+4. `pnpm typecheck` before every push that adds or changes a `*.qa.ts` file: CI's typecheck reads
+   `apps/web/test/qa/` (round 2's first four pushes went red on two loose types in its QA tests).
+5. Install what you need into a scratch folder outside the repo (axe-core, Stryker) unless it should stay as a
    devDependency (say why in the report).
 
 ## Read first

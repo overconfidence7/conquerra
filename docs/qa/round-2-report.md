@@ -430,6 +430,11 @@ under `wrangler dev` (Part 0), not on the preview (this workspace can't reach it
   the lobby, the guide, planning, chat and the replay at four sizes.
 - The Worker's words follow the voice guide; no spelling mistakes.
 
+## A note on this round's own pushes
+CI's `pnpm typecheck` reads `apps/web/test/qa/`, and two loose types in this round's new QA tests turned GitHub's
+check red from the round's first push (`9b1ccc6`) until `964dbe0` fixed them. Nothing in the game was affected; round
+3's prompt now says to typecheck before pushing QA tests.
+
 ## Product gaps
 Round 1's G1 (sign-in, purchase, front page), G2 (delete my account, download my data), G4 (admin view), G6 (saves on
 the device only) and G8 (no support line) are unchanged and still go where round 1 put them. G7 (the cap told to
