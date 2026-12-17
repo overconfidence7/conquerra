@@ -1,0 +1,46 @@
+
+ RUN  v3.2.7 /home/claude/conquerra
+
+stdout | apps/web/test/qa/table-stress.qa.ts > S1. the deadline race > lock-ins 50 ms before, at and 50 ms after the deadline, 20 times each: one resolution a turn, every time
+[S1] 10 turns raced; outcomes of Kit's lock-in: {"-50 ms":{"ok":4},"+0 ms (message first)":{"ok":2},"+50 ms":{"ok":3},"+0 ms (alarm first)":{"ok":1}}
+[S1] problems: -50 ms: turn 10 -> 10 (Nate's lock-in null; Kit's {"id":24,"ok":true,"update":{"playerId":"p2","view":{"gameId":"qs1","mapId":"embervale","turn":10,"me":{"id":"p2","name":"Kit","gold":5,"eliminatedTurn":10,"eli; waiting on []; paused false)
+
+stdout | apps/web/test/qa/table-stress.qa.ts > S2. the cost of a big table > one person and 19 bots on a random 400, to turn 60 or the end
+[S2] table made in 44.8 s; 7 turns; a turn (lock-in to the next turn) median 987 ms, worst 1263 ms
+[S2] biggest message to the person 95 KB; stored 675 KB (game 592 KB, randomMap 82 KB, table 0 KB, chat:0 0 KB)
+[S2] watch turn 5 again: 0 ms (refused); game over false, turn 7
+
+ ❯ apps/web/test/qa/table-stress.qa.ts (2 tests | 1 failed) 51376ms
+   × S1. the deadline race > lock-ins 50 ms before, at and 50 ms after the deadline, 20 times each: one resolution a turn, every time 808ms
+     → expected [ Array(1) ] to deeply equal []
+   ✓ S2. the cost of a big table > one person and 19 bots on a random 400, to turn 60 or the end  50566ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/web/test/qa/table-stress.qa.ts > S1. the deadline race > lock-ins 50 ms before, at and 50 ms after the deadline, 20 times each: one resolution a turn, every time
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "-50 ms: turn 10 -> 10 (Nate's lock-in null; Kit's {\"id\":24,\"ok\":true,\"update\":{\"playerId\":\"p2\",\"view\":{\"gameId\":\"qs1\",\"mapId\":\"embervale\",\"turn\":10,\"me\":{\"id\":\"p2\",\"name\":\"Kit\",\"gold\":5,\"eliminatedTurn\":10,\"eli; waiting on []; paused false)",[39m
+[31m+ ][39m
+
+ ❯ apps/web/test/qa/table-stress.qa.ts:65:22
+     63|     console.log(`[S1] ${done} turns raced; outcomes of Kit's lock-in: …
+     64|     console.log(`[S1] problems: ${problems.length ? problems.slice(0, …
+     65|     expect(problems).toEqual([]);
+       |                      ^
+     66|   });
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  08:58:58
+   Duration  59.99s (transform 5.56s, setup 0ms, collect 7.64s, tests 51.38s, environment 0ms, prepare 358ms)
+

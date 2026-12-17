@@ -1,0 +1,63 @@
+
+ RUN  v3.2.7 /home/claude/conquerra
+      Coverage enabled with v8
+
+ ✓ packages/engine/test/replay-fog.test.ts (10 tests) 12476ms
+   ✓ the step-by-step replay never leaks > rebuilds the real board at every step from the start of the turn and the event log  7135ms
+   ✓ the step-by-step replay never leaks > every replay event and every vision snapshot matches the real game at that step, and only where the player could see  5293ms
+ ✓ packages/engine/test/properties.test.ts (2 tests) 3576ms
+   ✓ engine properties > survives random orders and keeps every invariant  3187ms
+   ✓ engine properties > is deterministic: same seed and orders give byte-identical results  386ms
+ ✓ packages/engine/test/chaos.test.ts (30 tests) 2372ms
+ ✓ packages/engine/test/odds-promise.test.ts (4 tests) 1598ms
+   ✓ the odds preview keeps its promises > guaranteed always captures; impossible never does (any battle, any luck)  714ms
+   ✓ the odds preview keeps its promises > guaranteed always captures and impossible never does at a wall too (session 20b: the preview sees the shared garrison)  503ms
+   ✓ the odds preview keeps its promises > 35 against 1 always wins, at every luck level  320ms
+ ✓ packages/engine/test/intel.test.ts (8 tests) 915ms
+   ✓ last seen intel (v0.2 §8) > never remembers anything the player couldn't have seen at the time  881ms
+ ✓ packages/engine/test/wall-bonus.test.ts (7 tests) 762ms
+   ✓ walls that pay back: the stacking bonus (session 25) > guaranteed always captures and impossible never does at walls of every size (capped and uncapped, any luck, Siege or not)  711ms
+ ✓ packages/engine/test/spies.test.ts (27 tests) 695ms
+   ✓ spies: the fog never leaks (property) > random defences, armies and spy orders: views show only your own spies, spy reports only where you don't see, fooled reports keep the true owner and nothing says they're false  600ms
+ ✓ packages/engine/test/fate.test.ts (24 tests) 608ms
+ ✓ packages/engine/test/seat-rule.test.ts (11 tests) 643ms
+ ✓ packages/engine/test/combat.test.ts (8 tests) 121ms
+ ✓ packages/engine/test/blackout.test.ts (4 tests) 183ms
+ ✓ packages/engine/test/start-bonus.test.ts (5 tests) 157ms
+ ✓ packages/engine/test/diplomacy.test.ts (30 tests) 125ms
+ ✓ packages/engine/test/leaders.test.ts (38 tests) 103ms
+ ✓ packages/engine/test/clean.test.ts (67 tests) 68ms
+ ✓ packages/engine/test/history.test.ts (4 tests) 68ms
+ ✓ packages/engine/test/layout-versions.test.ts (4 tests) 102ms
+ ✓ packages/engine/test/saves.test.ts (10 tests) 54ms
+ ✓ packages/engine/test/spoils.test.ts (17 tests) 107ms
+ ✓ packages/engine/test/fallen.test.ts (17 tests) 70ms
+ ✓ packages/engine/test/resolve.test.ts (21 tests) 53ms
+ ✓ packages/engine/test/chain.test.ts (18 tests) 39ms
+ ✓ packages/engine/test/walls.test.ts (17 tests) 54ms
+ ✓ packages/engine/test/passage.test.ts (13 tests) 41ms
+ ✓ packages/engine/test/personalities.test.ts (4 tests) 26ms
+ ✓ packages/engine/test/sea.test.ts (5 tests) 31ms
+ ✓ packages/engine/test/explain.test.ts (7 tests) 23ms
+ ✓ packages/engine/test/fog.test.ts (10 tests) 41ms
+ ✓ packages/engine/test/specialists.test.ts (10 tests) 32ms
+ ✓ packages/engine/test/culture-ladder.test.ts (5 tests) 33ms
+ ✓ packages/engine/test/culture.test.ts (9 tests) 34ms
+ ✓ packages/engine/test/presets.test.ts (8 tests) 32ms
+ ✓ packages/engine/test/recruit.test.ts (7 tests) 21ms
+ ✓ packages/engine/test/rng.test.ts (5 tests) 16ms
+ ✓ packages/engine/test/text.test.ts (8 tests) 7ms
+
+ Test Files  35 passed (35)
+      Tests  474 passed (474)
+   Start at  08:51:31
+   Duration  86.38s (transform 1.86s, setup 0ms, collect 47.76s, tests 25.29s, environment 10ms, prepare 3.80s)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 97.26% ( 4523/4650 )
+Branches     : 89.17% ( 3263/3659 )
+Functions    : 95.95% ( 380/396 )
+Lines        : 97.26% ( 4523/4650 )
+================================================================================

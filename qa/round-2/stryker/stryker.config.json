@@ -1,0 +1,43 @@
+{
+ "$comment": "QA round 2, Part 1: mutation testing on the engine's hottest files. Needs @stryker-mutator/core and vitest-runner 8.7.1 in a scratch folder (the plugins path) and is run from the repo root: node /home/claude/scratch/node_modules/@stryker-mutator/core/bin/stryker.js run qa/round-2/stryker/stryker.config.json",
+ "testRunner": "vitest",
+ "plugins": [
+  "/home/claude/scratch/node_modules/@stryker-mutator/vitest-runner/dist/src/index.js"
+ ],
+ "vitest": {
+  "configFile": "qa/round-2/stryker/vitest.mutation.config.ts"
+ },
+ "coverageAnalysis": "perTest",
+ "mutate": [
+  "packages/engine/src/combat.ts",
+  "packages/engine/src/economy.ts",
+  "packages/engine/src/walls.ts",
+  "packages/engine/src/clean.ts"
+ ],
+ "ignorePatterns": [
+  "art",
+  "sound",
+  "docs",
+  "apps",
+  "qa/round-1",
+  "qa/round-2/out",
+  "qa/node_modules",
+  ".wrangler",
+  ".claude",
+  "dist"
+ ],
+ "concurrency": 2,
+ "timeoutMS": 60000,
+ "reporters": [
+  "json",
+  "clear-text",
+  "progress"
+ ],
+ "jsonReporter": {
+  "fileName": "qa/round-2/out/stryker/mutation.json"
+ },
+ "tempDirName": ".stryker-tmp",
+ "cleanTempDir": true,
+ "disableTypeChecks": false,
+ "tsconfigFile": "tsconfig.base.json"
+}

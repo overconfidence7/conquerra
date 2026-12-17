@@ -1,0 +1,621 @@
+Docs vs code: docs/rules-reference.md against the game's values
+Claims checked: 277. OK: 263. Mismatches: 14. Quotes not found in the doc: 0.
+
+== Mismatches ==
+- doc:17  "(2, 4 or 6, never more than 6)"
+    head-start sizes incl. big tables and layout versions (11 to 20 players, sessions 34/34b): doc [2,4,6], code [1,2,3,4,5,6]  (packages/content/data/maps/big-tables.json, layout-versions.json layouts[].bonus)
+    note: max 6 holds; the big-table layouts also give 1, 3 and 5
+- doc:31  "(Longer timers, up to a week, come with online games.)"
+    longest online timer (s): doc 604800, code 86400  (apps/web/src/logic/timer.ts:13)
+    note: rules.game.turnTimerSecondsMax is 604800 (a week), but online offers at most 24 h
+- doc:47  "Music (25%, so the music sits well under everything)"
+    default music volume: doc 0.25, code 0.5  (apps/web/src/sound/settings.ts:22)
+    note: session 25b moved the Music slider's default to 50% on a new curve (settings.ts:9-12: 50% is about a fifth of session 24's level)
+- doc:158  "Culture 2: defends +12%, shrugs off 30% of unrest, +1 gold. Culture 4 in Pinemark"
+    card at culture 2: defends %, shrugs off %, gold: doc [12,30,1], code [12,30,2]  (apps/web/src/map/card.ts:68 (defends level×defensePerLevel, shrugs off protection, +level×incomePerLevel gold))
+    note: +1 gold a level since session 19, so culture 2 gives +2 (the card says +2)
+- doc:160  "Culture 2: defends +12%, shrugs off 30% of unrest, +1 gold, unlocks Siege"
+    card at culture 2: defends %, shrugs off %, gold: doc [12,30,1], code [12,30,2]  (apps/web/src/map/card.ts:68 (defends level×defensePerLevel, shrugs off protection, +level×incomePerLevel gold))
+    note: same example, same stale +1
+- doc:168  "Each full province you hold: its bonus (2 to 3)"
+    province bonus range, official maps: doc [2,3], code [2,4]  (packages/content/data/maps/<each catalog map>.json provinces[].bonus)
+    note: bonus 4 provinces: embervale 3, greatmarch 2, shattered-isles 0, twin-realms 4, moon-coast 2, ringsea 5, crownlands 4, wyrmland 9, ashwing 5, sundered-crowns 8, krakenmere 7, rootholm 7
+- doc:183  "The host can set luck from 0% to 100%"
+    luck the lobby offers (min, max): doc [0,1], code [0,0.5]  (apps/web/src/logic/lobbyText.ts:7-12 (LUCK))
+    note: the engine and server accept 0 to 1 (packages/engine/src/setup.ts:127, apps/web/server/online.ts:67), but the lobby's choices stop at 50% (None 0, Low 15, Normal 30, High 50)
+- doc:256  "No capital spot is more than 4 times as exposed as the safest"
+    exposure band above 12 players (current version): doc 4, code 6  (packages/content/data/random-maps.json (version 8).bandAbove)
+    note: layouts for more than 12 players are judged by the looser band (sessions 34b/35)
+- doc:256  "**300, 4 to 10 (8 to 10 suggested), and 400, 6 to 10 (10 suggested)**"
+    300: min, max, suggested min-max: doc [4,10,8,10], code [4,20,8,10]  (packages/mapgen/src/randomId.ts:37,67 (RANDOM_SEATS_NOW))
+    note: session 34 to 35 raised the big sizes' seats (random map version 8: seats 300 → 20, 400 → 20)
+- doc:256  "**300, 4 to 10 (8 to 10 suggested), and 400, 6 to 10 (10 suggested)**"
+    400: min, max, suggested min-max: doc [6,10,10,10], code [6,20,10,10]  (packages/mapgen/src/randomId.ts:38,67 (RANDOM_SEATS_NOW))
+- doc:319  "and up to 3 levels of culture a turn where they protect"
+    Turtle Steward culture a turn: doc 3, code 2  (packages/content/data/personalities.json:375)
+    note: used as .slice(0, turtle.culture) on one-level culture wishes (packages/bots/src/marshal/steward.ts:318, 326)
+- doc:320  "such as Embervale with 4 or more or Greatmarch with 8 to 10"
+    crowded from (players): Embervale, Greatmarch: doc [4,8], code [4,7]  (packages/engine/src/leaders.ts:128 (territories / players <= crowdedTerritories))
+    note: 80 / 7 = 11.4, so Greatmarch is crowded from 7 players
+- doc:618  "random maps of 400 territories seat up to 16 and of 300 up to 12 (an archipelago 10)"
+    random 400 / 300 / archipelago seats: doc [16,12,10], code [20,20,10]  (packages/mapgen/src/randomId.ts:67 (RANDOM_SEATS_NOW), random-maps.json version 8 seats)
+    note: random map version 7 (34b) seated 400 up to 20 and 300 up to 16; version 8 (session 35) seats 300 up to 20 too
+- doc:618  "Krakenmere up to 13"
+    Krakenmere seats: doc 13, code 14  (packages/content/src/bigTables.ts:41 + packages/content/data/maps/layout-versions.json (version 3 krakenmere.maxPlayers))
+    note: layout version 3 (session 34b) adds a 14-player Krakenmere layout
+
+== Not located in code ==
+- doc:11  "In testing, fewer than 1 in 100 games got there.": a simulator result, not a value in code
+- doc:16  "Embervale 4 in session 19. 13 more in 20b": history of which layouts were replaced (14 in all), not checkable from the data
+- doc:22  "A custom one takes a few (the map 2, the bots 2 each, a rule 3": tap counts (UI flow), not a value
+- doc:95  "On a phone: 4 taps for the shortest way, 5 for the full sweep.": tap counts
+- doc:266  "without the guard, 14% of Marshals were knocked out on turn 1": simulator result
+- doc:359  "It matches or beats a Marshal planning the same seat on 9 turns in 10.": simulator result
+- doc:356  "about 100 a turn while finishing on Wyrmland, up to about 300 on Rootholm": simulator observation (the engine's own cap is MAX_ORDERS 400, packages/engine/src/clean.ts:30)
+- doc:350  "from up to two steps away, where that's enough": inside the finishing planner's logic, no named setting
+- doc:357  "each from the territory of yours next to it that can gather the most within 3 steps": inside sweep.ts logic, no named setting
+- doc:325  "| **Hold here** |": the command table's tap counts (3, 4, 4 + 1 a province, 5) are UI flow
+- doc:611  "since session 20d your Steward walls in about three games in four, from about turn 13": simulator result
+- doc:618  "(Rootholm with 20: about 53 turns, half the games reach turn 60)": simulator result
+- doc:618  "then "and 12 more"": an example of the phone's Houses panel, depends on the table
+- doc:649  "Or jump in: a 4-player game on Embervale": the line is built from the lobby's current map and bots (apps/web/src/ui/Lobby.tsx:356); its default table wasn't found as one constant
+- doc:554  "Send takes 3 taps": tap count
+- doc:500  "(4 taps from opening the Players panel on a phone)": tap count
+- doc:645  "about 5 minutes each": lesson length is a design target, not a value
+- doc:586  "One spy about pays for itself.": simulator result
+
+== Every claim ==
+ok   doc:9    Conquest turn limit default: doc 20 | code 20  (packages/content/data/rules.json:486)
+      "(20 unless the host picks another)"
+ok   doc:9    score formula: doc "owned + provinces * 3 + Math.floor(gold / 10)" | code "owned + provinces * 3 + Math.floor(gold / 10)"  (packages/engine/src/economy.ts:141)
+      "Score = territories + 3 per full province + 1 per 10 gold"
+ok   doc:10   Conquest suggested from: doc 8 | code 8  (packages/content/data/rules.json:487)
+      "**Conquest for 8 or more players**"
+ok   doc:11   hard turn cap: doc 60 | code 60  (packages/content/data/rules.json:485)
+      "Classic games also stop at turn 60"
+ok   doc:14   start troops: doc 12 | code 12  (packages/content/data/rules.json:149)
+      "**12 troops** there"
+ok   doc:14   start gold: doc 20 | code 20  (packages/content/data/rules.json:142)
+      "**20 gold**, and their **Leader**"
+ok   doc:17   head-start sizes on the maps' own layouts (2 to 10 players): doc [2,4,6] | code [2,4,6]  (packages/content/data/maps/*.json capitalLayouts[].bonus)
+      "(2, 4 or 6, never more than 6)"
+BAD  doc:17   head-start sizes incl. big tables and layout versions (11 to 20 players, sessions 34/34b): doc [2,4,6] | code [1,2,3,4,5,6]  (packages/content/data/maps/big-tables.json, layout-versions.json layouts[].bonus)
+      "(2, 4 or 6, never more than 6)"
+ok   doc:19   neutral troops: doc 1 | code 1  (packages/content/data/rules.json:150)
+      "Every other territory starts neutral with **1 troop**"
+ok   doc:20   House colours a person can pick: doc 10 | code 10  (apps/web/src/map/houses.ts:78)
+      "pick another of the ten in the lobby"
+ok   doc:21   default luck: doc 0.3 | code 0.3  (packages/content/data/rules.json:111)
+      "the **luck level** (30% by default)"
+ok   doc:31   single-player timer choices (s): doc [60,180,300,600] | code [60,180,300,600]  (apps/web/src/logic/timer.ts:7)
+      "**1, 3, 5 (default) or 10 minutes**"
+ok   doc:31   default timer (s): doc [300,300] | code [300,300]  (apps/web/src/logic/timer.ts:8, packages/content/data/rules.json:482)
+      "**1, 3, 5 (default) or 10 minutes**"
+BAD  doc:31   longest online timer (s): doc 604800 | code 86400  (apps/web/src/logic/timer.ts:13)
+      "(Longer timers, up to a week, come with online games.)"
+ok   doc:33   timer gold / red (ms): doc [60000,15000] | code [60000,15000]  (apps/web/src/logic/timer.ts:16, apps/web/src/logic/timer.ts:17)
+      "It turns **gold at 1 minute** left and **red at 15 seconds**"
+ok   doc:37   single-player grace after replay (ms): doc 3000 | code 3000  (apps/web/src/host/localGame.ts:134)
+      "plus 3 seconds to glance at the report"
+ok   doc:43   replay target max (ms): doc 20000 | code 20000  (apps/web/src/replay/timeline.ts:52)
+      "A typical turn takes about 10 to 20 seconds"
+ok   doc:45   title cards per turn: doc 2 | code 2  (apps/web/src/replay/titles.ts:32)
+      "at most two a turn, only for what you saw"
+ok   doc:47   march drums from (troops): doc 20 | code 20  (apps/web/src/sound/plan.ts:53)
+      "drums for an army of 20 or more on the march"
+ok   doc:47   replay sounds at once: doc [2,2] | code [2,2]  (apps/web/src/sound/plan.ts:53, apps/web/src/sound/mixer.ts:25)
+      "never more than two at once and one of each kind per moment"
+ok   doc:47   ticks from (ms left): doc "left >= 10_000" | code "left >= 10_000"  (apps/web/src/ui/TopBar.tsx:22)
+      "soft ticks in the timer's last 10 seconds"
+ok   doc:47   default master volume: doc 0.7 | code 0.7  (apps/web/src/sound/settings.ts:22)
+      "Master (70%)"
+BAD  doc:47   default music volume: doc 0.25 | code 0.5  (apps/web/src/sound/settings.ts:22)
+      "Music (25%, so the music sits well under everything)"
+ok   doc:47   default effects volume: doc 0.8 | code 0.8  (apps/web/src/sound/settings.ts:22)
+      "Sound effects (80%)"
+ok   doc:51   Initiative cooldown: doc 3 | code 3  (packages/content/data/rules.json:155)
+      "**Seize the Initiative**: one order goes before everyone else's. Then it rests for 3 turns."
+ok   doc:52   Lie in Wait cooldown: doc 2 | code 2  (packages/content/data/rules.json:156)
+      "**Lie in Wait**: one order goes after everyone else's. Then it rests for 2 turns."
+ok   doc:58   troop cost: doc 2 | code 2  (packages/content/data/rules.json:4)
+      "Buy troops (2 gold each)"
+ok   doc:58   share chips: doc [0.75,0.5,0.25] | code [0.75,0.5,0.25]  (packages/engine/src/amounts.ts:19)
+      "All, 3/4, 1/2 or 1/4 of your gold"
+ok   doc:71   garrison left behind: doc 1 | code 1  (packages/content/data/rules.json:151)
+      "Everyone except the 1 troop that must stay"
+ok   doc:76   garrison left behind: doc 1 | code 1  (packages/content/data/rules.json:151)
+      "A share always sends **at least 1** and always **leaves 1** behind"
+ok   doc:88   cavalry move: doc 2 | code 2  (packages/content/data/rules.json:14)
+      "**Cavalry** still moves **2 territories inside one order**"
+ok   doc:89   Leader bonus: doc 0.2 | code 0.2  (packages/content/data/rules.json:154)
+      "takes it along **by default** (+20%)"
+ok   doc:93   sweep band width: doc 3 | code 3  (packages/content/data/rules.json:479)
+      "band about 3 territories wide"
+ok   doc:93   sweep order cap: doc 120 | code 120  (apps/web/src/logic/paths.ts:41)
+      "(up to 120 orders)"
+ok   doc:95   passage through at most: doc 3 | code 3  (packages/content/data/rules.json:446)
+      "(at most 3 territories in one move)"
+ok   doc:119  specialists per army: doc 2 | code 2  (packages/content/data/rules.json:9)
+      "plus **up to 2 specialists**"
+ok   doc:126  cavalry cost/upkeep/culture: doc [8,1,0] | code [8,1,0]  (packages/content/data/rules.json:11, packages/content/data/rules.json:12, packages/content/data/rules.json:13)
+      "| **Cavalry** | 8 | 1 | none |"
+ok   doc:127  scouts cost/upkeep/culture: doc [5,0,0] | code [5,0,0]  (packages/content/data/rules.json:17, packages/content/data/rules.json:18, packages/content/data/rules.json:19)
+      "| **Scouts** | 5 | 0 | none |"
+ok   doc:127  scouts vision: doc 1 | code 1  (packages/content/data/rules.json:20)
+      "The army **sees 1 territory further** through fog"
+ok   doc:128  siege cost/upkeep/culture: doc [10,1,2] | code [10,1,2]  (packages/content/data/rules.json:23, packages/content/data/rules.json:24, packages/content/data/rules.json:25)
+      "| **Siege** | 10 | 1 | 2 |"
+ok   doc:129  engineers cost/upkeep/culture: doc [8,1,2] | code [8,1,2]  (packages/content/data/rules.json:29, packages/content/data/rules.json:30, packages/content/data/rules.json:31)
+      "| **Engineers** | 8 | 1 | 2 |"
+ok   doc:130  healers cost/upkeep/culture: doc [10,1,3] | code [10,1,3]  (packages/content/data/rules.json:34, packages/content/data/rules.json:35, packages/content/data/rules.json:36)
+      "| **Healers** | 10 | 1 | 3 |"
+ok   doc:130  healer reduction / cap: doc [0.25,0.4] | code [0.25,0.4]  (packages/content/data/rules.json:37, packages/content/data/rules.json:38)
+      "The army **loses 25% fewer troops** in battle (two healers: 40%, the cap)"
+ok   doc:131  rangers cost/upkeep/culture: doc [9,1,4] | code [9,1,4]  (packages/content/data/rules.json:41, packages/content/data/rules.json:42, packages/content/data/rules.json:43)
+      "| **Rangers** (session 15) | 9 | 1 | 4 |"
+ok   doc:131  rangers' terrains: doc ["forest","hills","swamp"] | code ["forest","hills","swamp"]  (packages/content/data/rules.json:44)
+      "forest, hills and swamp **defend like plains**"
+ok   doc:132  standard-bearer cost/upkeep/culture: doc [12,1,6] | code [12,1,6]  (packages/content/data/rules.json:47, packages/content/data/rules.json:48, packages/content/data/rules.json:49)
+      "| **Standard-bearer** (session 15) | 12 | 1 | 6 |"
+ok   doc:132  standard-bearer bonus: doc 0.1 | code 0.1  (packages/content/data/rules.json:50)
+      "This army **attacks 10% stronger**"
+ok   doc:139  culture max: doc 5 | code 5  (packages/content/data/rules.json:116)
+      "**one culture number, from 0 to 5**"
+ok   doc:139  culture costs: doc [3,4,6,8,10] | code [3,4,6,8,10]  (packages/content/data/rules.json:117)
+      "**3, 4, 6, 8, 10** gold for levels 1 to 5"
+ok   doc:139  culture 0 to 5 total: doc 31 | code 31  (packages/content/data/rules.json (sum of culture.investCost))
+      "from 0 to 5 in a single turn for 31 gold"
+ok   doc:141  culture defence per level / at 5: doc [0.06,0.3] | code [0.06,0.3]  (packages/content/data/rules.json culture.defensePerLevel (× max))
+      "defend **6% better** (+30% at level 5)"
+ok   doc:142  culture income per level: doc 1 | code 1  (packages/content/data/rules.json:124)
+      "**+1 gold per turn per level**"
+ok   doc:142  province bonus per culture level: doc 0.5 | code 0.5  (packages/content/data/rules.json:126)
+      "grows by 0.5 per level of its average culture"
+ok   doc:143  culture protection per level / cap: doc [0.15,0.75] | code [0.15,0.75]  (packages/content/data/rules.json:127, packages/content/data/rules.json:128)
+      "each level blocks 15% of bad effects there (up to 75%)"
+ok   doc:145  wall needs culture / fort: doc [5,true] | code [5,true]  (packages/content/data/rules.json:133, packages/content/data/rules.json:134)
+      "culture 5 and a fort make a territory walled"
+ok   doc:146  culture kept on capture: doc 0 | code 0  (packages/content/data/rules.json:125)
+      "(The share kept is `rules.culture.keptOnCapture`, 0.)"
+ok   doc:152  ladder step 0: doc [0,0] | code [0,0]  (packages/content/data/rules.json:13, packages/content/data/rules.json:19)
+      "| 0 | Cavalry, Scouts |"
+ok   doc:153  ladder step 2: doc [2,2] | code [2,2]  (packages/content/data/rules.json:25, packages/content/data/rules.json:31)
+      "| 2 | Siege, Engineers |"
+ok   doc:154  ladder step 3: doc 3 | code 3  (packages/content/data/rules.json:36)
+      "| 3 | Healers |"
+ok   doc:155  ladder step 4: doc 4 | code 4  (packages/content/data/rules.json:43)
+      "| 4 | **Rangers** |"
+ok   doc:156  ladder step 6: doc 6 | code 6  (packages/content/data/rules.json:49)
+      "| 6 | **Standard-bearer** |"
+BAD  doc:158  card at culture 2: defends %, shrugs off %, gold: doc [12,30,1] | code [12,30,2]  (apps/web/src/map/card.ts:68 (defends level×defensePerLevel, shrugs off protection, +level×incomePerLevel gold))
+      "Culture 2: defends +12%, shrugs off 30% of unrest, +1 gold. Culture 4 in Pinemark"
+ok   doc:158  standard-bearer culture: doc 6 | code 6  (packages/content/data/rules.json:49)
+      "Next: Standard-bearer at 6"
+ok   doc:158  standard-bearer culture: doc 6 | code 6  (packages/content/data/rules.json:49)
+      "("Needs 6 culture in this province")"
+ok   doc:159  Captain's standard-bearer army size: doc "here.troops >= 20" | code "here.troops >= 20"  (packages/bots/src/captain.ts:149)
+      "a Standard-bearer for a big army (20 or more)"
+BAD  doc:160  card at culture 2: defends %, shrugs off %, gold: doc [12,30,1] | code [12,30,2]  (apps/web/src/map/card.ts:68 (defends level×defensePerLevel, shrugs off protection, +level×incomePerLevel gold))
+      "Culture 2: defends +12%, shrugs off 30% of unrest, +1 gold, unlocks Siege"
+ok   doc:160  first culture level cost: doc 3 | code 3  (packages/content/data/rules.json:117)
+      ""No culture yet: raising it costs 3 gold""
+ok   doc:166  terrain income: doc [2,1,1,1,0] | code [2,1,1,1,0]  (packages/content/data/rules.json:77, packages/content/data/rules.json:81, packages/content/data/rules.json:85, packages/content/data/rules.json:89, packages/content/data/rules.json:93)
+      "plains 2, forest 1, hills 1, mountains 1, swamp 0"
+ok   doc:167  capital income: doc 8 | code 8  (packages/content/data/rules.json:143)
+      "Your capital (if you still hold it): +8."
+BAD  doc:168  province bonus range, official maps: doc [2,3] | code [2,4]  (packages/content/data/maps/<each catalog map>.json provinces[].bonus)
+      "Each full province you hold: its bonus (2 to 3)"
+ok   doc:169  market income: doc 2 | code 2  (packages/content/data/rules.json:62)
+      "A market: +2."
+ok   doc:172  upkeep-free territories: doc 10 | code 10  (packages/content/data/rules.json:144)
+      "your first 10 territories are free"
+ok   doc:172  upkeep rate / exponent: doc [0.35,1.25] | code [0.35,1.25]  (packages/content/data/rules.json:145, packages/content/data/rules.json:146)
+      "(0.35 × extra territories^1.25, rounded)"
+ok   doc:172  upkeep rounded: doc "Math.round(e.upkeepRate * Math.pow(over, e.upkeepExponent))" | code "Math.round(e.upkeepRate * Math.pow(over, e.upkeepExponent))"  (packages/engine/src/economy.ts:19)
+      "(0.35 × extra territories^1.25, rounded)"
+ok   doc:179  default luck: doc 0.3 | code 0.3  (packages/content/data/rules.json:111)
+      "## 9. Combat (about 70% skill, 30% luck)"
+ok   doc:180  border attack multipliers: doc [0.8,0.85,0.75] | code [0.8,0.85,0.75]  (packages/content/data/rules.json:101, packages/content/data/rules.json:104, packages/content/data/rules.json:107)
+      "(river crossing ×0.8, mountain pass ×0.85, sea lane ×0.75)"
+ok   doc:180  Leader bonus: doc 0.2 | code 0.2  (packages/content/data/rules.json:154)
+      "× Leader bonus (+20% if your Leader goes along)"
+ok   doc:181  terrain defence: doc [1,1.2,1.3,1.6,1.1] | code [1,1.2,1.3,1.6,1.1]  (packages/content/data/rules.json:76, packages/content/data/rules.json:80, packages/content/data/rules.json:84, packages/content/data/rules.json:88, packages/content/data/rules.json:92)
+      "(plains ×1.0, forest ×1.2, hills ×1.3, mountains ×1.6, swamp ×1.1)"
+ok   doc:181  fort defence: doc 1.6 | code 1.6  (packages/content/data/rules.json:57)
+      "finished fort (×1.6, unless siege cancels it)"
+ok   doc:181  culture defence per level: doc 0.06 | code 0.06  (packages/content/data/rules.json:129)
+      "× culture (+6% a level, §7)"
+ok   doc:182  attack kill rate: doc 1 | code 1  (packages/content/data/rules.json:112)
+      "kills **1.0** defender"
+ok   doc:182  defence kill rate: doc 0.6 | code 0.6  (packages/content/data/rules.json:113)
+      "kills **0.6** attackers"
+ok   doc:183  luck spread: doc 0.3 | code 0.3  (packages/content/data/rules.json:111)
+      "up to 30% either way around that average"
+BAD  doc:183  luck the lobby offers (min, max): doc [0,1] | code [0,0.5]  (apps/web/src/logic/lobbyText.ts:7-12 (LUCK))
+      "The host can set luck from 0% to 100%"
+ok   doc:195  fort cost / build turns / defence: doc [8,2,1.6] | code [8,2,1.6]  (packages/content/data/rules.json:55, packages/content/data/rules.json:56, packages/content/data/rules.json:57)
+      "| **Fort** | 8 | Ready at the end of next turn | Defense ×1.6 |"
+ok   doc:196  market cost / build turns / income: doc [6,1,2] | code [6,1,2]  (packages/content/data/rules.json:60, packages/content/data/rules.json:61, packages/content/data/rules.json:62)
+      "| **Market** | 6 | Ready at the end of this turn | +2 gold per turn |"
+ok   doc:197  barracks cost / build turns: doc [6,1] | code [6,1]  (packages/content/data/rules.json:65, packages/content/data/rules.json:66)
+      "| **Barracks** | 6 | Ready at the end of this turn | Recruit and hire here |"
+ok   doc:198  watchtower cost / build turns / vision: doc [4,1,1] | code [4,1,1]  (packages/content/data/rules.json:69, packages/content/data/rules.json:70, packages/content/data/rules.json:71)
+      "| **Watchtower** | 4 | Ready at the end of this turn | See 1 territory further |"
+ok   doc:207  watchtower / scouts vision: doc [1,1] | code [1,1]  (packages/content/data/rules.json:71, packages/content/data/rules.json:20)
+      "Watchtowers and scouts see 1 territory further"
+ok   doc:222  fog fade (ms): doc 333 | code 300  (apps/web/src/render/pixi/PixiMapRenderer.ts:26)  [within 15%]
+      "(about a third of a second)"
+ok   doc:241  shortest border / typical (~90 units, checks.ts:202): doc 0.25 | code 0.24444444444444444  (packages/mapgen/src/checks.ts:203)  [within 15%]
+      "at least a quarter of a typical one"
+ok   doc:244  sea lane: doc 0.75 | code 0.75  (packages/content/data/rules.json:107)
+      "attack strength ×0.75 (an army landing from boats)"
+ok   doc:245  narrowest pass / typical border: doc 0.333 | code 0.3111111111111111  (packages/mapgen/src/checks.ts:205)  [within 15%]
+      "an opening at least about a third of a territory wide"
+ok   doc:245  pass: doc 0.85 | code 0.85  (packages/content/data/rules.json:104)
+      "Attacking through a pass: ×0.85"
+ok   doc:246  mountains defence: doc 1.6 | code 1.6  (packages/content/data/rules.json:88)
+      "just very easy to defend (defense ×1.6)"
+ok   doc:247  river: doc 0.8 | code 0.8  (packages/content/data/rules.json:101)
+      "Attacking across a river: ×0.8"
+ok   doc:249  fort defence: doc 1.6 | code 1.6  (packages/content/data/rules.json:57)
+      "A fort on a pass or a sea-lane landing (defense ×1.6"
+ok   doc:252  embervale: territories, provinces, suits min-max, passes, sea lanes: doc [40,8,4,6,3,3] | code [40,8,4,6,3,3]  (packages/content/data/maps/embervale.json)
+      "**Embervale**: 40 territories, 8 provinces, suits 4 to 6 players. 3 passes, 3 sea lanes."
+ok   doc:253  greatmarch: territories, provinces, suits min-max, passes, sea lanes: doc [80,20,8,10,8,3] | code [80,20,8,10,8,3]  (packages/content/data/maps/greatmarch.json)
+      "**Greatmarch**: 80 territories, 20 provinces, suits 8 to 10 players. 8 passes, 3 sea lanes."
+ok   doc:255  ashwing: territories, suits min-max: doc [160,6,8] | code [160,6,8]  (packages/content/data/maps/ashwing.json)
+      "**Ashwing** (a phoenix, 160 territories, suits 6 to 8)"
+ok   doc:255  sundered-crowns: territories, suits min-max: doc [160,6,8] | code [160,6,8]  (packages/content/data/maps/sundered-crowns.json)
+      "**The Sundered Crowns** (twin continents, 160, suits 6 to 8)"
+ok   doc:255  krakenmere: territories, suits min-max: doc [200,8,10] | code [200,8,10]  (packages/content/data/maps/krakenmere.json)
+      "**Krakenmere** (a kraken, 200, suits 8 to 10)"
+ok   doc:255  rootholm: territories, suits min-max: doc [200,8,10] | code [200,8,10]  (packages/content/data/maps/rootholm.json)
+      "**Rootholm** (a tree of life, 200, suits 8 to 10)"
+ok   doc:256  random map sizes: doc [40,80,120,200,300,400] | code [40,80,120,200,300,400]  (packages/mapgen/src/randomId.ts:8)
+      "Pick a **size** (40, 80, 120, 200, 300 or 400 territories)"
+ok   doc:256  tries per seed: doc 6 | code 6  (packages/mapgen/src/seed.ts:46)
+      "A seed gets six tries"
+ok   doc:256  harder spot threshold: doc 1.5 | code 1.5  (packages/mapgen/src/random.ts:88)
+      "at least 1.5 times as exposed as the middle spot"
+ok   doc:256  harder spots cap: doc ".slice(0, Math.floor(l.players / 3))" | code ".slice(0, Math.floor(l.players / 3))"  (packages/mapgen/src/random.ts:98)
+      "a third of the table at most"
+ok   doc:256  graded head start cap: doc 6 | code 6  (packages/content/data/random-maps.json (version 8).grade.cap)
+      "**Exposed spots start with extra troops (up to 6)**"
+ok   doc:256  market + 1 culture: gold, defence: doc [3,0.06] | code [3,0.06]  (packages/content/data/random-maps.json (version 8).start + rules.json)
+      "+3 gold a turn and +6% defence there"
+ok   doc:256  exposure band (current version): doc 4 | code 4  (packages/content/data/random-maps.json (version 8).band)
+      "No capital spot is more than 4 times as exposed as the safest"
+BAD  doc:256  exposure band above 12 players (current version): doc 4 | code 6  (packages/content/data/random-maps.json (version 8).bandAbove)
+      "No capital spot is more than 4 times as exposed as the safest"
+ok   doc:256  40: min, max, archipelago max: doc [2,6,5] | code [2,6,5]  (packages/mapgen/src/randomId.ts:30-41,69-74)
+      "40 territories, 2 to 6 players (an archipelago 2 to 5)"
+ok   doc:256  80 and 120: min, max: doc [2,8,2,8] | code [2,8,2,8]  (packages/mapgen/src/randomId.ts:30-41)
+      "80 and 120, 2 to 8"
+ok   doc:256  200: min, max: doc [2,10] | code [2,10]  (packages/mapgen/src/randomId.ts:30-41)
+      "200, 2 to 10"
+BAD  doc:256  300: min, max, suggested min-max: doc [4,10,8,10] | code [4,20,8,10]  (packages/mapgen/src/randomId.ts:37,67 (RANDOM_SEATS_NOW))
+      "**300, 4 to 10 (8 to 10 suggested), and 400, 6 to 10 (10 suggested)**"
+BAD  doc:256  400: min, max, suggested min-max: doc [6,10,10,10] | code [6,20,10,10]  (packages/mapgen/src/randomId.ts:38,67 (RANDOM_SEATS_NOW))
+      "**300, 4 to 10 (8 to 10 suggested), and 400, 6 to 10 (10 suggested)**"
+ok   doc:264  Marshal max hops: doc [6,6] | code [6,6]  (packages/content/data/personalities.json:23, packages/content/data/personalities.json:31)
+      "chaining on whenever the next hop is likely to win, up to 6 hops"
+ok   doc:264  Marshal opening turns: doc 14 | code 14  (packages/content/data/personalities.json:28)
+      "It **expands hardest in the first 14 turns**"
+ok   doc:265  big-table runaway: from, share, min share, lead: doc [6,0.33,0.22,1.6] | code [6,0.33,0.22,1.6]  (packages/content/data/personalities.json:8, packages/content/data/personalities.json:9, packages/content/data/personalities.json:10, packages/content/data/personalities.json:11)
+      "From 6 players a third of the map, or 22% and 1.6 times anyone else"
+ok   doc:265  pace runaway: turns, lead, share: doc [3,2,0.18] | code [3,2,0.18]  (packages/content/data/personalities.json:12, packages/content/data/personalities.json:13, packages/content/data/personalities.json:14)
+      "it gained the most land in the last 3 turns, twice as fast as the next, and holds 18% already"
+ok   doc:265  runaway stick turns: doc 3 | code 3  (packages/content/data/personalities.json:15)
+      "and keeps naming it for 3 turns"
+ok   doc:265  runaway joint war length: doc [6,"turns: rules.diplomacy.war.maxTurns"] | code [6,"turns: rules.diplomacy.war.maxTurns"]  (packages/content/data/rules.json:445, packages/bots/src/marshal/talk.ts:131)
+      "proposes a **joint war** against it at once, for 6 turns"
+ok   doc:266  capital guard: reach, steps, turns, opening: doc [0.5,3,3,0.5] | code [0.5,3,3,0.5]  (packages/content/data/personalities.json:39, packages/content/data/personalities.json:38, packages/content/data/personalities.json:40, packages/content/data/personalities.json:41)
+      "half of the biggest rival army it knows of within 3 steps, and for the first 3 turns half its own stack"
+ok   doc:268  finish: territories, share: doc [6,0.1] | code [6,0.1]  (packages/content/data/rules.json:166, packages/content/data/rules.json:166)
+      "(6 or fewer, or a tenth of its own, and it holds at least three times as much"
+ok   doc:268  finish: three times as much: doc "land * 3 <= ours" | code "land * 3 <= ours"  (packages/bots/src/marshal/finish.ts:64)
+      "(6 or fewer, or a tenth of its own, and it holds at least three times as much"
+ok   doc:268  finish strike margin: doc 1.5 | code 1.5  (packages/content/data/personalities.json:43)
+      "strikes their armies first with half as much again as it takes"
+ok   doc:268  clean-up share: doc 0.75 | code 0.75  (packages/content/data/rules.json:167)
+      "Once it holds 75% of the map it treats every rival that way"
+ok   doc:269  counter min army: doc 3 | code 3  (packages/content/data/personalities.json:52)
+      "For each rival army of 3 or more it can see next to its land"
+ok   doc:270  crowded table threshold: doc 12 | code 12  (packages/content/data/rules.json:162)
+      "on a roomy table (more than 12 territories a player)"
+ok   doc:270  Marshal realm share: conqueror, schemer, turtle, merchant, opportunist, blitzer: doc [1,1,1.5,1.5,0.75,0.25] | code [1,1,1.5,1.5,0.75,0.25]  (packages/content/data/personalities.json personalities[].build.realm)
+      "your Steward's default share times 1 (Conqueror, Schemer), 1.5 (Turtle, Merchant), 0.75 (Opportunist) or 0.25 (Blitzer)"
+ok   doc:276  home sweep troops: doc 3 | code 3  (packages/content/data/personalities.json:47)
+      "it moves 3 troops into each territory of its own that army could take"
+ok   doc:278  leader goes from turn: doc 15 | code 15  (packages/content/data/personalities.json:49)
+      "**Its Leader goes with its main effort from turn 15:**"
+ok   doc:283  Turtle strike turn: doc 14 | code 14  (packages/content/data/personalities.json (turtle.attack.strikeTurn))
+      "attacks rivals only with a big edge until turn 14, then strikes"
+ok   doc:284  Schemer spies: doc 3 | code 3  (packages/content/data/personalities.json (schemer.build.spies))
+      "and up to 3 spies"
+ok   doc:286  Merchant markets from: doc 1 | code 1  (packages/content/data/personalities.json (merchant.build.marketsFrom))
+      "**The Merchant:** markets from turn 1"
+ok   doc:286  Merchant strike turn: doc 10 | code 10  (packages/content/data/personalities.json (merchant.attack.strikeTurn))
+      "attacks rivals only with an edge until turn 10, then a rich push"
+ok   doc:290  Captain breakthrough margin: doc 1.5 | code 1.5  (packages/bots/src/board.ts:40)
+      "(half as much again as the attack needs)"
+ok   doc:294  Captain chain margin: doc 1.25 | code 1.25  (packages/bots/src/board.ts:38)
+      "comfortably more (1.25 times) than the next hop needs"
+ok   doc:296  Captain runaway share, min share, lead: doc [0.4,0.25,1.75] | code [0.4,0.25,1.75]  (packages/bots/src/board.ts:49, packages/bots/src/board.ts:50, packages/bots/src/board.ts:51)
+      "about **40% of the land**, or at least a quarter of it and **1.75 times anyone else's**"
+ok   doc:299  Captain fast attacker captures: doc 2 | code 2  (packages/bots/src/board.ts:53)
+      "rival taking **2 or more of its territories**"
+ok   doc:303  Fallen bots' clear lead: doc 1.25 | code 1.25  (packages/bots/src/fallen.ts:82)
+      "once it holds 1.25 times the land of the next"
+ok   doc:313  max gold budget: doc 99 | code 99  (packages/content/data/rules.json:164)
+      "**an exact amount** (up to 99 gold a turn)"
+ok   doc:317  steward hand-back keeps (turns): doc 2 | code 2  (packages/content/data/personalities.json:377)
+      "It keeps two turns of its budget"
+ok   doc:317  steward hand-back minimum: doc 5 | code 5  (packages/content/data/personalities.json:378)
+      "Less than 5 gold isn't worth the trip"
+ok   doc:319  Turtle Steward fort threat: doc 3 | code 3  (packages/content/data/personalities.json:375)
+      "(forts wherever an army of 3 or more stands next door"
+BAD  doc:319  Turtle Steward culture a turn: doc 3 | code 2  (packages/content/data/personalities.json:375)
+      "and up to 3 levels of culture a turn where they protect"
+ok   doc:320  steward share, crowded share, crowded at: doc [0.2,0.1,12] | code [0.2,0.1,12]  (packages/content/data/rules.json:160, packages/content/data/rules.json:161, packages/content/data/rules.json:162)
+      "with 20% of your income** (session 19: **10% on a crowded table**, 12 or fewer territories a player"
+BAD  doc:320  crowded from (players): Embervale, Greatmarch: doc [4,8] | code [4,7]  (packages/engine/src/leaders.ts:128 (territories / players <= crowdedTerritories))
+      "such as Embervale with 4 or more or Greatmarch with 8 to 10"
+ok   doc:333  clean-up share: doc 0.75 | code 0.75  (packages/content/data/rules.json:167)
+      "Offered once you hold 75% of the map (`rules.leaders.cleanUpShare`)"
+ok   doc:346  chips left with 80% given: doc [0,0.1,0.2] | code [0,0.1,0.2]  (packages/content/data/rules.json leaders.shareChips (≤ 20%))
+      "(with 80% given away, 0, 10 and 20%)"
+ok   doc:347  recruit fallbacks: doc 4 | code 4  (packages/bots/src/marshal/plan.ts:103)
+      "**tries up to four other sites of yours**"
+ok   doc:347  barracks cost: doc 6 | code 6  (packages/content/data/rules.json:65)
+      "it builds that barracks as soon as it can pay for it (6 gold)"
+ok   doc:347  troop cost: doc 2 | code 2  (packages/content/data/rules.json:4)
+      "(a troop costs 2)"
+ok   doc:354  security blanket troops: doc 3 | code 3  (packages/content/data/personalities.json:44)
+      "transfers from land they can't reach bring 3 troops into every territory"
+ok   doc:356  ring up to: doc 3 | code 3  (packages/content/data/personalities.json:44)
+      "A small remnant elsewhere (3 territories or fewer)"
+ok   doc:357  sweep fog steps: doc 2 | code 2  (packages/content/data/personalities.json:44)
+      "Settings: `judgement.sweep.fog` (2)"
+ok   doc:364  budget chips: doc [0,0.1,0.2,0.3,0.5] | code [0,0.1,0.2,0.3,0.5]  (packages/content/data/rules.json:163)
+      "**Budget** (chips: 0, 10, 20, 30, 50%"
+ok   doc:368  culture 0→5 + fort: doc [31,8] | code [31,8]  (packages/content/data/rules.json culture.investCost, buildings.fort.cost)
+      "(31 + 8 gold)"
+ok   doc:368  31 + 8 fits in 40: doc true | code true  (packages/content/data/rules.json)
+      "With 40 gold a Steward takes your capital from culture 0 to 5 and starts its fort"
+ok   doc:368  fort build turns: doc 2 | code 2  (packages/content/data/rules.json:56)
+      "the fort first (it takes two turns to build)"
+ok   doc:369  steward threat army: doc 4 | code 4  (packages/content/data/personalities.json:376)
+      "(a rival army of 4 or more within 2 steps of your capital's province"
+ok   doc:370  wall garrison: doc 4 | code 4  (packages/content/data/personalities.json:45)
+      "keeps **4 troops in each walled territory of a wall that faces a rival**"
+ok   doc:375  leader lines per leader / per report: doc [1,3] | code [1,3]  (packages/content/data/lines.json:3, packages/content/data/lines.json:4)
+      "At most **one line per leader a turn and three a report**"
+ok   doc:375  judge every / quiet at: doc [4,4] | code [4,4]  (packages/content/data/lines.json:5, packages/content/data/lines.json:6)
+      "at most once every 4 turns, never on an order a leader wrote, and not while you hold 4 territories or fewer"
+ok   doc:375  threat steps: doc 2 | code 2  (packages/content/data/lines.json:10)
+      "a rival army within 2 steps of your capital's province, a captured leader's first report"
+ok   doc:379  max leaders of a kind: doc 4 | code 4  (packages/content/data/rules.json:159)
+      "**Up to 4 of each kind, your own included**"
+ok   doc:386  start influence: doc 8 | code 8  (packages/content/data/rules.json:170)
+      "you start with **8 Influence**"
+ok   doc:386  influence on first turn out: doc 9 | code 9  (packages/content/data/rules.json fallen.startInfluence + influenceBase)
+      "you have 9 or more on your first turn"
+ok   doc:386  storm, famine, mercenaries cost ≤ 9: doc [6,8,9] | code [6,8,9]  (packages/content/data/rules.json:181, packages/content/data/rules.json:196, packages/content/data/rules.json:191)
+      "enough for a storm, a famine or mercenaries"
+ok   doc:387  influence base / per other Fallen: doc [1,0.5] | code [1,0.5]  (packages/content/data/rules.json:171, packages/content/data/rules.json:172)
+      "earns 1 Influence a turn, plus 0.5 for each other Fallen player"
+ok   doc:387  max strength: doc 1.5 | code 1.5  (packages/content/data/rules.json:173)
+      "makes it stronger, up to 1.5 times"
+ok   doc:392  plague cost / cooldown / share: doc [12,4,0.25] | code [12,4,0.25]  (packages/content/data/rules.json:176, packages/content/data/rules.json:177, packages/content/data/rules.json:178)
+      "| **Plague** | 12 | 4 turns | 25% of"
+ok   doc:393  storm cost / cooldown: doc [6,3] | code [6,3]  (packages/content/data/rules.json:181, packages/content/data/rules.json:182)
+      "| **Storm** | 6 | 3 turns |"
+ok   doc:394  uprising cost / cooldown / rebels / max troops: doc [12,5,4,4] | code [12,5,4,4]  (packages/content/data/rules.json:185, packages/content/data/rules.json:186, packages/content/data/rules.json:188, packages/content/data/rules.json:187)
+      "| **Uprising** | 12 | 5 turns | 4 rebels rise against land held by 4 or fewer troops."
+ok   doc:395  mercenaries cost / cooldown / troops: doc [9,4,6] | code [9,4,6]  (packages/content/data/rules.json:191, packages/content/data/rules.json:192, packages/content/data/rules.json:193)
+      "| **Mercenaries** | 9 | 4 turns | 6 neutral troops"
+ok   doc:396  famine cost / cooldown / share: doc [8,5,0.25] | code [8,5,0.25]  (packages/content/data/rules.json:196, packages/content/data/rules.json:197, packages/content/data/rules.json:198)
+      "| **Famine** | 8 | 5 turns | The target loses 25%"
+ok   doc:402  culture protection per level: doc 0.15 | code 0.15  (packages/content/data/rules.json:127)
+      "**Culture protects:** each level blocks 15% of the effect"
+ok   doc:416  save slots: doc 3 | code 3  (apps/web/src/host/slots.ts:4)
+      "**Save game** (Settings): three slots"
+ok   doc:428  swords troops / gold: doc [8,4] | code [8,4]  (packages/content/data/rules.json:210, packages/content/data/rules.json:211)
+      "| Three Swords | 8 troops, spread over your most threatened territories, and 4 gold |"
+ok   doc:429  towers garrison / gold: doc [2,4] | code [2,4]  (packages/content/data/rules.json:214, packages/content/data/rules.json:211)
+      "| Three Towers | a finished fort on land you choose (land without a building), 2 troops there, and 4 gold |"
+ok   doc:430  laurels culture / territories / gold: doc [1,3,4] | code [1,3,4]  (packages/content/data/rules.json:218, packages/content/data/rules.json:219, packages/content/data/rules.json:211)
+      "| Three Laurels | +1 culture on 3 territories in a province you choose, and 4 gold |"
+ok   doc:431  mixed troops / gold: doc [6,10] | code [6,10]  (packages/content/data/rules.json:223, packages/content/data/rules.json:224)
+      "| **One of each (the best)** | 6 troops spread over your front"
+ok   doc:437  hand limit: doc 5 | code 5  (packages/content/data/rules.json:203)
+      "**Hand limit 5:** at 5 cards"
+ok   doc:447  comeback min peak: doc 8 | code 8  (apps/web/src/logic/comeback.ts:20)
+      "(8 territories or more at its height)"
+ok   doc:451  first draw turn: doc 3 | code 3  (packages/content/data/rules.json:228)
+      "the first draw comes at the end of turn 3"
+ok   doc:454  event share: doc 0.7 | code 0.7  (packages/content/data/rules.json:229 (1 − missionShare))
+      "**About 7 in 10 are events.**"
+ok   doc:458  harvest gold: doc 4 | code 4  (packages/content/data/rules.json (fate.events "harvest".amount))
+      "| A bountiful harvest | good | The holder gains 4 gold |"
+ok   doc:459  wanderers troops: doc 3 | code 3  (packages/content/data/rules.json (fate.events "wanderers".amount))
+      "| A wandering band | good | 3 troops join"
+ok   doc:460  pilgrims culture: doc 1 | code 1  (packages/content/data/rules.json (fate.events "pilgrims".amount))
+      "| Pilgrims | good | +1 culture there |"
+ok   doc:462  hoard gold: doc 10 | code 10  (packages/content/data/rules.json (fate.events "hoard".amount))
+      "| A hidden hoard (strong) | good | The holder gains 10 gold |"
+ok   doc:463  veterans troops: doc 6 | code 6  (packages/content/data/rules.json (fate.events "veterans".amount))
+      "| Veterans return (strong) | good | 6 troops join the holder there |"
+ok   doc:466  fever share: doc 0.25 | code 0.25  (packages/content/data/rules.json (fate.events "fever".share))
+      "| Camp fever | bad | 25% of the troops there die"
+ok   doc:467  blight gold: doc -4 | code -4  (packages/content/data/rules.json (fate.events "blight".amount))
+      "| Blight | bad | The holder loses 4 gold |"
+ok   doc:468  fate plague share: doc 0.25 | code 0.25  (packages/content/data/rules.json (fate.events "plague".share))
+      "| Plague (strong) | bad | The Fallen's plague: 25%"
+ok   doc:469  uprising rebels / max troops: doc [4,4] | code [4,4]  (packages/content/data/rules.json:188, packages/content/data/rules.json:187)
+      "| An uprising (strong) | bad | The Fallen's uprising: 4 rebels against land held by 4 or fewer"
+ok   doc:473  mission share: doc 0.3 | code 0.3  (packages/content/data/rules.json:229)
+      "**About 3 in 10 are missions**"
+ok   doc:473  mission deadlines min / max: doc [2,4] | code [2,4]  (packages/content/data/rules.json fate.missions[].turns)
+      "a goal, a deadline (2 to 4 turns) and a reward"
+ok   doc:477  takeIn reward gold: doc 8 | code 8  (packages/content/data/rules.json (fate.missions "takeIn"))
+      "| Take any territory in a province next to you | +8 gold |"
+ok   doc:478  takeFrom reward troops: doc 5 | code 5  (packages/content/data/rules.json (fate.missions "takeFrom"))
+      "| Take a territory from a rival next to you | +5 troops at your capital |"
+ok   doc:479  spree need / gold: doc [3,10] | code [3,10]  (packages/content/data/rules.json (fate.missions "spree"))
+      "| Take 3 territories | +10 gold |"
+ok   doc:480  crossPass reward: doc "siege" | code "siege"  (packages/content/data/rules.json (fate.missions "crossPass"))
+      "| Win a battle across a mountain pass | A free Siege at your capital |"
+ok   doc:481  crossRiver reward gold: doc 6 | code 6  (packages/content/data/rules.json (fate.missions "crossRiver"))
+      "| Win a battle across a river | +6 gold |"
+ok   doc:482  hold turns / culture: doc [2,1] | code [2,1]  (packages/content/data/rules.json (fate.missions "hold"))
+      "| Hold a frontier territory (2 turns) | +1 culture there |"
+ok   doc:483  noLoss turns / gold: doc [2,6] | code [2,6]  (packages/content/data/rules.json (fate.missions "noLoss"))
+      "| Lose no land (2 turns) | +6 gold |"
+ok   doc:484  whole turns / gold: doc [4,10] | code [4,10]  (packages/content/data/rules.json (fate.missions "whole"))
+      "| Hold all of a province you mostly hold (4 turns) | +10 gold |"
+ok   doc:485  fort reward troops: doc 4 | code 4  (packages/content/data/rules.json (fate.missions "fort"))
+      "| Build a fort on a frontier territory | +4 troops there |"
+ok   doc:486  culture reward: doc 1 | code 1  (packages/content/data/rules.json (fate.missions "culture"))
+      "| Raise culture in a province you hold | +1 more culture there |"
+ok   doc:488  max missions: doc 2 | code 2  (packages/content/data/rules.json:230)
+      "At most 2 missions open"
+ok   doc:491  mission pull: doc 1.3 | code 1.3  (packages/bots/src/cards.ts:81)
+      "scores a little higher (×1.3)"
+ok   doc:510  truce min / max / default / until-KO max: doc [2,8,3,8] | code [2,8,3,8]  (packages/content/data/rules.json:443, packages/content/data/rules.json:443, packages/content/data/rules.json:443, packages/content/data/rules.json:442)
+      "For 2 to 8 turns (3 by default), or until a player you name is knocked out (8 turns at most)"
+ok   doc:511  trade per-turn turns / land: doc [5,3] | code [5,3]  (packages/content/data/rules.json:444, packages/content/data/rules.json:444)
+      "gold each turn (for up to 5 turns), or land (up to 3 territories in a deal"
+ok   doc:512  war min / max / default: doc [2,6,4] | code [2,6,4]  (packages/content/data/rules.json:445, packages/content/data/rules.json:445, packages/content/data/rules.json:445)
+      "You both name the same rival for 2 to 6 turns (4 by default)"
+ok   doc:513  passage min / max / default: doc [2,6,4] | code [2,6,4]  (packages/content/data/rules.json:446, packages/content/data/rules.json:446, packages/content/data/rules.json:446)
+      "(both ways if you pick **Both ways**) for 2 to 6 turns (4 by default)"
+ok   doc:516  passage through: doc 3 | code 3  (packages/content/data/rules.json:446)
+      "The army marches through **up to 3** of the partner's territories"
+ok   doc:526  oathbreaker mark turns: doc 5 | code 5  (packages/content/data/rules.json:448)
+      "public **Oathbreaker** mark for 5 turns"
+ok   doc:526  fine base / per size / unrest per size: doc [4,1.4,0.8] | code [4,1.4,0.8]  (packages/content/data/rules.json:448, packages/content/data/rules.json:448, packages/content/data/rules.json:448)
+      "**The fine is 4 gold + 1.4 per point of size, and up to 0.8 troops per point desert**"
+ok   doc:526  size, fine, troops: doc [9,17,7] | code [9,17,7]  (packages/engine/src/diplomacy.ts:113,132 with rules.json diplomacy.size/oathbreaker)
+      "A truce everywhere for 3 turns over 6 territories (size 9) costs about 17 gold and 7 troops"
+ok   doc:526  fine for the default truce example: doc 17 | code 17  (packages/engine/src/diplomacy.ts:132)
+      ""Handshake: free. Breaking it brings the Oathbreaker mark, about 17 gold and unrest.""
+ok   doc:528  deal max turns: doc 8 | code 8  (packages/content/data/rules.json:442)
+      "every deal ends after 8 turns at most"
+ok   doc:541  passage default turns: doc 4 | code 4  (packages/content/data/rules.json:446)
+      "a counteroffer for the usual 4 turns when it's asked for longer"
+ok   doc:541  bot offers per turn / to you: doc [1,1] | code [1,1]  (packages/content/data/rules.json:451, packages/content/data/rules.json:452)
+      "Each bot makes at most one offer a turn, and you get at most one offer a turn from all of them together"
+ok   doc:542  break gain: doc 2 | code 2  (packages/content/data/rules.json:461)
+      "when the gain is at least twice the penalty"
+ok   doc:550  spy cost: doc 8 | code 8  (packages/content/data/rules.json:468)
+      "(in Spend, next to the specialists): **8 gold**"
+ok   doc:550  spy upkeep away / at home: doc [1,0] | code [1,0]  (packages/content/data/rules.json:469, packages/content/data/rules.json:470)
+      "**1 gold a turn** while it's travelling"
+ok   doc:550  spies max: doc 5 | code 5  (packages/content/data/rules.json:471)
+      "You may have **up to 5**"
+ok   doc:556  spy travel: doc 2 | code 2  (packages/content/data/rules.json:472)
+      "The others travel **2 territories** toward the province"
+ok   doc:557  spy sight: doc 2 | code 2  (packages/content/data/rules.json:473)
+      "the fog lifts **2 territories** around it"
+ok   doc:562  spies per province: doc 3 | code 3  (packages/content/data/rules.json:474)
+      "At most **3 spies a side** count in one province"
+ok   doc:567  1 defender left v 1 spy: doc "blocked" | code "blocked"  (packages/engine/src/spies.ts:197-198)
+      "| 1 | **Blocked:** they come home |"
+ok   doc:569  3 defenders v 1 spy: doc "fooled" | code "fooled"  (packages/engine/src/spies.ts:197-198)
+      "| 3 (3 defenders against 1 spy) | **Fooled:**"
+ok   doc:571  2v1, 2v3, 3v2, 1v2: doc ["killed","in","killed","in"] | code ["killed","in","killed","in"]  (packages/engine/src/spies.ts:197-198)
+      "Examples: 2 defenders against 1 spy: killed. 2 against 3: in. 3 against 2: killed. 1 against 2: in."
+ok   doc:585  bot spies max / from turn / reserve: doc [1,6,24] | code [1,6,24]  (packages/content/data/rules.json:476, packages/content/data/rules.json:476, packages/content/data/rules.json:476)
+      "**The Captain** hires one spy when it has gold to spare (from turn 6, keeping 24 gold for troops)"
+ok   doc:601  wall culture / fort: doc [5,true] | code [5,true]  (packages/content/data/rules.json:133, packages/content/data/rules.json:134)
+      "a territory with **culture 5 and a fort** is walled"
+ok   doc:603  wall reach (null = any): doc null | code null  (packages/content/data/rules.json:135)
+      "(at any distance along it, Nate's call. `reach`)"
+ok   doc:603  lend all / garrison: doc [true,1] | code [true,1]  (packages/content/data/rules.json:136, packages/content/data/rules.json:151)
+      "lends its **spare troops** (all but the 1 that holds its land. `lendAll`)"
+ok   doc:603  defenders faced: doc 10 | code 10  (rules.json walls.lendAll + setup.minGarrison (packages/engine/src/walls.ts wallDefenders))
+      "three walled territories with 4 troops each, one attacked: **the attacker faces 10**"
+ok   doc:604  one battle a turn: doc false | code false  (packages/content/data/rules.json:137)
+      "`oneBattleATurn: false`"
+ok   doc:607  stack per territory / cap: doc [0.1,null] | code [0.1,null]  (packages/content/data/rules.json:138, packages/content/data/rules.json:139)
+      "defends +10% for each other territory in its wall, with no cap"
+ok   doc:607  wall bonus at 2, 3, 5, 8: doc [0.1,0.2,0.4,0.7] | code [0.1,0.2,0.4,0.7]  (packages/engine/src/combat.ts:68-75)
+      "(a wall of 2: +10%, of 3: +20%, of 5: +40%, of 8: +70%."
+ok   doc:607  wall bonus at 3: doc 0.2 | code 0.2  (packages/engine/src/combat.ts:68-75)
+      "+20% for 3 walled"
+ok   doc:607  fewest attackers for a likely capture (plains): with / without the wall bonus: doc [81,58] | code [81,58]  (packages/engine/src/combat.ts:93-121 (captureLikely))
+      "A wall of 5 with 10 troops in each takes about 81 attackers to break, not 58"
+ok   doc:610  build-up wall near: doc 18 | code 18  (packages/content/data/personalities.json:374)
+      "needs at most 18 gold more, session 20b's way"
+ok   doc:610  wall garrison: doc 4 | code 4  (packages/content/data/personalities.json:45)
+      "Your Leader keeps 4 troops in walled land facing a rival"
+ok   doc:615  online timers (s): doc [180,300,600,3600,28800,86400] | code [180,300,600,3600,28800,86400]  (apps/web/src/logic/timer.ts:13)
+      "**3, 5 or 10 minutes, or long turns of 1, 8 or 24 hours**"
+ok   doc:617  people's House colours: doc 10 | code 10  (apps/web/src/map/houses.ts:78)
+      "each of the ten House colours goes to one person at most"
+ok   doc:617  Houses in all: doc 20 | code 20  (apps/web/src/map/houses.ts:51-75 (HOUSES))
+      "a big table has twenty Houses"
+ok   doc:618  Rootholm seats: doc 20 | code 20  (packages/content/src/bigTables.ts:41 (rootholm.json, big-tables.json, layout-versions.json))
+      "Rootholm seats up to 20"
+BAD  doc:618  random 400 / 300 / archipelago seats: doc [16,12,10] | code [20,20,10]  (packages/mapgen/src/randomId.ts:67 (RANDOM_SEATS_NOW), random-maps.json version 8 seats)
+      "random maps of 400 territories seat up to 16 and of 300 up to 12 (an archipelago 10)"
+BAD  doc:618  Krakenmere seats: doc 13 | code 14  (packages/content/src/bigTables.ts:41 + packages/content/data/maps/layout-versions.json (version 3 krakenmere.maxPlayers))
+      "Krakenmere up to 13"
+ok   doc:618  people per table: doc 10 | code 10  (apps/web/src/host/roomCore.ts:6)
+      "At most **10 people** at one table"
+ok   doc:618  Conquest suggested from: doc 8 | code 8  (packages/content/data/rules.json:487)
+      "The lobby suggests Conquest from 8 players."
+ok   doc:621  finished kept (ms): doc 604800000 | code 604800000  (apps/web/server/api.ts:49)
+      "ones you left, kept for a week"
+ok   doc:624  online grace (ms): doc 10000 | code 10000  (apps/web/src/host/localGame.ts:136)
+      "**longest replay at the table plus 10 seconds**"
+ok   doc:625  missed-turn leader share (steward gets 1 − 0.8): doc "leaderShare = 0.8): { orders" | code "leaderShare = 0.8): { orders"  (packages/bots/src/delegateSeat.ts:173)
+      "your Leader runs the military on 80% of your income and your Steward the realm on 20%"
+ok   doc:626  takeover misses: doc 3 | code 3  (apps/web/src/host/localGame.ts:93)
+      "**Three missed turns in a row (session 27):**"
+ok   doc:633  deal note max: doc 120 | code 120  (apps/web/src/host/protocol.ts:181)
+      "a note of your own if you like (120 characters at most)"
+ok   doc:633  offers per person: doc 3 | code 3  (apps/web/src/host/localGame.ts:261)
+      "you can make at most three offers to one person a turn"
+ok   doc:634  group name max: doc 24 | code 24  (apps/web/src/host/chatRoom.ts:20)
+      "give it a name if you like (24 characters)"
+ok   doc:634  chat popup (ms): doc 6000 | code 6000  (apps/web/src/ui/chat/ChatBits.tsx:25)
+      "shows for 6 seconds at the top of the map"
+ok   doc:634  chat text max / gap (ms): doc [300,2000] | code [300,2000]  (apps/web/src/host/chatRoom.ts:19, apps/web/src/host/chatRoom.ts:22)
+      "300 characters at most, one every 2 seconds"
+ok   doc:634  chat kept: doc 2000 | code 2000  (apps/web/src/host/chatRoom.ts:17)
+      "The game keeps a game's last 2,000 messages"
+ok   doc:635  reports per day: doc 3 | code 3  (apps/web/src/host/safetyText.ts:41)
+      "Three reports a day, and a line once"
+ok   doc:636  tables per day: doc 20 | code 20  (apps/web/src/host/safetyText.ts:45)
+      "20 tables a day"
+ok   doc:636  joins per minute: doc 10 | code 10  (apps/web/src/host/safetyText.ts:50)
+      "10 links looked up a minute from one address"
+ok   doc:636  messages per window / window (ms): doc [30,10000] | code [30,10000]  (apps/web/src/host/safetyText.ts:47, apps/web/src/host/safetyText.ts:48)
+      "(more than 30 in 10 seconds)"
+ok   doc:636  chat gap (ms): doc 2000 | code 2000  (apps/web/src/host/chatRoom.ts:22)
+      "Chat keeps its own limit of one message every 2 seconds"
+ok   doc:637  bot chat per bot / per turn / gap: doc [1,2,3] | code [1,2,3]  (packages/content/data/lines.json:16, packages/content/data/lines.json:17, packages/content/data/lines.json:18)
+      "at most one line from a bot to you a turn, two from all the bots, and the same bot at least three turns apart"
+ok   doc:638  bot free answers: doc 2 | code 2  (packages/content/data/lines.json:20)
+      "A bot answers two of your lines a turn"
+ok   doc:640  council budget choices 10% / 20%: doc "budget: { share: 0.1 } }, { label: COUNCIL_UI.share(20), budget: { share: 0.2 } }" | code "budget: { share: 0.1 } }, { label: COUNCIL_UI.share(20), budget: { share: 0.2 } }"  (apps/web/src/logic/council.ts:118)
+      "**Give it 10% of income**, **20%**, or **Leave it**"
+ok   doc:640  council every / repeat: doc [3,10] | code [3,10]  (packages/content/data/lines.json:21, packages/content/data/lines.json:22)
+      "At most one question a turn, none in the first two turns, at least three turns apart, and the same kind of question at most once in ten turns"
+ok   doc:640  no question before turn 2 has played: doc "turn >= 2 && !after.winner" | code "turn >= 2 && !after.winner"  (apps/web/src/logic/council.ts:91)
+      "At most one question a turn, none in the first two turns"
+ok   doc:641  long turn (s): doc 3600 | code 3600  (apps/web/server/notify.ts:32)
+      "**Email me when it's my turn in a long game** (1 hour turns or longer)"
+ok   doc:642  pause max (ms): doc 900000 | code 900000  (apps/web/src/host/localGame.ts:227)
+      "("Kit asks for a pause, 15 minutes at most. Agree?")"
+ok   doc:642  pause vote (ms): doc 60000 | code 60000  (apps/web/src/host/localGame.ts:226)
+      "The pause starts only if everyone agrees within a minute"
+ok   doc:642  pauses each: doc 3 | code 3  (apps/web/src/host/localGame.ts:228)
+      "Each player may start three pauses a game"
+ok   doc:645  lessons: doc 7 | code 7  (packages/content/data/tutorials/*.json (kind "tutorial"))
+      "**seven short lessons**"
+ok   doc:648  Siege of Highmouth turns: doc 10 | code 10  (packages/content/data/tutorials/08-siege-of-highmouth.json goal.turns)
+      "(take Highmouth and all of Rush March from a Captain in 10 turns)"

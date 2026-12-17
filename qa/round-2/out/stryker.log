@@ -1,0 +1,40 @@
+[33m08:54:50 (6093) WARN OptionsValidator[39m Unknown stryker config option "$comment".
+[33m08:54:50 (6093) WARN OptionsValidator[39m Possible causes:
+     * Is it a typo on your end?
+     * Did you only write this property as a comment? If so, please postfix it with "_comment".
+     * You might be missing a plugin that is supposed to use it. Stryker loaded plugins from: ["/home/claude/scratch/node_modules/@stryker-mutator/vitest-runner/dist/src/index.js"]
+     * The plugin that is using it did not contribute explicit validation. 
+     (disable "warnings.unknownOptions" to ignore this warning)
+[32m08:54:50 (6093) INFO ProjectReader[39m Found 5 of 277 file(s) to be mutated.
+[32m08:54:51 (6093) INFO Instrumenter[39m Instrumented 5 source file(s) with 2206 mutant(s)
+[32m08:54:51 (6093) INFO ConcurrencyTokenProvider[39m Creating 2 test runner process(es).
+[32m08:54:52 (6093) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m08:54:53 (6093) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m08:55:46 (6093) INFO DryRunExecutor[39m Initial test run succeeded. Ran 429 tests in 52 seconds (net 19388.119668999992 ms, overhead 33025.88033100001 ms).
+Mutation testing 0% (elapsed: <1m, remaining: ~32m) 114/2206 tested (0 survived, 0 timed out)
+Mutation testing 0% (elapsed: <1m, remaining: ~1h 4m) 114/2206 tested (0 survived, 0 timed out)
+Mutation testing 0% (elapsed: <1m, remaining: ~1h 4m) 115/2206 tested (0 survived, 0 timed out)
+Mutation testing 1% (elapsed: <1m, remaining: ~42m) 118/2206 tested (0 survived, 0 timed out)
+Mutation testing 1% (elapsed: <1m, remaining: ~53m) 121/2206 tested (0 survived, 0 timed out)
+Mutation testing 1% (elapsed: ~1m, remaining: ~1h 3m) 123/2206 tested (0 survived, 0 timed out)
+Mutation testing 1% (elapsed: ~1m, remaining: ~1h 14m) 125/2206 tested (0 survived, 0 timed out)
+Mutation testing 1% (elapsed: ~1m, remaining: ~1h 24m) 128/2206 tested (0 survived, 0 timed out)
+Mutation testing 1% (elapsed: ~1m, remaining: ~1h 35m) 129/2206 tested (0 survived, 0 timed out)
+Mutation testing 1% (elapsed: ~1m, remaining: ~1h 45m) 131/2206 tested (0 survived, 0 timed out)
+Mutation testing 1% (elapsed: ~1m, remaining: ~1h 56m) 133/2206 tested (0 survived, 0 timed out)
+Mutation testing 1% (elapsed: ~2m, remaining: ~2h 6m) 136/2206 tested (0 survived, 0 timed out)
+Mutation testing 1% (elapsed: ~2m, remaining: ~2h 16m) 138/2206 tested (0 survived, 0 timed out)
+Mutation testing 1% (elapsed: ~2m, remaining: ~2h 27m) 140/2206 tested (1 survived, 0 timed out)
+Mutation testing 1% (elapsed: ~2m, remaining: ~2h 37m) 142/2206 tested (2 survived, 0 timed out)
+Mutation testing 1% (elapsed: ~2m, remaining: ~2h 23m) 144/2206 tested (2 survived, 1 timed out)
+Mutation testing 1% (elapsed: ~2m, remaining: ~2h 32m) 147/2206 tested (2 survived, 1 timed out)
+Mutation testing 1% (elapsed: ~3m, remaining: ~2h 41m) 153/2206 tested (2 survived, 1 timed out)
+Mutation testing 1% (elapsed: ~3m, remaining: ~2h 50m) 158/2206 tested (3 survived, 1 timed out)
+Mutation testing 1% (elapsed: ~3m, remaining: ~2h 59m) 162/2206 tested (4 survived, 1 timed out)
+Mutation testing 1% (elapsed: ~3m, remaining: ~3h 8m) 166/2206 tested (5 survived, 1 timed out)
+Mutation testing 1% (elapsed: ~3m, remaining: ~3h 17m) 170/2206 tested (5 survived, 1 timed out)
+Mutation testing 1% (elapsed: ~3m, remaining: ~3h 26m) 174/2206 tested (7 survived, 1 timed out)
+Mutation testing 1% (elapsed: ~4m, remaining: ~3h 34m) 176/2206 tested (7 survived, 1 timed out)
+Mutation testing 1% (elapsed: ~4m, remaining: ~3h 43m) 181/2206 tested (9 survived, 1 timed out)
+Mutation testing 1% (elapsed: ~4m, remaining: ~3h 52m) 185/2206 tested (9 survived, 1 timed out)
+Mutation testing 1% (elapsed: ~4m, remaining: ~4h 0m) 190/2206 tested (10 survived, 1 timed out)

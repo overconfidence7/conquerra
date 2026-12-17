@@ -1,0 +1,4 @@
+turn 1: Nate's lock-in answer: {"id":4,"ok":true,"update":{"playerId":"p1","view":{"gameId":"ku3xdw752kxn","mapId":"embervale","turn":2,"me":{"id":"p1","name":"Nate","gold; Kit's: {"id":3,"ok":true,"update":{"playerId":"p2","view":{"gameId":"ku3xdw752kxn","mapId":"embervale","tur
+waiting out the 3-minute clock twice...
+after 6.7 minutes: Nate's hello says turn 3 (error null); pushes to Nate's page since: 1 (id/ok/pushed/now); his list says turn 3
+exit 0

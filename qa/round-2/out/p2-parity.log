@@ -1,0 +1,22 @@
+
+ RUN  v3.2.7 /home/claude/conquerra
+
+stdout | apps/web/test/qa/parity.qa.ts > P2a. single player against the room > Embervale, 3 Marshals, fog, no orders from the person
+[P2a] Embervale, 3 Marshals, fog, no orders from the person: 7 turns compared; the same (fingerprint 6a645af31b57647f)
+
+stdout | apps/web/test/qa/parity.qa.ts > P2a. single player against the room > Wyrmland, 4 Captains, blackout, the person attacks
+[P2a] Wyrmland, 4 Captains, blackout, the person attacks: 11 turns compared; the same (fingerprint 9cd1aed6d66e004e)
+
+stdout | apps/web/test/qa/parity.qa.ts > P2a. single player against the room > Rootholm, 9 mixed bots, no fog, the person attacks, 25 turns
+[P2a] Rootholm, 9 mixed bots, no fog, the person attacks, 25 turns: 16 turns compared; the same (fingerprint 674c4fefba74dc25)
+
+ ✓ apps/web/test/qa/parity.qa.ts (3 tests) 3877ms
+   ✓ P2a. single player against the room > Embervale, 3 Marshals, fog, no orders from the person  313ms
+   ✓ P2a. single player against the room > Wyrmland, 4 Captains, blackout, the person attacks  829ms
+   ✓ P2a. single player against the room > Rootholm, 9 mixed bots, no fog, the person attacks, 25 turns  2732ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  08:49:10
+   Duration  6.98s (transform 1.67s, setup 0ms, collect 2.84s, tests 3.88s, environment 0ms, prepare 71ms)
+

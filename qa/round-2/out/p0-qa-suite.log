@@ -1,0 +1,86 @@
+
+ RUN  v3.2.7 /home/claude/conquerra
+
+stdout | apps/web/test/qa/engine-chaos.qa.ts > A2. deep chains > a fallback chain 50 deep is refused or played without a crash
+[A2] fallback depth 50: ok in 0 ms (JSON 4198 bytes)
+
+stdout | apps/web/test/qa/engine-chaos.qa.ts > A2. deep chains > a then chain 50 deep is refused or played without a crash
+[A2] then depth 50: ok in 0 ms (JSON 3998 bytes)
+
+stdout | apps/web/test/qa/engine-chaos.qa.ts > A2. deep chains > a fallback chain 500 deep is refused or played without a crash
+[A2] fallback depth 500: ok in 0 ms (JSON 41948 bytes)
+
+stdout | apps/web/test/qa/engine-chaos.qa.ts > A2. deep chains > a then chain 500 deep is refused or played without a crash
+[A2] then depth 500: ok in 0 ms (JSON 39948 bytes)
+
+stdout | apps/web/test/qa/engine-chaos.qa.ts > A2. deep chains > a fallback chain 3000 deep is refused or played without a crash
+[A2] fallback depth 3000: ok in 1 ms (JSON 253948 bytes)
+
+stdout | apps/web/test/qa/engine-chaos.qa.ts > A2. deep chains > a then chain 3000 deep is refused or played without a crash
+[A2] then depth 3000: ok in 0 ms (JSON 241948 bytes)
+
+stdout | apps/web/test/qa/engine-chaos.qa.ts > A2. deep chains > a fallback chain 12000 deep is refused or played without a crash
+[A2] fallback depth 12000: ok in 0 ms (JSON too deep to measure)
+
+stdout | apps/web/test/qa/engine-chaos.qa.ts > A2. deep chains > a then chain 12000 deep is refused or played without a crash
+[A2] then depth 12000: ok in 1 ms (JSON too deep to measure)
+
+stdout | apps/web/test/qa/engine-chaos.qa.ts > A3. the 400-order cap filled, at a 20-seat table > Rootholm 20: 20 seats x 400 legal-looking moves resolve under the room's 30 s with time to spare
+[A3] Rootholm 20 x 400 orders: 167, 222, 155 ms a turn
+
+ ✓ apps/web/test/qa/engine-chaos.qa.ts (25 tests) 2071ms
+   ✓ A3. the 400-order cap filled, at a 20-seat table > Rootholm 20: 20 seats x 400 legal-looking moves resolve under the room's 30 s with time to spare  564ms
+stdout | apps/web/test/qa/room-abuse.qa.ts > C1. a queue the engine can't play > a 4,000-deep fallback chain (204 KB, under the 256 KB cap) saved as Kit's queue: the turn still resolves and the room can still store the game
+[C1] message 204069 bytes (cap 262144)
+
+stdout | apps/web/test/qa/room-abuse.qa.ts > C1. a queue the engine can't play > a 4,000-deep fallback chain (204 KB, under the 256 KB cap) saved as Kit's queue: the turn still resolves and the room can still store the game
+[C1] alarm error: none; turn 1 -> 3; storage writes refused: 0 ()
+
+stdout | apps/web/test/qa/room-abuse.qa.ts > C1. a queue the engine can't play > the same chain sent as a lock-in is answered with an error, and the turn still resolves
+[C1b] answer: null
+
+stdout | apps/web/test/qa/room-abuse.qa.ts > C2. a gold value that isn't a number > handBack.keep as text: the player's gold stays a number, and the room's memory matches its storage
+[C2] Kit's gold after the turn: 29
+
+stdout | apps/web/test/qa/room-abuse.qa.ts > C2. a gold value that isn't a number > handBack.keep as text: the player's gold stays a number, and the room's memory matches its storage
+[C2] "gold":null in storage: 0 (memory says NaN, storage says null: a reload gives a different game)
+
+stdout | apps/web/test/qa/room-abuse.qa.ts > C3. junk of every shape from a seated player > the room never throws out of receive, answers every request with an id, and the game goes on for Nate
+[C3] 34 junk requests, 36 answers, thrown: 0
+
+stdout | apps/web/test/qa/room-abuse.qa.ts > C3. junk of every shape from a seated player > an offer to a bot or person with negative or huge gold is refused, not carried out
+[C3b] {"id":5,"ok":false,"error":"That offer can't be made.","now":1000000} | {"id":6,"ok":true,"answer":{"accept":false,"reason":"That offer can't be made."},"now":1000000}
+
+stdout | apps/web/test/qa/room-abuse.qa.ts > C4. chat and names a person types > text that could fool a reader is cleaned: bidi overrides, zero-width, control characters, a very long line
+[C4] names:
+  "Nate‮etan" -> "Nateetan"
+  "N​ate" -> "(refused)"
+  "Nate\u0000" -> "(refused)"
+  "<img src=x onerror=alert(1)>" -> "img src=x onerror=alert("
+  "  " -> "Kit"
+  "😀😀😀😀😀😀😀😀😀😀😀😀😀😀� -> "Kit"
+  "Ｎａｔｅ" -> "(refused)"
+[C4] chat lines Nate got:
+  
+
+stdout | apps/web/test/qa/room-abuse.qa.ts > C5. cost of asking for old turns > a finished long game: 'watch turn N again' replays the whole game every time; time a late turn
+[C5] game at turn 45, over true, played in 3341 ms
+[C5] one late-turn replay: 393 ms (30 such requests fit in 10 s)
+
+ ✓ apps/web/test/qa/room-abuse.qa.ts (7 tests) 7996ms
+   ✓ C1. a queue the engine can't play > a 4,000-deep fallback chain (204 KB, under the 256 KB cap) saved as Kit's queue: the turn still resolves and the room can still store the game  2116ms
+   ✓ C2. a gold value that isn't a number > handBack.keep as text: the player's gold stays a number, and the room's memory matches its storage  2017ms
+   ✓ C5. cost of asking for old turns > a finished long game: 'watch turn N again' replays the whole game every time; time a late turn  3777ms
+stdout | apps/web/test/qa/propose-poison.qa.ts > C6. a 'propose' order with no offer > one person's junk order: the turn resolves once, everyone hears about it, and the alarm doesn't throw
+[C6] Kit's answer null
+[C6] Nate's answer {"id":6,"ok":true,"update":{"playerId":"p1","view":{"gameId":"qa6","mapId":"embervale","turn":2,"me":{"id":"p1","name":"
+[C6] turn 1 -> 5 over 3 alarm ticks; alarm errors: []; updates Nate got 4, Kit 4
+
+ ✓ apps/web/test/qa/propose-poison.qa.ts (1 test) 156ms
+
+ Test Files  3 passed (3)
+      Tests  33 passed (33)
+   Start at  08:25:43
+   Duration  16.76s (transform 2.15s, setup 0ms, collect 5.35s, tests 10.22s, environment 0ms, prepare 288ms)
+
+exit 0

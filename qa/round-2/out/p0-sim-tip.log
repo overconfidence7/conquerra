@@ -1,0 +1,4 @@
+
+> conquerra@0.1.0 sim /home/claude/conquerra
+> tsx apps/sim/src/cli.ts --games 40 --players 6 --map wyrmland --bots marshal --seed qa2
+

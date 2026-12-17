@@ -1,0 +1,63 @@
+{
+ "seed": "cov4",
+ "games": 4,
+ "turns": 154,
+ "sent": 7345,
+ "dropped": 1204,
+ "kinds": {
+  "spy": 140,
+  "instruct": 118,
+  "(not a kind)": 71,
+  "retreat": 130,
+  "build": 125,
+  "propose": 115,
+  "move": 126,
+  "hire": 119,
+  "invest": 140,
+  "recruit": 130,
+  "budget": 136,
+  "advance": 129,
+  "release": 123,
+  "worldEvent": 124,
+  "spoils": 139,
+  "answer": 130,
+  "break": 145,
+  "": 14,
+  "hireSpy": 125,
+  "toString": "function toString() { [native code] }1111111111111111",
+  "constructor": "function Object() { [native code] }111111111111111",
+  "hasOwnProperty": "function hasOwnProperty() { [native code] }1111111111111111111"
+ },
+ "keptKinds": {
+  "hire": 110,
+  "move": 4192,
+  "recruit": 438,
+  "retreat": 115,
+  "build": 199,
+  "instruct": 56,
+  "invest": 196,
+  "budget": 74,
+  "advance": 85,
+  "release": 80,
+  "worldEvent": 81,
+  "break": 58,
+  "spoils": 166,
+  "hireSpy": 81,
+  "spy": 148,
+  "propose": 27,
+  "answer": 35
+ },
+ "ends": {
+  "lastStanding": 3,
+  "running": 1
+ },
+ "dropShare": 0.164,
+ "failures": 0
+}
+
+=============================== Coverage summary ===============================
+Statements   : 86.75% ( 6557/7558 )
+Branches     : 83.03% ( 2012/2423 )
+Functions    : 79.02% ( 226/286 )
+Lines        : 86.75% ( 6557/7558 )
+================================================================================
