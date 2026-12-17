@@ -41,7 +41,8 @@ A finding counts when it's reproduced twice or two ways. Anything seen once is "
 2. **A second, independent check** before the report is final: start a fresh agent (one that hasn't seen your work)
    with the report and the repository, and ask it to confirm, correct or reject each finding against the code, and to
    note anything of the same kind nearby. Fold its answer in and say which findings it changed or added (round 1's
-   second check found the worst problem of the round).
+   second check found the worst problem of the round; round 2's corrected the cause of the memory growth and found
+   why seat 2 wins in the simulator). Give it the report early enough to act on what it finds.
 3. `docs/qa/fix-plan-3.md` (every finding with a home: a cloud fix session, Nate's call, or a planned session) and the
    cloud fix sessions' prompts (`docs/prompts/qa-session-3a.md`, `3b`… in the shape of `qa-session-2a.md`).
 4. `docs/qa/round-4-plan.md`: harder again, and a `docs/prompts/qa-round-4.md` in the shape of this prompt.

@@ -7,7 +7,8 @@
  *   T4  an offer between people accepted in the last second before the clock (3-minute timer): the deal starts or is
  *       cleanly refused, and the turn resolves once
  *   T5  one person offline for a whole turn (the clock runs out, their Leaders run the House), then back
- *   T6  a restart of wrangler dev while paused: the pause and the table survive
+ *   T6  a restart of wrangler dev while paused: the pause and the table survive (qa/round-2/pause-restart.mjs does the
+ *       same in two halves around a restart made by hand, which is the one that ran cleanly in round 2)
  *   node qa/round-2/table-day.mjs        (wrangler dev on 8787; T6 restarts it: RESTART=1 to allow that)
  */
 import { execSync, spawn } from "node:child_process";
@@ -141,7 +142,7 @@ if (process.env.RESTART === "1") {
   k.close();
   // (The patterns are bracketed so pkill doesn't match the shell running it.)
   try {
-    execSync('pkill -f "[w]rangler dev --config apps/web/wrangler.jsonc"; pkill -f "[b]in/workerd serve"; sleep 3', { stdio: "ignore" });
+    execSync('pkill -f "[w]rangler.js dev"; pkill -f "[w]rangler-dist/cli.js dev"; sleep 3; pkill -9 -f "[w]orkerd serve"; sleep 1', { stdio: "ignore" });
   } catch {}
   spawn("npx", ["wrangler", "dev", "--config", "apps/web/wrangler.jsonc", "--local", "--port", "8787"], { detached: true, stdio: "ignore", env: { ...process.env, WRANGLER_SEND_METRICS: "false" } }).unref();
   for (let i = 0; i < 60; i++) {

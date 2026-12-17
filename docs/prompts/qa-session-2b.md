@@ -60,9 +60,11 @@ this session's Part 2, unchanged); `qa/round-2/heap-sampling.mjs` and `pixi-prob
    `node qa/round-2/slow-phone.mjs F1` (round 2: the cache held 334 files, 11.9 MB 30 s after a first visit; Start
    ready in 2.8 s on 4x CPU and Slow 4G). Before and after. Commit and push.
 
-## Part 3: the lobby on a phone on its side (QA2-07)
+## Part 3: the lobby on a phone on its side (QA2-07), and the report by keyboard (QA2-11)
 At 915x412 "Load a saved game" and "Start a new game" sit on top of each other (`browser-e2e.mjs E6`): the lobby's
-action row wraps or stacks below about 500 px of height. E6 passes. Commit and push.
+action row wraps or stacks below about 500 px of height. E6 passes. And QA2-11: the scrolling lists in `TurnReport.tsx:67`, `Cards.tsx:29` and `Chronicle.tsx:32`
+get `tabIndex={0}`, `role="region"` and an `aria-label`; `node qa/round-2/visual-pass.mjs` shows axe clean on the
+report. Commit and push.
 
 ## Tests and the finish
 - `pnpm typecheck` and `pnpm test` before every push; twice before the last. `qa/qa1b/part1.mjs` and

@@ -11,11 +11,13 @@ unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy
 what="${1:-all}"
 
 wrangler_up() {
-  (WRANGLER_SEND_METRICS=false npx wrangler dev --config apps/web/wrangler.jsonc --local --port 8787 >> "$OUT/wrangler.log" 2>&1 &)
+  setsid nohup env WRANGLER_SEND_METRICS=false npx wrangler dev --config apps/web/wrangler.jsonc --local --port 8787 >> "$OUT/wrangler.log" 2>&1 < /dev/null &
   for _ in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8787/ && return 0; sleep 2; done
   echo "wrangler didn't come up" >&2; return 1
 }
-wrangler_down() { pkill -f "wrangler dev --config apps/web/wrangler.jsonc" ; pkill -f "bin/workerd serve" ; sleep 3; }
+# (The wrangler process's own command line reads "wrangler.js dev", and the patterns are bracketed so pkill never
+# matches this script or its shell. Round 2's first try matched neither and left two servers on one storage.)
+wrangler_down() { pkill -f "[w]rangler.js dev"; pkill -f "[w]rangler-dist/cli.js dev"; sleep 3; pkill -9 -f "[w]orkerd serve"; sleep 1; }
 
 if [ "$what" = room ] || [ "$what" = all ]; then
   curl -s -o /dev/null http://127.0.0.1:8787/ || wrangler_up

@@ -14,9 +14,9 @@ are refused. On a phone, Settings is on the screen and one tap on the seal locks
 the keyboard. axe finds nothing serious. Security headers are on every page. The standard game is byte for byte what it
 was before the fixes (the three standard-fog checks).
 
-Going deeper found no new way to break a game from outside: a grammar fuzzer sent 264,547 orders, real, half-right and hostile, through the
-room's door into 150 bot games (5,366 turns; the door refused 44,436) and nothing threw, nothing became "not a number", and every turn
-played the same twice. Single player and an online table play the same game, turn for turn. Two tabs, a dropped
+Going deeper found no new way to break a game from outside: a grammar fuzzer sent 264,547 orders, real, half-right
+and hostile, through the room's door into 150 bot games (5,366 turns; the door refused 44,436) and nothing threw,
+nothing became "not a number", and every turn played the same twice. Single player and an online table play the same game, turn for turn. Two tabs, a dropped
 connection, a pause voted down, a deal accepted a second before the clock and a person away for a whole turn all
 behave.
 
@@ -30,25 +30,39 @@ behave.
    browser will slow down and can close the tab in a long game. What's kept is the map's drawing data; part of the
    cause is found (shapes thrown away keep their drawing data for a minute), part isn't (the map's own layers keep
    growing), so the fix session starts by finding it.
-3. **Two-player games are decided before the first move** (QA2-03, high). Among equal bots, on Wyrmland the safer of
-   the two capitals wins **78.5%** of 2,000 games (two seeds agree: 77.8 and 79.3); and round 1's "seat 2 wins more"
-   (QA1-12) is real: on Rootholm, where the two capitals are even, the second seat wins **58.5%** (Embervale 55.5%).
-   A one-on-one with a friend, or single player against one bot, is tilted from the start.
+3. **Two-player games are often decided by the starting spot** (QA2-03, high). Among equal bots, on Wyrmland the
+   safer of the two capitals wins **78.5%** of 2,000 games (two seeds agree: 77.8 and 79.3); on Embervale the more
+   exposed one wins 58.8%. A one-on-one with a friend, or single player against one bot, is tilted from the start.
+   Round 1's "seat 2 wins more" (QA1-12) turned out to be the bots' own way of negotiating (the first bot always
+   proposes, the second always judges): it doesn't touch a person, and with diplomacy off it disappears.
 4. **Colour-blind players can't tell some Houses apart on the map** (QA2-04, medium): for the most common kind
    (deuteranopia), Azure and Purpure become nearly the same colour (2.6 apart, where 10 is "hard to tell apart"), and
-   both are among the first five Houses at a table. The Houses' patterns exist but only show on shields.
-5. Smaller things: 13 numbers in the rules reference are out of date (QA2-05); TODO-MUTATION; the lobby on a phone
-   turned sideways puts two buttons on top of each other (QA2-07); an online room's alarm could stop for good in a rare case (QA2-09, not confirmed).
+   both are among the first five Houses at a table. The Houses' patterns show on the territory pills at the middle
+   zoom, not on the land or in the far view.
+5. Smaller things: 13 numbers in the rules reference are out of date (QA2-05); some game rules have no test at all
+   (QA2-06); the lobby on a phone turned sideways puts two buttons on top of each other (QA2-07); the turn's report
+   can't be scrolled from the keyboard (QA2-11); an online room's alarm could stop for good in a rare case (QA2-09,
+   not confirmed).
 
-Counts: **TODO.** Each finding below has what happens, how to see it, where it starts, and the fix. The second,
-independent check's changes are marked.
+Counts: **0 critical, 3 high, 3 medium, 5 low (one not confirmed), 2 new product gaps.** Each finding below has what
+happens, how to see it, where it starts, and the fix.
+
+**The second check.** A fresh agent that hadn't seen the work read every finding against the code. It confirmed
+QA2-05, 07, 09 and 10; corrected QA2-01 (12.5 MB, not 12.2; the rules reference does say Classic games stop at 60,
+just not online ones), **QA2-02 (Pixi has its own collector for thrown-away shapes, so the first draft's single cause
+couldn't explain growth that keeps going for eight minutes: the cause is now marked as partly found, and the probe it
+asked for showed the map's own objects growing)**, QA2-03 (**it found why seat 2 wins in the simulator: the bots'
+fixed negotiating order**, then confirmed by a run with diplomacy off), QA2-04 (the patterns do show on the pills at
+the middle zoom; session 34's colour test measures the wrong colour), QA2-08 (69 files, not a dozen); and added a 13th
+stale number to QA2-05 and a second alarm risk to QA2-09. Its corrections are marked in the findings.
 
 ---
 
 ## Part 0: every round-1 finding, again
 
 The QA suite (33 of 33 pass), `qa/round-2/api-abuse.mjs` (round 1's, with Kit seated under his own name once the
-lookalike is refused), `room-restart.mjs` both halves with a restart, `propose-poison.mjs` on workerd,
+lookalike is refused), `room-restart.mjs` both halves around a clean restart (the second try; Part 3 says why the first didn't count),
+`propose-poison.mjs` on workerd,
 `browser-e2e.mjs` E1 to E7 and `reroll-probe.mjs`.
 
 | Finding | Was | Now | Commit | What guards it now |
@@ -56,7 +70,7 @@ lookalike is refused), `room-restart.mjs` both halves with a restart, `propose-p
 | QA1-23 | one junk order freezes a table | **fixed**: on workerd, 6.7 minutes of clock later both people open the game on turn 3 | `d05fd70` | `order-door.test.ts` C6, every kind with each field missing; `propose-poison.mjs` |
 | QA1-24 | missing deal terms void everyone's turn | **fixed** (terms checked at the door) | `d05fd70` | `clean.test.ts` "an offer missing any part of its terms" |
 | QA1-01 | NaN gold, purse, troops | **fixed**: Kit's gold 29 then 38 across a restart; fuzzer: no NaN in 150 games | `d05fd70` | `order-door.test.ts` C2, `clean.test.ts` hostile values |
-| QA1-02 | personal details in a public repo | **fixed** for the email, account id, team domain and workers.dev name; the Windows user name is still in paths (QA2-08) | `e8b2f32` | none (a grep; QA2-08 suggests a test) |
+| QA1-02 | personal details in a public repo | **fixed** in the docs for the email, account id, team domain and workers.dev name (`wrangler.jsonc` keeps the id and team domain, as decided); the Windows user name is still in 69 docs (QA2-08) | `e8b2f32` | none (a grep; QA2-08 suggests a test) |
 | QA1-03 | big tables hit the 60-turn cap | **not built** (QA2-01): online tables still end at 60 | — | — |
 | QA1-04 | launch list untouched | open (sessions 36, 37) | — | — |
 | QA1-05 | lookalike names | **fixed**: `N\u200Bate` refused on workerd ("Someone at this table already goes by that name.") | `a3a2f51` | `names` tests, C4 |
@@ -153,7 +167,7 @@ with their contexts (`{ children: true, context: true, texture: false }`; the se
 shared between shapes in `apps/web/src`, so it's safe) at the six places. Done when E1's heap stays within 30 MB from
 turn 5 to turn 20.
 
-### QA2-03 · Two-player games are decided before the first move: by the spot, and by the seat
+### QA2-03 · Two-player games are often decided by the starting spot (and the bots' seat order tilts their deals)
 **Type:** balance · **Confirmed:** 2,000 all-Marshal games a map on two seeds (`p6-2p-*.log`), the seeds agree.
 
 | Map, 2 players | Seat 1 / seat 2 (fair 50) | Safer spot / more exposed spot (fair 50) |
@@ -163,18 +177,29 @@ turn 5 to turn 20.
 | Rootholm | **39.7 / 60.3 and 43.4 / 56.6** | 51.4 / 48.6 and 53.9 / 46.1 |
 | Krakenmere (100 Captain games, cap at 300) | 38.0 / 62.0 | (not measured) |
 
-The standard error at 1,000 games is about 1.6 points. There are two problems, not one. **The seat:** round 1's
-"seat 2 wins more" (QA1-12) is real: 58.5% on Rootholm over 2,000 games, where the two spots are even, 55.5% on
-Embervale, and 62% of 100 Captain games on Krakenmere; the turn order is shuffled every turn (`resolve.ts:812`), so
-the cause is somewhere else (the bots negotiate in seat order, `simcore/src/runGame.ts`; ties broken by player id;
-TODO-SEATSPLIT). **The spot:** on Wyrmland the seats are even but whoever is dealt the safer capital wins nearly four
-games in five. Every balance pass so far measured 4 or more players, and the layout search
-(sessions 20b, 34b) never looked at 2. Two players is a real table: a one-on-one with a friend online, or single player
-against one bot (the lobby offers 1 bot).
+The standard error at 1,000 games is about 1.6 points. Two different things are going on.
+
+**The spot (a real game's problem).** On Wyrmland the seats are even but whoever is dealt the safer capital wins
+nearly four games in five; on Embervale the more exposed one wins 58.8%. The 2-player layouts carry no "harder" or
+"strong" marks, so the seat rule (`botsFirst`) does nothing at 2 players and the spot is dealt at random in a real
+game too (the second check read `setup.ts`'s `dealSeats` and the layouts): a person playing one bot, or a friend, on
+Wyrmland gets the bad spot half the time and then wins about one game in five against an equal player.
+
+**The seat (the simulator's, and the bots' among themselves).** Round 1's "seat 2 wins more" (QA1-12) is real in the
+simulator: 58.5% on Rootholm over 2,000 games, where the two spots are even, 55.5% on Embervale, 62% of 100 Captain
+games on Krakenmere. *(Found by the second check, then measured:)* the bots negotiate in a fixed order
+(`packages/bots/src/diplomacy.ts:728-750`): the first bot proposes, the next one only judges, and the `engaged` key
+(`:724, 734`) then stops it making its own offer of the same kind, so at 2 players seat 2 holds a veto on every deal
+(and bots accept trades almost always). With diplomacy off the seats even out: **48.5 / 51.5** on 1,000 Rootholm
+games (`p6-seat-rootholm-nodiplomacy.log`, against 40.5 / 59.5 with it on, `-base.log`). A person never goes through
+that loop (they answer offers themselves, `localGame.ts:838`), so it doesn't tilt a person's game against a bot; but
+at a real table of several bots, the bots earlier in seat order always propose first to the later ones. And every
+"by seat" number in the balance write-ups so far carries it.
 
 **Fix.** A balance session on the 2-player layouts of every official map, the way 20b and 34b did it (move the most
-uneven spot, keep a move when the gap shrinks, prove on fresh games, pin when 5 points fairer), and the seat effect on
-Embervale checked again after. Nate's call when (decision 3).
+uneven spot, keep a move when the gap shrinks, prove on fresh games, pin when 5 points fairer). And the bots' negotiation: who proposes first rotates
+with the game's seeded dice each turn, so no seat always leads (this moves the standard-fog digest at 4 players: the
+session re-pins the three numbers and says why). QA-2d; Nate's call when (decision 3).
 
 ## Medium
 
@@ -216,7 +241,17 @@ lobby offers 0 to 50%); and, from the second check, line 11's "fewer than 1 in 1
 there). All look like the doc falling behind the code, not code bugs. **Fix:** the words, in QA-2c,
 and `docs-vs-code.ts` moved into the main suite so the doc can't drift again.
 
-TODO-MUTATION-FINDING
+### QA2-06 · Game rules no test checks, and changes to the code no test notices
+**Type:** test gaps · **Confirmed:** two ways: coverage (the engine's tests and the fuzzer together) and mutation testing.
+
+- **Rules no test reaches:** 337 branch arms of the engine are reached neither by its 37 test files nor by 150 fuzzed
+  games (`out/uncovered-union.txt`). Most are text or defaults; the game rules among them are listed under Part 1
+  below (a wall lost when its land stops qualifying, an offer's checks, where a retreat goes, a House knocked out, the
+  end ranking's tie-breaks, a Steward over the limit, the Mixed Spoils set).
+- **Mutation testing** (Stryker on `combat.ts`, `economy.ts`, `walls.ts`): STRYKER-SUMMARY
+
+**Fix.** QA-2c: a test for each rule and each surviving mutant that isn't harmless, and Stryker again for the score.
+
 
 ## Low
 
@@ -256,6 +291,13 @@ has a stored game, loaded or not, and log the reason; forget `made` when the loa
 Still as planned for "replays by link": 393 ms for a late turn of a 45-turn game in-process (C5), and **4.4 s** for turn
 58 of a 20-seat random 400 (S2). Only a finished game can be watched again (`roomCore.ts:1004`), so it can't slow a
 live table; at launch, a cache of the last few states.
+
+### QA2-11 · The turn's report can't be scrolled from the keyboard
+**Type:** accessibility · **Confirmed:** axe at all four sizes (`p5-visual-pass.log`: `scrollable-region-focusable`,
+serious, `.scroll`) and the code: the report's scrolling list (`apps/web/src/ui/TurnReport.tsx:67`, `<div
+className="scroll">`) has no `tabIndex` and nothing focusable inside, so a keyboard player can't scroll a long report.
+The same pattern is in `Cards.tsx:29` and `Chronicle.tsx:32` (not reached by the script). **Fix:** `tabIndex={0}`, a
+`role="region"` and an `aria-label` ("Turn 3 report") on each; axe clean on the report. QA-2b.
 
 ---
 
@@ -306,7 +348,12 @@ On `wrangler dev` (`qa/round-2/table-day.mjs`, two accounts and a bot) and in-pr
 - **The deadline race** (in-process, a fake clock): Kit's lock-in 50 ms before, at (both ways round) and 50 ms after
   the deadline, 60 turns: **every turn resolved exactly once**; a late lock-in is answered with the new turn and never
   carried into it.
-- **A restart while paused** (T6): TODO-T6-RESULT
+- **A restart while paused** (`pause-restart.mjs`, the two halves around a restart made by hand): Nate's page opens the
+  game on the same turn, still paused with the same end time and the pause counted (left 3, then 2). Pass. And round 1's
+  `room-restart.mjs` around a clean restart: turn 3 kept, Kit's gold 29 then 38, no error. Pass. *(A harness note: the
+  first tries left two `wrangler dev` servers on one local storage, because `pkill -f "wrangler dev"` doesn't match the
+  process, whose command line reads `wrangler.js dev`; the scripts now stop it properly. The passes above are from
+  clean restarts.)*
 - **An alarm that throws:** not planted on workerd this round (round 3); read in the code: QA2-09.
 - **The cost of a big table** (in-process, S2; measured while other jobs shared the 2 cores, so the times are high): one
   person and 19 Marshals on a random 400 under blackout, to turn 60 (where the cap ended it): the table made in 24.1 s
@@ -331,7 +378,15 @@ GPU, so the map is drawn in software (SwiftShader); a real phone's GPU draws far
 
 ## Part 5: what a person sees
 
-TODO-PART5
+- **Visual pass** (`visual-pass.mjs`; contact sheets in `out/shots/sheet-*.jpg`, read in full): the lobby, the guide's
+  first step, planning with a territory chosen, chat, the replay and the turn's report at 412, 360, 320 and 1440, in a
+  real game. No page errors, nothing past the screen's edge, no sideways scroll. Seen: at 320x568 the lobby's sticky
+  Start button sits over the Opponents row until you scroll (by design, a sticky button); on the report at 412 a bot's
+  chat bubble ("Queen Isolde: I took Sunshire.") covers two lines of the report until it fades (cosmetic). Settings and
+  a deal offer weren't reached by the script (their buttons are icons); round 1's E5 covers Settings. The rest of the
+  screens (council, game over, each tutorial, the table screen) go to round 3.
+- **axe on each screen:** clean everywhere but the turn's report, at all four sizes: `scrollable-region-focusable`
+  (serious): QA2-11.
 - **Colour blindness:** QA2-04.
 - **Voice:** the voice test doesn't read the Worker (`apps/web/server`); a QA test does now (`voice-server.qa.ts`): 34
   sentences, none breaks a hard rule. A spelling check (cspell, British and American English) of the 3,916 strings the
@@ -357,7 +412,8 @@ under `wrangler dev` (Part 0), not on the preview (this workspace can't reach it
 - Every round-1 fix above, two ways each; standard fog unchanged three ways.
 - The fuzzer: 264,547 orders, nothing broke. The parity of single player and the room. The deadline race.
 - A table day on workerd: two tabs, a dropped socket, a pause voted down, a last-second deal, a person away.
-- Accessibility: E5 and axe clean on the lobby, the game and Settings; the keyboard reaches the map. TODO-AXE-MORE
+- Accessibility: E5 and axe clean on the lobby, the game and Settings; the keyboard reaches the map; axe clean on
+  the lobby, the guide, planning, chat and the replay at four sizes.
 - The Worker's words follow the voice guide; no spelling mistakes.
 
 ## Product gaps

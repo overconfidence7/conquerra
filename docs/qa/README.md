@@ -7,6 +7,7 @@ steps to see it again, and ends with a fix plan and a harder plan for the next r
 | Round | Plan | Report | Fixes | Next |
 | --- | --- | --- | --- | --- |
 | 1 (Dec 15) | `round-1-plan.md` | `round-1-report.md` | `fix-plan-1.md` (`docs/prompts/qa-session-1a.md`, `1b`, `1c`) | `round-2-plan.md` (`docs/prompts/qa-round-2.md`) |
+| 2 (Dec 17) | `round-2-plan.md` | `round-2-report.md` | `fix-plan-2.md` (`docs/prompts/qa-session-2a.md`, `2b`, `2c`, `2d`) | `round-3-plan.md` (`docs/prompts/qa-round-3.md`) |
 
 ## Running round 1's checks yourself (any Linux box or a cloud session)
 
@@ -32,3 +33,9 @@ problem is fixed. When a fix lands, the fixing session moves the matching QA tes
 main suite so it can't come back.
 
 Evidence from round 1 (logs, small screenshots, the simulator's output) is in `qa/round-1/out/`.
+
+Round 2's scripts (the fuzzer, coverage and mutation testing, single player against the room, a table day on
+`wrangler dev`, a slow phone, the memory probes, the visual pass, colour blindness, two-player balance) and how to
+set them up: `qa/round-2/README.md`; their evidence is in `qa/round-2/out/`. To stop `wrangler dev` cleanly, match its
+real command line (`pkill -f "[w]rangler.js dev"`, then the `workerd` processes): `pkill -f "wrangler dev"` doesn't, and
+leaves two servers on one local storage.

@@ -22,8 +22,8 @@ exists in the launch plan. Two cloud sessions do the code work; neither needs Na
 | QA1-23 | one junk order freezes a table | QA-1a part 1 | C6 passes in the main suite; a test for every order kind with each field missing; the alarm never throws | `d05fd70` |
 | QA1-24 | missing deal terms void everyone's turn | QA-1a part 1 | terms checked when offered; a throwing seat loses only its own orders, and is told | `d05fd70` |
 | QA1-01 | NaN gold, purse or troops from an order | QA-1a part 1 | A1 and C2 pass and live in the main suite; the three standard-fog checks unchanged | `d05fd70` |
-| QA1-02 | the repository is public | **Nate: stays public**; QA-1c part 1 takes his email and the account details out of the docs | no personal address or account id in tracked docs (`wrangler.jsonc` keeps the id) | |
-| QA1-03 | big tables hit the 60-turn cap | **Nate: no hard limit online**; QA-1c part 2 (end by agreement, a safety cap once only bots are left) | room tests of the vote; single player and standard fog unchanged; game lengths with no cap measured | |
+| QA1-02 | the repository is public | **Nate: stays public**; QA-1c part 1 takes his email and the account details out of the docs | no personal address or account id in tracked docs (`wrangler.jsonc` keeps the id) | `e8b2f32` (the Windows user name left: QA2-08) |
+| QA1-03 | big tables hit the 60-turn cap | **Nate: no hard limit online**; QA-1c part 2 (end by agreement, a safety cap once only bots are left) | room tests of the vote; single player and standard fog unchanged; game lengths with no cap measured | not built (QA-1c stopped): QA2-01, QA-2a |
 | QA1-04 | launch list untouched since Oct 26 | sessions 36 and 37 (as planned) | — | |
 | QA1-05 | lookalike names and chat | QA-1a part 2 | C4 passes; a test with each trick character | `a3a2f51` |
 | QA1-06 | no nesting limit on orders | QA-1a part 1 | a 6-deep chain is dropped; the page's deepest preset still works | `d05fd70` |
@@ -33,7 +33,7 @@ exists in the launch plan. Two cloud sessions do the code work; neither needs Na
 | QA1-10 | no security headers | QA-1b part 3 | headers in `_headers` and the Worker's HTML; Pixi's strict-page module so no `unsafe-eval`; zero CSP violations in a full headless game || `a16f3a3` |
 | QA1-11 | dependency advisories | QA-1a part 3 | `pnpm audit` has no critical or high in packages we can update within their major | `8bdc13a` (10 left, each needs a new major) |
 | QA1-12 | 2 players: seat 2 wins more | round 2 (2,000 games, two seeds), then a balance session if real | — | |
-| QA1-13 | 12.4 MB first download | **Nate: download what's needed first**; QA-1c part 3 | first-visit MB before and after; offline still works for a map once played | |
+| QA1-13 | 12.4 MB first download | **Nate: download what's needed first**; QA-1c part 3 | first-visit MB before and after; offline still works for a map once played | not built (QA-1c stopped): QA2-01, QA-2b |
 | QA1-14 | cut emoji | QA-1a part 2 | names and chat cut by code point | `a3a2f51` |
 | QA1-15 | the fair line overclaims | QA-1a part 4 (the words) | the line says what it proves; the full record download goes to the "later" list | `4873096` |
 | QA1-16 | debug hooks in the shipped page | QA-1a part 4 | hooks only with `?debug` or the labs build; the screenshot scripts pass `?debug` | `4873096` |

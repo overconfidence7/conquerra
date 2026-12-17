@@ -6,3 +6,17 @@ stdout | apps/web/test/qa/table-stress.qa.ts > S1. the deadline race > lock-ins 
 [S1] 60 turns raced; outcomes of Kit's lock-in: {"-50 ms":{"ok":20},"+0 ms (message first)":{"ok":10},"+50 ms":{"ok":19,"refused: The game is over":1},"+0 ms (alarm first)":{"ok":10}}
 [S1] problems: none
 
+stdout | apps/web/test/qa/table-stress.qa.ts > S2. the cost of a big table > one person and 19 bots on a random 400, to turn 60 or the end
+[S2] table made in 24.1 s; 60 turns; a turn (lock-in to the next turn) median 390 ms, worst 934 ms
+[S2] biggest message to the person 188 KB; stored 4983 KB (game 4900 KB, randomMap 82 KB, table 0 KB, chat:0 0 KB)
+[S2] watch turn 58 again: 4431 ms (ok); game over true, turn 60
+
+ ✓ apps/web/test/qa/table-stress.qa.ts (2 tests) 53326ms
+   ✓ S1. the deadline race > lock-ins 50 ms before, at and 50 ms after the deadline, 20 times each: one resolution a turn, every time  840ms
+   ✓ S2. the cost of a big table > one person and 19 bots on a random 400, to turn 60 or the end  52484ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  09:59:10
+   Duration  58.26s (transform 3.03s, setup 0ms, collect 4.40s, tests 53.33s, environment 0ms, prepare 193ms)
+

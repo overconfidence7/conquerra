@@ -17,7 +17,7 @@ the rules reference that the code has moved past (QA2-05). This session closes t
 3. **Leave a trail first:** a one-line `PROGRESS.md` entry ("in progress: Part 1 done at <commit>") pushed before Part 2.
 
 ## Read first
-`CLAUDE.md`; `docs/qa/round-2-report.md` (QA2-05, QA2-06, QA2-08, and Part 1: "Branches no test reaches" and the
+`CLAUDE.md`; `docs/decisions.md`'s newest lines (Nate's answer to round 2's decision 5, if any: without one, do the recommended option); `docs/qa/round-2-report.md` (QA2-05, QA2-06, QA2-08, and Part 1: "Branches no test reaches" and the
 mutation results); `qa/round-2/out/uncovered-union.txt`; `qa/round-2/out/stryker/mutation.json` (each surviving
 mutant: file, line, what was changed); `qa/round-2/docs-vs-code.ts` and `out/docs-vs-code.txt`; `docs/voice-guide.md`.
 
