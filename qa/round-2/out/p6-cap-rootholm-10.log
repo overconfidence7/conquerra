@@ -1,0 +1,32 @@
+
+> conquerra@0.1.0 sim /home/claude/conquerra
+> tsx apps/sim/src/cli.ts --games 30 --players 10 --map rootholm --bots marshal --rules game.maxTurnsHard=300 --seed qa2cap
+
+
+=== 10 players — Rootholm, mixed table (marshal), luck 0.3, classic, fog on, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 30 finished, 0 crashed, in 158.1s
+Win rate by seat (fair ≈ 10.0% each): 10.0% / 10.0% / 6.7% / 16.7% / 10.0% / 3.3% / 16.7% / 3.3% / 6.7% / 16.7%   draws 0.0%
+Win rate by bot: marshal 100.0% (fair 100%)
+Marshal wins by personality: conqueror 13.3%, blitzer 3.3%, turtle 30.0%, schemer 6.7%, opportunist 10.0%, merchant 36.7%
+Planning time per bot per turn: marshal-merchant avg 5.06 ms, p95 16.73 ms, worst 123.73 ms | marshal-blitzer avg 4.25 ms, p95 12.78 ms, worst 118.36 ms | marshal-turtle avg 5.38 ms, p95 17.35 ms, worst 171.43 ms | marshal-opportunist avg 4.84 ms, p95 15.30 ms, worst 161.16 ms | marshal-schemer avg 4.37 ms, p95 14.72 ms, worst 71.75 ms | marshal-conqueror avg 5.32 ms, p95 20.26 ms, worst 248.99 ms
+How games ended: lastStanding 100.0%
+Game length (turns): avg 53.3, median 51, min 27, max 92; 26.7% within 40, 23.3% in 30–40
+Real time, roughly: single player about 107 minutes (1.5 min a turn + 0.5 min replay); live online with the 5-minute timer up to about 4.9 hours
+Per game: 1615.9 battles, 1519.4 captures, 20.6 specialists hired, 487.4 culture raises, 39.1 leaders killed
+Specialists hired per game: cavalry 0.00 (0.0% of games), scouts 0.00 (0.0% of games), siege 14.10 (100.0% of games), engineers 0.00 (0.0% of games), healers 3.63 (76.7% of games), rangers 1.80 (76.7% of games), standardBearer 1.07 (56.7% of games)
+Culture: bought in 100.0% of games; raises went to the capital 3%, choke points 10%, other frontier 5%, interior 82%
+Recruits by site (troops): capital 6%, barracks 43%, fully held province 51%
+Lopsided attacks (8 times the defenders or more): 968.5 per game, 0.00% failed (0 of 29054)
+Battles by border (per game, % that captured): normal 1388.8 (94%), river 40.1 (97%), pass 134.1 (94%), sea 52.9 (94%)
+Orders per game: 9001 (36% with a preset), fizzled: 12.1%
+Predictability (lower = more exciting): winner locked in the lead at 55% of the game; 8.3 lead changes per game
+Chained hops per game: 4864.8 (22% captured)
+Runaway check: one player held more than half the map after turn 10 in 0.0% of games (0.0% were already over by then)
+Runaway, two clearer measures: the leader at the halfway point went on to win 57% of games; comebacks (the winner was not the leader after turn 10) 77% of games that went past turn 10
+The Fallen: 29.9 world events per game (10.4 pledges came to nothing); events in 100.0% of games; the eventual winner was the player hit hardest in 97% of games with events
+Spoils: 70.0 sets turned in per game (0.6 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 10% of games (by chance: 27%)
+Fate: 204.4 events per game (99.6 good and 92.2 bad on players' land, 26.4 strong), 84.7 missions drawn, 44.9 done
+Fate and the winner: the winner got 29% of the good events, against 38% of the land they could land on (its fair share); its luck beyond its land: 1.33 events a game; it was the luckiest player in 23% of games (by chance 10%); missions done: the winner 9.2, the others 4.0 each
+Spies: 11.1 hired per game (100.0% of games); attempts per game 46.4: infiltrated 39.53, blocked 6.63, killed 0.27, fooled 0.00; spy gold per game (hire + upkeep) 387.1
+Diplomacy: 211.9 offers between bots per game, 41% accepted, 5% countered; 78.2 deals made per game (truce 28.7, trade 7.0, war 35.9, passage 6.6; 5.5 binding), 8.47 broken; joint wars against the player then holding the most land: 15.57 per game; marches through a partner's land: 1.50 per game
+CPU per turn (this machine): resolve avg 33.11 ms, p95 87.67 ms, worst 248.65 ms | bots planning (all seats) avg 46.75 ms, worst 366.86 ms | total avg 79.86 ms, worst 487.64 ms

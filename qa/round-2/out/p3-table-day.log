@@ -1,0 +1,13 @@
+PASS T1 a second tab on Nate's account opens the game at turn 1  [turn 1]
+PASS T1 the first tab is closed with 4000 (open somewhere else)  [close code 4000]
+PASS T1 the second tab locks in, Kit too, and the turn resolves once  [tab2 on turn 2; answers [{"timeout":true},true]]
+NOTE T1 updates pushed to each tab  [tab1 got turns [1], tab2 []]
+PASS T2 Kit's socket dropped and reopened: hello gives turn 2 and his saved queue back  [turn 2, queue kept true]
+PASS T3 Nate asks for a pause and Kit says no: both answered  [{"id":4,"ok":true,"pause":{"vote":{"by":"p1","endsAt":1797498858971,"yes":["p1"],"waiting":["p2"]},"left":3,"news":{"kin / {"id":2,"ok":true,"pause":{"left":3,"news":{"kind":"failed","why":"no","who":["p2"]}},"clock":{"endsAt":1797498967252,"t]
+NOTE T3 after the no  [paused field ?; pushes to Nate since the ask: id/ok/ready/now, id/ok/pause/clock/now]
+PASS T4 Nate offers Kit a truce  [{"id":4,"ok":true,"answer":{"accept":false,"reason":"","waiting":true},"now":1797498801678}]
+NOTE T4 waiting until a second before the clock runs out  [157 s (deadline known: true)]
+NOTE T4 Kit accepts in the last second  [{"id":3,"ok":true,"talks":[{"offer":{"id":"qa-1797498770624","from":"p1","to":"p2","terms":{"kind":"truce","scope":{"kind":"all"},"turns":3},"bond":"handshake"},"state":"accepted"}],"now":179749897926]
+PASS T4 the turn resolved once on the clock (Kit never locked in: T5, his Leaders ran his House)  [turn 2; deals Kit sees [{"id":"d1","kind":"truce","bond":"handshake","a":"p1","b":"p2","start":1,"last":3,"scope":"all","terms":{"kind":"truce","scope":{"kind":"all"},"turns":3},"size":3,"borders":[]}]]
+NOTE T5 what Kit's page says about the turn he missed  [ranByLeaders":["p2"]]
+SUMMARY 7 pass, 0 fail, 5 notes

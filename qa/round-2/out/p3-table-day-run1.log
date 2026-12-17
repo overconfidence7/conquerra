@@ -1,0 +1,12 @@
+PASS T1 a second tab on Nate's account opens the game at turn 1  [turn 1]
+FAIL T1 both of Nate's tabs lock in and the turn resolves once; both tabs are on turn 2  [tab1 null, tab2 2; answers [{"timeout":true},{"timeout":true},true]]
+NOTE T1 updates pushed to each tab  [tab1 got turns [1], tab2 []]
+PASS T2 Kit's socket dropped and reopened: hello gives turn 2 and his saved queue back  [turn 2, queue kept true]
+FAIL T3 Nate asks for a pause and Kit says no: both answered  [{"timeout":true} / {"id":2,"ok":false,"error":"There's no pause to answer.","now":1797498491001}]
+NOTE T3 after the no  [paused field ?; pushes to Nate since the ask: id/ok/chat/now, id/ok/table/now, id/ok/start/now]
+PASS T4 Nate offers Kit a truce  [{"id":4,"ok":true,"answer":{"accept":false,"reason":"","waiting":true},"now":1797498513650}]
+NOTE T4 waiting until a second before the clock runs out  [176 s (deadline known: false)]
+NOTE T4 Kit accepts in the last second  [{"id":3,"ok":false,"error":"That offer isn't open any more.","now":1797498709670}]
+PASS T4 the turn resolved once on the clock (Kit never locked in: T5, his Leaders ran his House)  [turn 2; deals Kit sees []]
+NOTE T5 what Kit's page says about the turn he missed  [ranByLeaders":["p2"]]
+SUMMARY 4 pass, 2 fail, 5 notes

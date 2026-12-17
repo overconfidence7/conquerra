@@ -1,0 +1,13 @@
+
+ RUN  v3.2.7 /home/claude/conquerra
+
+stdout | apps/web/test/qa/voice-server.qa.ts > V1. the Worker's words against the voice guide > every sentence the server can send a player
+[V1] 34 sentences read in apps/web/server; 0 break a hard rule
+
+ ✓ apps/web/test/qa/voice-server.qa.ts (1 test) 236ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:05:41
+   Duration  1.37s (transform 158ms, setup 0ms, collect 709ms, tests 236ms, environment 0ms, prepare 168ms)
+

@@ -1,0 +1,41 @@
+after turn 1: 106 MB
+after turn 2: 124 MB
+after turn 3: 154 MB
+after turn 4: 180 MB
+after turn 5: 248 MB
+still alive at the end, sampled: 65 MB
+top functions by memory they allocated that is still held:
+     22.6 MB  ne PixiMapRenderer-Dt2t-zz2.js:522:5492
+     21.2 MB  ah PixiMapRenderer-Dt2t-zz2.js:522:6008
+     10.4 MB  (anonymous) PixiMapRenderer-Dt2t-zz2.js:522:15273
+      5.1 MB  nh PixiMapRenderer-Dt2t-zz2.js:522:2500
+      1.8 MB  Ao PixiMapRenderer-Dt2t-zz2.js:522:8979
+      0.6 MB  B shapes-C4raFd29.js:1:3378
+      0.4 MB  b index-K5hVhMR5.js:5:22729
+      0.3 MB  oe PixiMapRenderer-Dt2t-zz2.js:794:10935
+      0.3 MB  nt index-K5hVhMR5.js:5:65039
+      0.2 MB  measureText PixiMapRenderer-Dt2t-zz2.js:794:664
+      0.2 MB  push :0:0
+      0.1 MB  set wordWrapWidth PixiMapRenderer-Dt2t-zz2.js:794:13364
+      0.1 MB  X index-K5hVhMR5.js:5:38556
+      0.1 MB  set PixiMapRenderer-Dt2t-zz2.js:789:12853
+      0.1 MB  L PixiMapRenderer-Dt2t-zz2.js:794:317
+      0.1 MB  triangulate PixiMapRenderer-Dt2t-zz2.js:522:4894
+      0.1 MB  add PixiMapRenderer-Dt2t-zz2.js:308:1937
+      0.1 MB  add PixiMapRenderer-Dt2t-zz2.js:522:1785
+      0.1 MB  filter :0:0
+      0.1 MB  a index-K5hVhMR5.js:2:2952
+      0.1 MB  drawSites PixiMapRenderer-Dt2t-zz2.js:983:24990
+      0.1 MB  update PixiMapRenderer-Dt2t-zz2.js:983:41384
+      0.1 MB  Ts PixiMapRenderer-Dt2t-zz2.js:522:40835
+      0.1 MB  U defaultFilter.vert-Bru6hi7t.js:1:492
+      0.1 MB  break PixiMapRenderer-Dt2t-zz2.js:308:2507
+top call stacks (allocator < caller < ...):
+     13.3 MB  ne PixiMapRenderer-Dt2t-zz2.js:522:5492  <  ah PixiMapRenderer-Dt2t-zz2.js:522:6008  <  (anonymous) PixiMapRenderer-Dt2t-zz2.js:522:15273  <  bh PixiMapRenderer-Dt2t-zz2.js:522:14225  <  updateGpuContext PixiMapRenderer-Dt2t-zz2.js:522:17323  <  addRenderable PixiMapRenderer-Dt2t-zz2.js:694:7972  <  collectRenderablesSimple index-K5hVhMR5.js:5:75623  <  collectRenderablesSimple index-K5hVhMR5.js:5:32103  <  collectRenderablesWithEffects index-K5hVhMR5.js:5:32225  <  collectRenderablesSimple index-K5hVhMR5.js:5:32103  <  collectRenderablesSimple index-K5hVhMR5.js:5:32103  <  collectRenderablesWithEffects index-K5hVhMR5.js:5:32225
+     11.2 MB  ah PixiMapRenderer-Dt2t-zz2.js:522:6008  <  (anonymous) PixiMapRenderer-Dt2t-zz2.js:522:15273  <  bh PixiMapRenderer-Dt2t-zz2.js:522:14225  <  updateGpuContext PixiMapRenderer-Dt2t-zz2.js:522:17323  <  addRenderable PixiMapRenderer-Dt2t-zz2.js:694:7972  <  collectRenderablesSimple index-K5hVhMR5.js:5:75623  <  collectRenderablesSimple index-K5hVhMR5.js:5:32103  <  collectRenderablesWithEffects index-K5hVhMR5.js:5:32225  <  _buildInstructions RenderTargetSystem-BYv7Xi4f.js:182:18972  <  _updateRenderGroups RenderTargetSystem-BYv7Xi4f.js:182:18301  <  _updateRenderGroups RenderTargetSystem-BYv7Xi4f.js:182:18301  <  render RenderTargetSystem-BYv7Xi4f.js:182:16720
+      7.9 MB  ne PixiMapRenderer-Dt2t-zz2.js:522:5492  <  ah PixiMapRenderer-Dt2t-zz2.js:522:6008  <  (anonymous) PixiMapRenderer-Dt2t-zz2.js:522:15273  <  bh PixiMapRenderer-Dt2t-zz2.js:522:14225  <  updateGpuContext PixiMapRenderer-Dt2t-zz2.js:522:17323  <  addRenderable PixiMapRenderer-Dt2t-zz2.js:694:7972  <  collectRenderablesSimple index-K5hVhMR5.js:5:75623  <  collectRenderables index-K5hVhMR5.js:5:31752  <  collectRenderablesSimple index-K5hVhMR5.js:5:32103  <  collectRenderablesWithEffects index-K5hVhMR5.js:5:32225  <  collectRenderables index-K5hVhMR5.js:5:31752  <  collectRenderablesSimple index-K5hVhMR5.js:5:32103
+      5.6 MB  ah PixiMapRenderer-Dt2t-zz2.js:522:6008  <  (anonymous) PixiMapRenderer-Dt2t-zz2.js:522:15273  <  bh PixiMapRenderer-Dt2t-zz2.js:522:14225  <  updateGpuContext PixiMapRenderer-Dt2t-zz2.js:522:17323  <  addRenderable PixiMapRenderer-Dt2t-zz2.js:694:7972  <  collectRenderablesSimple index-K5hVhMR5.js:5:75623  <  collectRenderablesSimple index-K5hVhMR5.js:5:32103  <  collectRenderablesWithEffects index-K5hVhMR5.js:5:32225  <  collectRenderablesSimple index-K5hVhMR5.js:5:32103  <  collectRenderablesSimple index-K5hVhMR5.js:5:32103  <  collectRenderablesWithEffects index-K5hVhMR5.js:5:32225  <  _buildInstructions RenderTargetSystem-BYv7Xi4f.js:182:18972
+      3.9 MB  nh PixiMapRenderer-Dt2t-zz2.js:522:2500  <  (anonymous) PixiMapRenderer-Dt2t-zz2.js:522:15273  <  bh PixiMapRenderer-Dt2t-zz2.js:522:14225  <  updateGpuContext PixiMapRenderer-Dt2t-zz2.js:522:17323  <  addRenderable PixiMapRenderer-Dt2t-zz2.js:694:7972  <  collectRenderablesSimple index-K5hVhMR5.js:5:75623  <  collectRenderablesSimple index-K5hVhMR5.js:5:32103  <  collectRenderablesWithEffects index-K5hVhMR5.js:5:32225  <  collectRenderablesSimple index-K5hVhMR5.js:5:32103  <  collectRenderablesSimple index-K5hVhMR5.js:5:32103  <  collectRenderablesWithEffects index-K5hVhMR5.js:5:32225  <  _buildInstructions RenderTargetSystem-BYv7Xi4f.js:182:18972
+      3.7 MB  (anonymous) PixiMapRenderer-Dt2t-zz2.js:522:15273  <  bh PixiMapRenderer-Dt2t-zz2.js:522:14225  <  updateGpuContext PixiMapRenderer-Dt2t-zz2.js:522:17323  <  addRenderable PixiMapRenderer-Dt2t-zz2.js:694:7972  <  collectRenderablesSimple index-K5hVhMR5.js:5:75623  <  collectRenderablesSimple index-K5hVhMR5.js:5:32103  <  collectRenderablesWithEffects index-K5hVhMR5.js:5:32225  <  _buildInstructions RenderTargetSystem-BYv7Xi4f.js:182:18972  <  _updateRenderGroups RenderTargetSystem-BYv7Xi4f.js:182:18301  <  _updateRenderGroups RenderTargetSystem-BYv7Xi4f.js:182:18301  <  render RenderTargetSystem-BYv7Xi4f.js:182:16720  <  emit PixiMapRenderer-Dt2t-zz2.js:292:8230
+      3.6 MB  ah PixiMapRenderer-Dt2t-zz2.js:522:6008  <  (anonymous) PixiMapRenderer-Dt2t-zz2.js:522:15273  <  bh PixiMapRenderer-Dt2t-zz2.js:522:14225  <  updateGpuContext PixiMapRenderer-Dt2t-zz2.js:522:17323  <  addRenderable PixiMapRenderer-Dt2t-zz2.js:694:7972  <  collectRenderablesSimple index-K5hVhMR5.js:5:75623  <  collectRenderables index-K5hVhMR5.js:5:31752  <  collectRenderablesSimple index-K5hVhMR5.js:5:32103  <  collectRenderablesWithEffects index-K5hVhMR5.js:5:32225  <  collectRenderables index-K5hVhMR5.js:5:31752  <  collectRenderablesSimple index-K5hVhMR5.js:5:32103  <  collectRenderables index-K5hVhMR5.js:5:31752
+      3.2 MB  (anonymous) PixiMapRenderer-Dt2t-zz2.js:522:15273  <  bh PixiMapRenderer-Dt2t-zz2.js:522:14225  <  updateGpuContext PixiMapRenderer-Dt2t-zz2.js:522:17323  <  addRenderable PixiMapRenderer-Dt2t-zz2.js:694:7972  <  collectRenderablesSimple index-K5hVhMR5.js:5:75623  <  collectRenderables index-K5hVhMR5.js:5:31752  <  collectRenderablesSimple index-K5hVhMR5.js:5:32103  <  collectRenderablesWithEffects index-K5hVhMR5.js:5:32225  <  collectRenderables index-K5hVhMR5.js:5:31752  <  collectRenderablesSimple index-K5hVhMR5.js:5:32103  <  collectRenderables index-K5hVhMR5.js:5:31752  <  collectRenderablesSimple index-K5hVhMR5.js:5:32103

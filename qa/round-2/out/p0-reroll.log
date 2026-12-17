@@ -1,0 +1,39 @@
+[R] try 1: locked in on turn 1 (1 lands, 12 troops); replay showing: true; the lobby said "ContinueEmbervale · 4 players · turn 2 · saved today 09:40 AM"; after Continue: turn 2, replay true, 7 lands, 16 troops
+[R]   the played turn was kept
+[R] try 2: locked in on turn 2 (7 lands, 16 troops); replay showing: false; the lobby said "ContinueEmbervale · 4 players · turn 2 · saved today 09:40 AM"; after Continue: turn 2, replay false, 7 lands, 16 troops
+[R]   the turn that was played is gone: the same turn is up again (orders can be locked in again for a new roll)
+[R] try 3: locked in on turn 2 (7 lands, 16 troops); replay showing: true; the lobby said "ContinueEmbervale · 4 players · turn 3 · saved today 09:42 AM"; after Continue: turn 3, replay true, 7 lands, 18 troops
+[R]   the played turn was kept
+[L] 5 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 10 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 15 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 20 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 25 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 30 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 35 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 40 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 45 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 50 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 55 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 60 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 65 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 70 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 75 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 80 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 85 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 90 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 95 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 100 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 105 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 110 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 115 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+[L] 120 s: screen lobby, tiles undefined/undefined, canvases ["72x50 css 96x64"]
+file:///home/claude/conquerra/qa/round-1/reroll-probe.mjs:74
+  await page.screenshot({ path: new URL("./out/l-landscape-game.png", import.meta.url).pathname });
+                                ^
+
+TypeError: URL is not a constructor
+    at file:///home/claude/conquerra/qa/round-1/reroll-probe.mjs:74:33
+
+Node.js v22.23.5
+exit 1

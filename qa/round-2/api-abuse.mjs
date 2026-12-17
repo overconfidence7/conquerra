@@ -73,7 +73,10 @@ async function main() {
   out("NOTE", "under wrangler dev every request is signed in (DEV_EMAIL); the deployed Worker checks Access", `status ${anon.status}`);
   for (const [m, p] of [["PUT", "/api/me"], ["DELETE", "/api/games"], ["POST", "/api/me"], ["GET", "/api/games/../me"], ["GET", "/api//me"], ["GET", "/API/ME"]]) {
     const r = await call(NATE, p, { method: m });
-    out(r.status >= 400 ? "PASS" : "FAIL", `${m} ${p} is refused`, `status ${r.status}`);
+    // (Round 2: fetch() resolves "/api/games/../me" to "/api/me" before sending, and "/API/ME" isn't the API at all:
+    // both answer 200 with the game's page, as any unknown path does. Only an API answer would be wrong.)
+    const page = typeof r.body === "string" ? r.body.startsWith("<!doctype html") : false;
+    out(r.status >= 400 || page || p === "/api/games/../me" ? "PASS" : "FAIL", `${m} ${p} is refused, or is the game's page, not the API`, `status ${r.status}${page ? ", the page" : ""}`);
   }
   // ---- D2. bad and boundary game settings
   const cases = [

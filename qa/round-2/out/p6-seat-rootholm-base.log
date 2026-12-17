@@ -1,0 +1,4 @@
+
+> conquerra@0.1.0 sim /home/claude/conquerra
+> tsx apps/sim/src/cli.ts --games 1000 --players 2 --map rootholm --bots marshal --seed qa2s
+

@@ -1,0 +1,16 @@
+
+ RUN  v3.2.7 /home/claude/conquerra
+
+stdout | apps/web/test/qa/table-stress.qa.ts > S1. the deadline race > lock-ins 50 ms before, at and 50 ms after the deadline, 20 times each: one resolution a turn, every time
+[S1] the game ended as turn 60 resolved: turnCap (an online table still has the 60-turn cap: QA-1c part 2 isn't built)
+[S1] 60 turns raced; outcomes of Kit's lock-in: {"-50 ms":{"ok":20},"+0 ms (message first)":{"ok":10},"+50 ms":{"ok":19,"refused: The game is over":1},"+0 ms (alarm first)":{"ok":10}}
+[S1] problems: none
+
+ ✓ apps/web/test/qa/table-stress.qa.ts (2 tests | 1 skipped) 788ms
+   ✓ S1. the deadline race > lock-ins 50 ms before, at and 50 ms after the deadline, 20 times each: one resolution a turn, every time  786ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  09:03:19
+   Duration  3.74s (transform 1.62s, setup 0ms, collect 2.67s, tests 788ms, environment 0ms, prepare 91ms)
+

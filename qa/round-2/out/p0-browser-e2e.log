@@ -1,0 +1,45 @@
+[E1] map ready on a phone in 15.9 s (headless, software GPU)
+[E1] game ended on turn 21: winner null, knocked out true
+[E1] last turn 21; turn round trips (lock to next turn, replay skipped) median 33562 ms, worst 40688 ms
+[E1] JS heap after GC: t1:112MB t6:292MB t11:563MB t16:916MB
+[E1] no console errors, warnings, failed requests or page errors
+[E2] 150 random actions (0 stuck); blank screens: 0; most clicked: Command×7, Lock in×5, −×4, Sabine your StewardRunning the×4, Settings×4, Chronicle×4, Jocelyn your StewardRunning th×4, Minimap: tap to jump there×3, +×3, Attack×3, Budget×3, Recruit here (14)×2
+[E2] no console errors, warnings, failed requests or page errors
+[E3] before reload: turn 3, 6 orders queued; after reload the lobby offers: ["ContinueEmbervale · 4 players · turn 3 · saved today 09:35 AM"]
+[E3] after Continue: screen game, turn 3, 6 orders queued (were 6)
+[E3] reload during turn 4's replay (replay on: true); after Continue: turn 4, replay true, screen game
+[E3] no console errors, warnings, failed requests or page errors
+[E4] service worker active; after 28 s it had cached 334 files, 12.5 MB (what a phone downloads on its first visit)
+[E4] offline reload shows: "Conquerra Set your orders, lock in, and watch everyone's plans collide. Versio"
+[E4] offline: a single-player game starts and the map draws
+[E4] errors and warnings (4, 3 distinct):
+    requestfailed: http://127.0.0.1:8787/version.json?t=1797500223508 net::ERR_INTERNET_DISCONNECTED
+    console.error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+    requestfailed: http://127.0.0.1:8787/api/games net::ERR_INTERNET_DISCONNECTED
+[E5] lobby (phone): 0 kinds of accessibility problem
+    
+[E5] lobby (phone): 0 tap targets under 40 px: 
+[E5] game screen (phone): 0 kinds of accessibility problem
+    
+[E5] game screen (phone): 0 tap targets under 40 px: 
+[E5] after "Settings" (phone): 0 kinds of accessibility problem
+    
+[E5] after "Settings" (phone): 0 tap targets under 40 px: 
+[E5] no console errors, warnings, failed requests or page errors
+[E6] 320x568 small phone, lobby: sideways scroll false; cut off: []; buttons on top of each other: []
+[E6] 320x568 small phone, game: sideways scroll false; cut off: []; buttons on top of each other: []
+[E6] no console errors, warnings, failed requests or page errors
+[E6] 915x412 phone on its side, lobby: sideways scroll false; cut off: []; buttons on top of each other: ["Load a saved g / Start a new ga"]
+[E6] 915x412 phone on its side, game: sideways scroll false; cut off: []; buttons on top of each other: []
+[E6] no console errors, warnings, failed requests or page errors
+[E6] 2560x1440, lobby: sideways scroll false; cut off: []; buttons on top of each other: []
+[E6] 2560x1440, game: sideways scroll false; cut off: []; buttons on top of each other: []
+[E6] no console errors, warnings, failed requests or page errors
+[E6] 1280x720 at 200% zoom, lobby: sideways scroll false; cut off: []; buttons on top of each other: []
+[E6] 1280x720 at 200% zoom, game: sideways scroll false; cut off: []; buttons on top of each other: []
+[E6] no console errors, warnings, failed requests or page errors
+[E7] Tab reached 7 controls, Start among them; 7 showed a focus ring; order: Version 0.1.0 · 17 Dec · › Embervale · 40 territori › 1 bot2 bots3 bots4 bots5 › Marshal (hard)Captain (m › ▸Your HouseGules (red),  › ▸Rulesnormal luck, fog o › Start
+[E7] Enter on Start: game started
+[E7] in the game, Tab goes: Wildford. Yours. 1 › Resume the timer › Chronicle › 💬 › Settings › + › − › ⤢ › Lady MorwenHouse A › Baron KrellHouse O › Queen IsoldeHouse  › Liesel your Leader › Benedict your Stew › Attack › Recruit 10 (can a territory be picked or an order given by keyboard?)
+[E7] no console errors, warnings, failed requests or page errors
+exit 0

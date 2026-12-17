@@ -1,0 +1,52 @@
+  25/1000
+  50/1000
+  75/1000
+  100/1000
+  125/1000
+  150/1000
+  175/1000
+  200/1000
+  225/1000
+  250/1000
+  275/1000
+  300/1000
+  325/1000
+  350/1000
+  375/1000
+  400/1000
+  425/1000
+  450/1000
+  475/1000
+  500/1000
+  525/1000
+  550/1000
+  575/1000
+  600/1000
+  625/1000
+  650/1000
+  675/1000
+  700/1000
+  725/1000
+  750/1000
+  775/1000
+  800/1000
+  825/1000
+  850/1000
+  875/1000
+  900/1000
+  925/1000
+  950/1000
+  975/1000
+  1000/1000
+
+=== rootholm: 2 players, all Marshals, fog on ===
+Games: 1000 played, 0 not ()
+Win rate by seat (fair 50.0%): 39.7% / 60.3%; furthest from fair 10.3 points
+Turns: avg 30.9, median 29, min 18, max 60; within 40: 89%; ended: lastStanding 99%, turnCap 1%
+Time: 0.6 s a game
+CPU per turn (resolve + all bots' planning, one process): avg 14 ms; the worst game's average 96 ms; the worst turn 418 ms
+Turns: within 60 (not at the cap) 99%
+Comebacks (the winner wasn't the leader after turn 10): 52% of games that went past turn 10
+Explore pace: a seat had seen half the map by turn 13.2 on average (98% of seats ever), all of it by turn 33.4 (6% of seats ever)
+Wins by the spot's exposure (safest first, fair 50.0%): 51.4% / 48.6%
+Head start by the spot's exposure (safest first, average troops): 0.0 / 0.0

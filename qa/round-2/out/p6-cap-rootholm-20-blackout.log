@@ -1,0 +1,32 @@
+
+> conquerra@0.1.0 sim /home/claude/conquerra
+> tsx apps/sim/src/cli.ts --games 30 --players 20 --map rootholm --bots marshal --fog blackout --rules game.maxTurnsHard=300 --seed qa2cap
+
+
+=== 20 players — Rootholm, mixed table (marshal), luck 0.3, classic, fog blackout, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 30 finished, 0 crashed, in 266.1s
+Win rate by seat (fair ≈ 5.0% each): 6.7% / 0.0% / 13.3% / 10.0% / 6.7% / 6.7% / 0.0% / 3.3% / 3.3% / 10.0% / 3.3% / 0.0% / 0.0% / 10.0% / 6.7% / 3.3% / 6.7% / 6.7% / 0.0% / 3.3%   draws 0.0%
+Win rate by bot: marshal 100.0% (fair 100%)
+Marshal wins by personality: conqueror 16.7%, blitzer 20.0%, turtle 23.3%, schemer 3.3%, opportunist 10.0%, merchant 26.7%
+Planning time per bot per turn: marshal-turtle avg 3.35 ms, p95 11.50 ms, worst 127.46 ms | marshal-conqueror avg 3.09 ms, p95 11.70 ms, worst 60.42 ms | marshal-opportunist avg 2.48 ms, p95 7.97 ms, worst 152.26 ms | marshal-blitzer avg 2.95 ms, p95 10.70 ms, worst 111.39 ms | marshal-merchant avg 3.03 ms, p95 11.59 ms, worst 83.52 ms | marshal-schemer avg 2.72 ms, p95 10.09 ms, worst 58.19 ms
+How games ended: lastStanding 100.0%
+Game length (turns): avg 67.8, median 62, min 40, max 124; 3.3% within 40, 3.3% in 30–40
+Real time, roughly: single player about 136 minutes (1.5 min a turn + 0.5 min replay); live online with the 5-minute timer up to about 6.2 hours
+Per game: 2243.5 battles, 2093.3 captures, 51.2 specialists hired, 145.1 culture raises, 80.9 leaders killed
+Specialists hired per game: cavalry 0.00 (0.0% of games), scouts 24.37 (100.0% of games), siege 17.07 (100.0% of games), engineers 0.00 (0.0% of games), healers 6.30 (100.0% of games), rangers 2.30 (76.7% of games), standardBearer 1.13 (63.3% of games)
+Culture: bought in 100.0% of games; raises went to the capital 16%, choke points 13%, other frontier 10%, interior 61%
+Recruits by site (troops): capital 12%, barracks 53%, fully held province 35%
+Lopsided attacks (8 times the defenders or more): 1195.3 per game, 0.00% failed (0 of 35859)
+Battles by border (per game, % that captured): normal 1935.9 (93%), river 65.5 (95%), pass 181.5 (93%), sea 60.6 (93%)
+Orders per game: 10991 (35% with a preset), fizzled: 12.6%
+Predictability (lower = more exciting): winner locked in the lead at 57% of the game; 11.6 lead changes per game
+Chained hops per game: 5443.5 (24% captured)
+Runaway check: one player held more than half the map after turn 10 in 0.0% of games (0.0% were already over by then)
+Runaway, two clearer measures: the leader at the halfway point went on to win 37% of games; comebacks (the winner was not the leader after turn 10) 77% of games that went past turn 10
+The Fallen: 45.2 world events per game (16.3 pledges came to nothing); events in 100.0% of games; the eventual winner was the player hit hardest in 87% of games with events
+Spoils: 132.0 sets turned in per game (0.9 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 27% of games (by chance: 28%)
+Fate: 385.8 events per game (186.7 good and 188.9 bad on players' land, 51.9 strong), 157.0 missions drawn, 80.1 done
+Fate and the winner: the winner got 22% of the good events, against 37% of the land they could land on (its fair share); its luck beyond its land: 6.95 events a game; it was the luckiest player in 43% of games (by chance 5%); missions done: the winner 12.5, the others 3.6 each
+Spies: 13.4 hired per game (100.0% of games); attempts per game 41.8: infiltrated 36.47, blocked 5.00, killed 0.33, fooled 0.00; spy gold per game (hire + upkeep) 441.3
+Diplomacy: 449.7 offers between bots per game, 42% accepted, 4% countered; 178.3 deals made per game (truce 77.9, trade 10.5, war 59.6, passage 30.3; 8.6 binding), 19.63 broken; joint wars against the player then holding the most land: 19.30 per game; marches through a partner's land: 7.80 per game
+CPU per turn (this machine): resolve avg 42.70 ms, p95 92.93 ms, worst 387.55 ms | bots planning (all seats) avg 58.49 ms, worst 506.35 ms | total avg 101.19 ms, worst 636.71 ms

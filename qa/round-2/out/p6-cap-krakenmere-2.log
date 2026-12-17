@@ -1,0 +1,30 @@
+
+> conquerra@0.1.0 sim /home/claude/conquerra
+> tsx apps/sim/src/cli.ts --games 100 --players 2 --map krakenmere --bots captain --rules game.maxTurnsHard=300 --seed qa2cap
+
+
+=== 2 players — Krakenmere, Captain bots, luck 0.3, classic, fog on, the Fallen on, Spoils on, Fate on, diplomacy on, spies on ===
+Games: 100 finished, 0 crashed, in 109.5s
+Win rate by seat (fair ≈ 50.0% each): 38.0% / 62.0%   draws 0.0%
+Planning time per bot per turn: captain avg 3.38 ms, p95 9.83 ms, worst 72.30 ms
+How games ended: lastStanding 100.0%
+Game length (turns): avg 53.3, median 47, min 36, max 126; 14.0% within 40, 14.0% in 30–40
+Real time, roughly: single player about 107 minutes (1.5 min a turn + 0.5 min replay); live online with the 5-minute timer up to about 4.9 hours
+Per game: 844.1 battles, 786.8 captures, 10.4 specialists hired, 45.1 culture raises, 2.8 leaders killed
+Specialists hired per game: cavalry 9.07 (100.0% of games), scouts 0.00 (0.0% of games), siege 0.87 (36.0% of games), engineers 0.00 (0.0% of games), healers 0.33 (21.0% of games), rangers 0.06 (5.0% of games), standardBearer 0.03 (2.0% of games)
+Culture: bought in 100.0% of games; raises went to the capital 0%, choke points 18%, other frontier 3%, interior 79%
+Recruits by site (troops): capital 1%, barracks 50%, fully held province 49%
+Lopsided attacks (8 times the defenders or more): 418.4 per game, 0.00% failed (0 of 41845)
+Battles by border (per game, % that captured): normal 733.9 (93%), river 42.9 (97%), pass 53.4 (98%), sea 13.9 (98%)
+Orders per game: 1774 (50% with a preset), fizzled: 11.8%
+Predictability (lower = more exciting): winner locked in the lead at 33% of the game; 4.3 lead changes per game
+Chained hops per game: 434.2 (80% captured)
+Runaway check: one player held more than half the map after turn 10 in 0.0% of games (0.0% were already over by then)
+Runaway, two clearer measures: the leader at the halfway point went on to win 90% of games; comebacks (the winner was not the leader after turn 10) 44% of games that went past turn 10
+The Fallen: 0.0 world events per game (0.0 pledges came to nothing); events in 0.0% of games; the eventual winner was the player hit hardest in 0% of games with events
+Spoils: 31.6 sets turned in per game (0.1 by the game at the hand limit); the winner took the lead for good on a turn it turned in a set in 36% of games (by chance: 31%)
+Fate: 70.8 events per game (33.3 good and 32.2 bad on players' land, 9.5 strong), 29.8 missions drawn, 20.0 done
+Fate and the winner: the winner got 67% of the good events, against 69% of the land they could land on (its fair share); its luck beyond its land: -0.15 events a game; it was the luckiest player in 47% of games (by chance 50%); missions done: the winner 10.6, the others 9.4 each
+Spies: 2.0 hired per game (100.0% of games); attempts per game 9.7: infiltrated 9.23, blocked 0.46, killed 0.00, fooled 0.00; spy gold per game (hire + upkeep) 94.2
+Diplomacy: 8.6 offers between bots per game, 97% accepted, 0% countered; 8.4 deals made per game (truce 0.0, trade 8.4, war 0.0, passage 0.0; 0.0 binding), 0.00 broken; joint wars against the player then holding the most land: 0.00 per game; marches through a partner's land: 0.00 per game
+CPU per turn (this machine): resolve avg 7.74 ms, p95 16.90 ms, worst 94.99 ms | bots planning (all seats) avg 9.24 ms, worst 132.37 ms | total avg 16.98 ms, worst 173.36 ms

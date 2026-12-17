@@ -1,0 +1,11 @@
+[F1] first visit (empty profile, 4x CPU, Slow 4G): first paint 1724 ms, page loaded 1364 ms, Start ready 2778 ms; 19 requests, 0.25 MB over the wire
+[F1] 30 s later: 153 requests, 2.56 MB over the wire in all; the offline cache holds 334 files, 11.89 MB (storage in use 12.30 MB)
+[F1] second visit: Start ready 2156 ms; 120 requests (118 answered by the offline cache), 0.00 MB over the wire
+[F2] Embervale, 3 bots: Start to the map drawn 52.7 s (4x CPU, Slow 4G, software GPU)
+[F2] random 400, 9 bots: Start to the map drawn 248.0 s (4x CPU, Slow 4G, software GPU)
+[F3] replay 1: 10 frames in 17.6 s = 0.6 fps; long tasks over 200 ms: 13 (1808, 1302, 235, 2127, 1183, 297, 1937, 1268 ms)
+[F3] replay 2: 6 frames in 8.5 s = 0.7 fps; long tasks over 200 ms: 8 (395, 1894, 2225, 1354, 359, 2130, 2033, 3961 ms)
+[F3] replay 3: 9 frames in 12.2 s = 0.7 fps; long tasks over 200 ms: 9 (1247, 1406, 879, 1334, 1455, 1456, 1219, 1652 ms)
+[F4] turn 6: JS heap 107.55 MB, DOM nodes 419, listeners 254
+[F4] the game ended on turn 8 (winner null, knocked out true)
+exit 0
