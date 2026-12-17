@@ -1,0 +1,172 @@
+{
+ "screens": [
+  {
+   "size": "412",
+   "screen": "1-lobby",
+   "file": "412-1-lobby.jpg"
+  },
+  {
+   "size": "412",
+   "screen": "2-guide",
+   "file": "412-2-guide.jpg"
+  },
+  {
+   "size": "412",
+   "screen": "3-planning",
+   "file": "412-3-planning.jpg"
+  },
+  {
+   "size": "412",
+   "screen": "4-settings",
+   "file": "412-4-settings.jpg"
+  },
+  {
+   "size": "412",
+   "screen": "7-replay",
+   "file": "412-7-replay.jpg"
+  },
+  {
+   "size": "412",
+   "screen": "8-report",
+   "file": "412-8-report.jpg"
+  },
+  {
+   "size": "360",
+   "screen": "1-lobby",
+   "file": "360-1-lobby.jpg"
+  },
+  {
+   "size": "360",
+   "screen": "2-guide",
+   "file": "360-2-guide.jpg"
+  },
+  {
+   "size": "360",
+   "screen": "3-planning",
+   "file": "360-3-planning.jpg"
+  },
+  {
+   "size": "360",
+   "screen": "5-chat",
+   "file": "360-5-chat.jpg"
+  },
+  {
+   "size": "360",
+   "screen": "7-replay",
+   "file": "360-7-replay.jpg"
+  },
+  {
+   "size": "360",
+   "screen": "8-report",
+   "file": "360-8-report.jpg"
+  },
+  {
+   "size": "320",
+   "screen": "1-lobby",
+   "file": "320-1-lobby.jpg"
+  },
+  {
+   "size": "320",
+   "screen": "2-guide",
+   "file": "320-2-guide.jpg"
+  },
+  {
+   "size": "320",
+   "screen": "3-planning",
+   "file": "320-3-planning.jpg"
+  },
+  {
+   "size": "320",
+   "screen": "5-chat",
+   "file": "320-5-chat.jpg"
+  },
+  {
+   "size": "320",
+   "screen": "7-replay",
+   "file": "320-7-replay.jpg"
+  },
+  {
+   "size": "320",
+   "screen": "8-report",
+   "file": "320-8-report.jpg"
+  },
+  {
+   "size": "1440",
+   "screen": "1-lobby",
+   "file": "1440-1-lobby.jpg"
+  },
+  {
+   "size": "1440",
+   "screen": "2-guide",
+   "file": "1440-2-guide.jpg"
+  },
+  {
+   "size": "1440",
+   "screen": "3-planning",
+   "file": "1440-3-planning.jpg"
+  },
+  {
+   "size": "1440",
+   "screen": "4-settings",
+   "file": "1440-4-settings.jpg"
+  },
+  {
+   "size": "1440",
+   "screen": "7-replay",
+   "file": "1440-7-replay.jpg"
+  },
+  {
+   "size": "1440",
+   "screen": "8-report",
+   "file": "1440-8-report.jpg"
+  }
+ ],
+ "axe": [
+  {
+   "size": "412",
+   "screen": "8-report",
+   "axe": [
+    "scrollable-region-focusable (serious, 1): .scroll"
+   ]
+  },
+  {
+   "size": "360",
+   "screen": "8-report",
+   "axe": [
+    "scrollable-region-focusable (serious, 1): .scroll"
+   ]
+  },
+  {
+   "size": "320",
+   "screen": "8-report",
+   "axe": [
+    "scrollable-region-focusable (serious, 1): .scroll"
+   ]
+  },
+  {
+   "size": "1440",
+   "screen": "8-report",
+   "axe": [
+    "scrollable-region-focusable (serious, 1): .scroll"
+   ]
+  }
+ ],
+ "layout": [
+  {
+   "size": "320",
+   "screen": "1-lobby",
+   "layout": [
+    "\"1 bot2 bots3 bots4 bots5 bots\" covered by \"Start\"",
+    "\"Marshal (hard)Captain (medium)\" covered by \"Start\""
+   ]
+  },
+  {
+   "size": "1440",
+   "screen": "8-report",
+   "layout": [
+    "\"Minimap: tap to jump there\" covered by \"On to turn 2\""
+   ]
+  }
+ ],
+ "errors": []
+}

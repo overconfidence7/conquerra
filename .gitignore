@@ -17,3 +17,6 @@ sound/incoming/*
 # Local development secrets for wrangler dev (session 26: DEV_EMAIL).
 .dev.vars
 !apps/web/.env.labs
+
+# QA round 2: a local link so scripts under qa/ can import @conquerra/* (qa/round-2/README.md)
+qa/node_modules
