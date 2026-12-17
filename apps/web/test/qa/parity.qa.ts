@@ -44,7 +44,8 @@ describe("P2a. single player against the room", () => {
       await t.act(NATE, { do: "start", withBots: true });
       await t.askAs(NATE, { type: "hello" });
       const room = () => t.room.table!.fullState;
-      const pid = room().players.find((p) => !p.bot)!.id;
+      // (The person is the seat that isn't a bot: bots are bot1, bot2… in both hosts.)
+      const pid = room().players.find((p) => !p.id.startsWith("bot"))!.id;
       const diffs: string[] = [];
       let compared = 0;
       const a0 = norm(single.fullState, "you"), b0 = norm(room(), pid);

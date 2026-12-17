@@ -53,7 +53,7 @@ describe("S1. the deadline race", () => {
       t.advance(1000);
       await t.tick();
       const after = t.room.table!.turn;
-      const updates = t.inbox(KIT.user).slice(before).filter((m) => "update" in m || ("pushed" in m && (m as { pushed?: string }).pushed === "update")).length;
+      const updates = t.inbox(KIT.user).slice(before).filter((m) => "update" in m || "pushed" in m).length;
       const key = `${step.offset >= 0 ? "+" : ""}${step.offset} ms${step.offset === 0 ? (step.alarmFirst ? " (alarm first)" : " (message first)") : ""}`;
       const how = answer && "ok" in answer ? (answer.ok ? "ok" : `refused: ${(answer as { error?: string }).error}`) : "no answer";
       (outcomes[key] ??= {})[how] = (outcomes[key]![how] ?? 0) + 1;
