@@ -1,0 +1,8 @@
+start: heap 65 MB; contexts Pixi holds 55; Graphics on stage 28 (687 instructions), stage nodes 355; biggest 644 ///Graphics | 16 ///Graphics | 3 /////Graphics | 2 /////Graphics; gc {"active":true}
+after turn 1: heap 75 MB; contexts Pixi holds 108; Graphics on stage 49 (761 instructions), stage nodes 491; biggest 644 ///Graphics | 16 ///Graphics | 12 ///Graphics | 11 ///Graphics; gc {"active":true}
+after turn 2: heap 85 MB; contexts Pixi holds 154; Graphics on stage 52 (761 instructions), stage nodes 519; biggest 644 ///Graphics | 16 ///Graphics | 12 ///Graphics | 10 /////Graphics; gc {"active":true}
+after turn 3: heap 102 MB; contexts Pixi holds 222; Graphics on stage 69 (799 instructions), stage nodes 618; biggest 644 ///Graphics | 16 ///Graphics | 15 /////Graphics | 12 ///Graphics; gc {"active":true}
+after turn 4: heap 100 MB; contexts Pixi holds 280; Graphics on stage 75 (817 instructions), stage nodes 665; biggest 644 ///Graphics | 18 /////Graphics | 16 ///Graphics | 12 ///Graphics; gc {"active":true}
+after turn 5: heap 107 MB; contexts Pixi holds 380; Graphics on stage 91 (858 instructions), stage nodes 757; biggest 644 ///Graphics | 22 /////Graphics | 16 ///Graphics | 12 ///Graphics; gc {"active":true}
+…90 s with nothing happening (Pixi's GC frees contexts unused for 60 s):
+after 90 s idle: heap 75 MB; contexts Pixi holds 380; Graphics on stage 91 (858 instructions), stage nodes 757; biggest 644 ///Graphics | 22 /////Graphics | 16 ///Graphics | 12 ///Graphics; gc {"active":true}

@@ -1,0 +1,45 @@
+NOTE under wrangler dev every request is signed in (DEV_EMAIL); the deployed Worker checks Access  [status 200]
+PASS PUT /api/me is refused, or is the game's page, not the API  [status 404]
+PASS DELETE /api/games is refused, or is the game's page, not the API  [status 404]
+PASS POST /api/me is refused, or is the game's page, not the API  [status 404]
+PASS GET /api/games/../me is refused, or is the game's page, not the API  [status 200]
+PASS GET /api//me is refused, or is the game's page, not the API  [status 404]
+PASS GET /API/ME is refused, or is the game's page, not the API  [status 200, the page]
+NOTE POST /api/games with no body  [400 That request couldn't be read.]
+NOTE POST /api/games with text body  [400 That request couldn't be read.]
+NOTE POST /api/games with array  [400 That map isn't one of the game's maps.]
+NOTE POST /api/games with unknown map  [400 That map isn't one of the game's maps.]
+NOTE POST /api/games with prototype map id  [400 That map isn't one of the game's maps.]
+NOTE POST /api/games with 0 bots  [400 Embervale takes 1 to 5 bots.]
+NOTE POST /api/games with 99 bots  [400 Embervale takes 1 to 5 bots.]
+NOTE POST /api/games with bots as text '3'  [400 The game's settings couldn't be read (bots).]
+NOTE POST /api/games with bots 2.9  [400 The game's settings couldn't be read (bots).]
+NOTE POST /api/games with timer 1 s  [400 Online games use a timer of 3, 5 or 10 minutes, or 1, 8 or 24 hours.]
+NOTE POST /api/games with luck 7  [400 The game's settings couldn't be read (luck).]
+NOTE POST /api/games with random map, bad seed  [400 That map isn't one of the game's maps.]
+NOTE POST /api/games with random 400 with 3 bots  [400 That map isn't one of the game's maps.]
+NOTE POST /api/games with leader name 5 KB  [200 {"id":"bpmrr6n9yeah","code":"gy4uyupkpb"}]
+NOTE POST /api/games with house 9.5  [400 The game's settings couldn't be read (house).]
+PASS someone with no seat can't resign a seat in the game  [status 404]
+PASS someone without the code can't open the game's socket
+PASS guessing invite codes is slowed after 10 a minute  [4 of 14 refused]
+NOTE the join gate is by address; under wrangler dev every caller is 'local', so this also locks out Kit's real join for a minute
+PASS Kit can't sit under the name 'N\u200Bate' (a zero-width space: it reads as Nate)  [{"ok":false,"error":"Someone at this table already goes by that name.","id":2,"now":1797501960610}]
+PASS Kit sits under his own name
+PASS Kit (not the host) can't start the table
+PASS Nate starts the table
+PASS junk frames don't drop Kit's socket  [closed: null]
+NOTE Kit saves a queue of one 4,000-deep order  [204082 bytes, territory t28]
+PASS after Kit's deep queue, both lock in and the turn resolves  [turn 1 -> 2; Nate {"timeout":true}; Kit {"id":6,"ok":true,"update":{"playerId":"p2","view":{"gameId":"v6vfb5iefqcd","map]
+NOTE waiting out the 3-minute clock with Kit's deep queue saved
+PASS the clock runs out on Kit's deep queue and the turn still resolves  [turn 2 -> 3]
+FAIL Kit's gold is still a number after a budget order with handBack.keep = 'lots'  [gold on the wire: undefined; lock-in answer {"timeout":true}]
+NOTE what a person reads when the room hits an internal error  [{"timeout":true}]
+PASS resigning twice is harmless  [200, 200]
+NOTE PATCH name "‮etan"  [200 "etan"]
+NOTE PATCH name "Nate​"  [200 "Nate"]
+NOTE PATCH name "ab"  [200 "ab"]
+NOTE PATCH name "<b>x</b>"  [200 "bx/b"]
+NOTE PATCH name "xxxxxxxxxxxxxxxxxxx  [200 "xxxxxxxxxxxxxxxxxxxxxxxx"]
+
+SUMMARY 17 pass, 1 fail, 25 notes

@@ -32,7 +32,8 @@ const click = (page, re) => page.evaluate((src) => {
 }, re.source);
 
 async function audit(page, size, screen) {
-  await page.addScriptTag({ content: AXE }).catch(() => {});
+  // (The page's CSP refuses inline scripts, as it should: axe goes in through the DevTools protocol instead.)
+  await page.evaluate(AXE).catch(() => {});
   const axe = await page.evaluate(async () => {
     const r = await window.axe.run(document, { resultTypes: ["violations"] });
     return r.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id} (${v.impact}, ${v.nodes.length}): ${v.nodes[0]?.target?.join(" ")}`);
@@ -78,6 +79,7 @@ async function run(size) {
   const browser = await puppeteer.launch({ executablePath: process.env.CHROME ?? "/usr/bin/google-chrome", headless: true, protocolTimeout: 600_000, args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"] });
   const page = await browser.newPage();
   await page.setViewport(size.viewport);
+  await page.setBypassCSP(true);
   page.on("pageerror", (e) => result.errors.push(`${size.name}: ${String(e.message ?? e).slice(0, 160)}`));
   await page.goto(BASE + "?debug", { waitUntil: "networkidle0", timeout: 120_000 });
   await page.waitForFunction(() => !!window.__conquerraStore, { timeout: 60_000 });

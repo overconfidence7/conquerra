@@ -5,9 +5,9 @@ secrets, no deploy. It runs unattended: make the reasonable call, say which in `
 
 You are the lead developer on **Conquerra**, a fantasy, military-first, simultaneous-turn strategy game. The owner is
 Nate, who directs the project but isn't a full-time developer. QA round 2 (`docs/qa/round-2-report.md`) found that **the
-page's memory grows every turn and is never given back** (QA2-02: 112 MB at turn 1 to 916 MB at turn 16 on a phone
+page's memory grows every turn** (QA2-02: 112 MB at turn 1 to 916 MB at turn 16 on a phone
 profile), and that Nate's call 3 from Dec 15, **the first visit downloads only what it needs**, was never built
-(QA2-01: still 12.2 MB precached). This session fixes both, the memory first.
+(QA2-01: still 12.5 MB precached). This session fixes both, the memory first.
 
 ## Setup (cloud)
 1. Attach `overconfidence7/conquerra` with push access, `git clone --depth 30`, `pnpm install --frozen-lockfile`,
@@ -20,7 +20,7 @@ profile), and that Nate's call 3 from Dec 15, **the first visit downloads only w
 
 ## Read first
 `CLAUDE.md`; `docs/qa/round-2-report.md` (QA2-02, QA2-01, QA2-07); `docs/prompts/qa-session-1c.md` (its Part 3 is
-this session's Part 2, unchanged); `qa/round-2/heap-sampling.mjs`; `apps/web/vite.config.ts` (the service worker);
+this session's Part 2, unchanged); `qa/round-2/heap-sampling.mjs` and `pixi-probe.mjs`; `apps/web/vite.config.ts` (the service worker);
 `apps/web/src/render/pixi/` (`markers.ts`, `info.ts`, `realms.ts`, `fxLayer.ts`, `replayLayer.ts`, `living.ts`,
 `labels.ts`, `world.ts`); Pixi's `Graphics.destroy` (`node_modules/.pnpm/pixi.js@8.22.0/node_modules/pixi.js/lib/scene/graphics/shared/Graphics.mjs:145`).
 
@@ -31,20 +31,23 @@ this session's Part 2, unchanged); `qa/round-2/heap-sampling.mjs`; `apps/web/vit
 - Offline still works for what's been used.
 
 ## Part 1: the memory (QA2-02)
-1. Reproduce: `node qa/round-2/heap-sampling.mjs 6` against `wrangler dev` (or against a build with source maps served
-   statically: `cd apps/web && npx vite build --sourcemap --outDir <scratch>/dist-maps`, `python3 -m http.server 8790`
-   in it, `QA_URL=http://127.0.0.1:8790/`). Round 2: 106, 124, 154 MB after turns 1 to 3 against Captains, the kept
-   memory in Pixi's `buildLine`/`buildContextBatches` under `GraphicsContextSystem.updateGpuContext`.
-2. The cause: Pixi 8.22's `Graphics.destroy(options)` destroys the shape's own context only when called with **no**
-   options; the game calls `destroy({ children: true })` at 17 places (`markers.ts:134, 152, 177, 390, 564`,
-   `info.ts:387, 782`, `realms.ts:64, 139`, `fxLayer.ts:197`, `replayLayer.ts:584, 585`, `living.ts:245, 246`,
-   `labels.ts:64`, `world.ts:828, 829`), so each thrown-away shape keeps its drawing data. One helper (for example
-   `destroyDeep(obj)`: `obj.destroy({ children: true, context: true, texture: false })`, leaving shared textures alone)
-   used everywhere a container of shapes is thrown away. Check for shapes removed without any destroy too
-   (`removeChildren()` whose result isn't destroyed).
-3. Prove it: the heap after turn 5 and after turn 20 within 30 MB of each other (`heap-sampling.mjs 20`, and
-   `qa/round-1/browser-e2e.mjs E1`'s heap line), and a unit test that a container of Graphics destroyed through the
-   helper leaves no context alive. Commit and push.
+1. Reproduce: `node qa/round-1/browser-e2e.mjs E1` (round 2: 112, 292, 563, 916 MB at turns 1, 6, 11, 16 against
+   Marshals), `node qa/round-2/heap-sampling.mjs 6` and `node qa/round-2/pixi-probe.mjs 5` against `wrangler dev`, or
+   against a build with source maps served statically (`cd apps/web && npx vite build --sourcemap --outDir
+   <scratch>/dist-maps`, `python3 -m http.server 8790` in it, `QA_URL=http://127.0.0.1:8790/`).
+2. **Find the layer that only grows.** Round 2 saw the stage's Graphics go from 28 to 91 and its objects from 355 to
+   757 over 5 turns, and the memory kept is Pixi's drawing data (`buildLine`/`buildContextBatches` under
+   `GraphicsContextSystem.updateGpuContext`). Extend `pixi-probe.mjs` to count objects and instructions per layer
+   (each root in `render/pixi/`: markers, info, realms, fx, replay, living, labels, world) and the contexts Pixi still
+   holds (only the entries not yet freed), turn by turn; the layer whose count rises every turn is the one to fix
+   (reuse what it drew, or take it down). Say in `PROGRESS.md` what it was.
+3. **Shapes thrown away.** Pixi 8.22's `Graphics.destroy(options)` destroys the shape's own context only when called
+   with **no** options, and the game calls `destroy({ children: true })`; six such calls run during play
+   (`markers.ts:134, 152, 177, 390`, `info.ts:387`, `realms.ts:64`; the rest are teardown). Pixi's own GC frees a
+   context unused for 60 s, so these pile up while someone plays fast. One helper (for example `destroyDeep(obj)`:
+   `obj.destroy({ children: true, context: true, texture: false })`; round 2's second check found no context or texture
+   shared between shapes in `apps/web/src`) at those places, and a unit test that it leaves no context alive.
+4. Prove it: E1's heap within 30 MB from turn 5 to turn 20, and `heap-sampling.mjs 20`. Commit and push.
 
 ## Part 2: a lighter first visit (QA2-01, call 3; QA-1c Part 3)
 1. The service worker precaches only what the lobby needs to open and start a game: the start-up bundle, the page,

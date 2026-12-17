@@ -7,7 +7,7 @@ real bug: no Wrangler login, no secrets, no deploy. It runs unattended: make the
 You are the lead developer on **Conquerra**, a fantasy, military-first, simultaneous-turn strategy game. The owner is
 Nate, who directs the project but isn't a full-time developer. QA round 2 (`docs/qa/round-2-report.md`) measured the
 engine's tests: a grammar fuzzer, coverage, and mutation testing on `combat.ts`, `economy.ts`, `walls.ts` and
-`clean.ts`. It found game rules no test reaches and changes to the code no test notices (QA2-06), and twelve numbers in
+`clean.ts`. It found game rules no test reaches and changes to the code no test notices (QA2-06), and thirteen numbers in
 the rules reference that the code has moved past (QA2-05). This session closes those gaps.
 
 ## Setup (cloud)
@@ -44,12 +44,12 @@ sides of a trade); `resolve.ts` 709 to 752 (where a retreat goes; a House knocke
 `spoils.ts` (the Mixed set's defaults). One test each that states the rule in its name. Commit and push.
 
 ## Part 3: the rules reference, and keeping it true (QA2-05)
-1. Fix the twelve numbers QA2-05 lists in `docs/rules-reference.md` (the doc follows the code: every one is the doc
+1. Fix the thirteen numbers QA2-05 lists in `docs/rules-reference.md` (the doc follows the code: every one is the doc
    falling behind), in the voice guide's words.
 2. Move `qa/round-2/docs-vs-code.ts`'s checks into the main suite as `packages/content/test/rules-reference.test.ts`
    (the claims that can be read from `rules.json` and the code's constants), so the doc can't drift again.
 3. QA2-08: in the docs, the Windows path `C:\Users\<name>\Claude\Projects\Strategy Game` becomes "the project folder"
-   (README, PROGRESS's "Where things live", the session prompts, `docs/maps/wyrmland-sim-s11.txt`). Leave
+   (README, PROGRESS's "Where things live", the session and orchestrator prompts, `docs/sims/*.txt`, `docs/maps/wyrmland-sim-s11.txt`: 69 files). Leave
    `apps/web/wrangler.jsonc` as it is. If a tool refuses to edit those lines, list them for Nate instead.
 4. Commit and push.
 

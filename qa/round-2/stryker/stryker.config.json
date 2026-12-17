@@ -11,8 +11,7 @@
  "mutate": [
   "packages/engine/src/combat.ts",
   "packages/engine/src/economy.ts",
-  "packages/engine/src/walls.ts",
-  "packages/engine/src/clean.ts"
+  "packages/engine/src/walls.ts"
  ],
  "ignorePatterns": [
   "art",

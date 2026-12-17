@@ -63,8 +63,8 @@ async function newTable(turnSeconds = 180) {
   return { id, code, n, k };
 }
 
-// ---- T1, T2, T3
-{
+// ---- T1, T2, T3 (ONLY=T6 skips to T6)
+if (process.env.ONLY !== "T6") {
   const { id, n, k } = await newTable();
   let closed = null;
   n.ws.addEventListener("close", (e) => (closed = e.code));
@@ -105,7 +105,7 @@ async function newTable(turnSeconds = 180) {
 }
 
 // ---- T4 and T5: the clock (3 minutes a turn)
-{
+if (process.env.ONLY !== "T6") {
   const { n, k } = await newTable(180);
   const hn = await n.ask({ type: "hello" });
   const deadline = hn.start?.clock?.endsAt ?? null;
@@ -139,7 +139,10 @@ if (process.env.RESTART === "1") {
   const pausedBefore = JSON.stringify(before).includes('"paused":true') || JSON.stringify(before).includes('"pause":{');
   n.close();
   k.close();
-  execSync('pkill -f "wrangler dev --config apps/web/wrangler.jsonc"; pkill -f "bin/workerd serve"; sleep 3', { stdio: "ignore" });
+  // (The patterns are bracketed so pkill doesn't match the shell running it.)
+  try {
+    execSync('pkill -f "[w]rangler dev --config apps/web/wrangler.jsonc"; pkill -f "[b]in/workerd serve"; sleep 3', { stdio: "ignore" });
+  } catch {}
   spawn("npx", ["wrangler", "dev", "--config", "apps/web/wrangler.jsonc", "--local", "--port", "8787"], { detached: true, stdio: "ignore", env: { ...process.env, WRANGLER_SEND_METRICS: "false" } }).unref();
   for (let i = 0; i < 60; i++) {
     if (await fetch(BASE).then(() => true, () => false)) break;

@@ -178,7 +178,7 @@ async function main() {
   await natePage.ask({ type: "lockIn", orders: [], turn: turnLate }, 8000);
   await sleep(1500);
   const kh = await kitPage.ask({ type: "hello" });
-  const gold = kh.start?.view?.you?.gold ?? kh.start?.view?.players?.find?.((p) => p.id === "p2")?.gold;
+  const gold = kh.start?.view?.me?.gold ?? kh.start?.view?.you?.gold ?? kh.start?.view?.players?.find?.((p) => p.id === "p2")?.gold;
   out(typeof gold === "number" ? "PASS" : "FAIL", "Kit's gold is still a number after a budget order with handBack.keep = 'lots'", `gold on the wire: ${JSON.stringify(gold)}; lock-in answer ${JSON.stringify(k2).slice(0, 80)}`);
   // ---- D7. the room's error text
   const odd = await kitPage.ask({ type: "lockIn", orders: [o], turn: turnLate + 1 }, 8000);
