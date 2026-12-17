@@ -30,7 +30,7 @@ function d1() {
 
 function setup() {
   const { db, d1: DB } = d1();
-  db.prepare("INSERT INTO users (id, email, name, created) VALUES (?, ?, ?, ?)").run("u1", "nkurtz@gmail.com", "Nate", 1);
+  db.prepare("INSERT INTO users (id, email, name, created) VALUES (?, ?, ?, ?)").run("u1", "natek@example.com", "Nate", 1);
   db.prepare("INSERT INTO users (id, email, name, created) VALUES (?, ?, ?, ?)").run("u2", "kit@example.com", 'Kit <b>"the bold"</b>', 1);
   const game = db.prepare("INSERT INTO games (id, map, settings, status, host_user, created, turn, updated, seed_hash, invite, size) VALUES (?, ?, '{}', ?, ?, 1, 1, 1, '', ?, ?)");
   game.run("g1", "rootholm", "waiting", "u1", "k3f9q2m8w1", 8);
@@ -79,7 +79,7 @@ describe("the open-graph tags (session 35)", () => {
   it("nothing that isn't already on the invite: no email, no seed, nobody else at the table; a game under way, a wrong code or no code get the lobby's tags", async () => {
     const { get } = setup();
     const html = await (await get("/?join=k3f9q2m8w1", SLACK)).text();
-    expect(html).not.toContain("nkurtz");
+    expect(html).not.toContain("natek");
     expect(html).not.toContain("quiet-heron");
     for (const path of ["/?join=aa9q2m8w1k", "/?join=nosuchcode1", "/?join=BAD!", "/"]) expect(await (await get(path, SLACK)).text(), path).toBe(lobby);
   });

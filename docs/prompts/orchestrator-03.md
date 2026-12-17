@@ -97,7 +97,7 @@ You are the **orchestrator** for **Conquerra**, a fantasy, military-first, simul
   - If Nate's folder has uncommitted copies, have the session stash them and check them against `main` (session 6 did this cleanly).
 - **Git on Nate's computer:** use `git --no-optional-locks …` for read-only commands. A plain `git status` from the device shell once left a stale `.git/index.lock`.
 - **The device shell** is a Linux VM with Nate's folder mounted. It can't reach the internet (not even the preview), and it's not his Windows environment: never run `pnpm install` there against his folder. Use it for reading files, small Python edits, and making contact sheets of art.
-- **Checking the preview lock** (from the browser pane, on the preview's own page): `fetch(path, {credentials:'omit', redirect:'manual'})` must give `opaqueredirect` for every path. `/cdn-cgi/access/get-identity` shows who's signed in. `conquerra.nkurtz.workers.dev` must show "nothing here".
+- **Checking the preview lock** (from the browser pane, on the preview's own page): `fetch(path, {credentials:'omit', redirect:'manual'})` must give `opaqueredirect` for every path. `/cdn-cgi/access/get-identity` shows who's signed in. `conquerra.<account>.workers.dev` must show "nothing here".
 - **New Cloudflare custom domains** can take over an hour before their DNS record appears. Don't chase it before then.
 - **Syncing to the claude.ai Project:** `project_write` each changed doc with `local_path` (from your clone) under `claude/<same path>`: prompts under `claude/prompts/`, art docs under `claude/art/`.
 - **Art reviews:** make contact sheets on the device (`art/incoming/_review/`, git-ignored), stage them, look. Gemini's "magenta" is often lighter pink; the importer handles it.

@@ -9,7 +9,7 @@
  */
 
 export interface AccessConfig {
-  /** The team domain: `keel-nkurtz.cloudflareaccess.com`. */
+  /** The team domain: `<team>.cloudflareaccess.com`. */
   team: string;
   /** The Access app's AUD tag (the Wrangler variable `ACCESS_AUD`). */
   aud: string;

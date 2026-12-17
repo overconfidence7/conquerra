@@ -250,7 +250,7 @@ Claude Code sessions completed: **35** (a new orchestrator prompt is due after s
 - **The preview is online and locked.** The missing DNS record turned out to be a delay: an hour later the `conquerra` record was in Cloudflare's DNS list and the address answered. The orchestrator checked it from the browser on Nate's computer:
   - without a sign-in, every page and file redirects to the Cloudflare sign-in, so nothing of the game loads
   - signed in as Nate (Google), the game loads
-  - `conquerra.nkurtz.workers.dev` shows "nothing here", so there's no back door
+  - `conquerra.<account>.workers.dev` shows "nothing here", so there's no back door
 - Small things for the next session: the army panel's bottom row (Recruit −, 12, +) is still cut off on desktop.
 - Art for Nate to redo when he has time: `tree-conifer-1` and `-2` (still round bushes), then the rock, snow and hills textures.
 - **Next:** Nate plays on his phone (sign in, install the app, a game with a 1-minute timer). That closes M2. Then session 7 starts M3.

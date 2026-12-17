@@ -100,7 +100,7 @@ Static hosting only; there's no server code yet. The details are in `docs/infra-
 2. **Don't create any public address:** set `workers_dev = false` and turn off preview URLs. The only way in is the custom domain, behind Access.
 3. **Nate's one-time steps.** Write them as numbered, copy-paste steps, pause, and ask him to do them:
    - `npx wrangler login`
-   - In the Cloudflare dashboard, go to **Zero Trust → Access → Applications → Add an application → Self-hosted**. Name it "Conquerra", with domain `conquerra.overconfidenceonline.com`, using the existing Google login, and a policy allowing only `nkurtz@gmail.com`.
+   - In the Cloudflare dashboard, go to **Zero Trust → Access → Applications → Add an application → Self-hosted**. Name it "Conquerra", with domain `conquerra.overconfidenceonline.com`, using the existing Google login, and a policy allowing only Nate's Gmail.
    - Create the Access application **before** the domain goes live, so it's never open even briefly.
 4. Then deploy and **check the lock** from your side: an unauthenticated request must get the Cloudflare Access login, never the game. Report what you checked.
 5. Add a short "How to update the preview" section to the README (one command).

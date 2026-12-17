@@ -135,7 +135,7 @@ You are the **orchestrator** for **Conquerra**, a fantasy, military-first, simul
 - **Don't push docs while a Claude Code session is open on Nate's computer,** unless you're happy to rebase. When Nate brings you play-test notes, record them yourself; he can close the session.
 - **Git on Nate's computer:** use `git --no-optional-locks …` for read-only commands.
 - **The device shell** is a Linux VM with Nate's folder mounted. It can't reach the internet. Never run `pnpm install` there against his folder.
-- **Checking the preview lock** (from the browser pane, on the preview's own page): `fetch(path, {credentials:'omit', redirect:'manual'})` must give `opaqueredirect` for every path, `/cdn-cgi/access/get-identity` shows who's signed in, and `conquerra.nkurtz.workers.dev` must show "nothing here".
+- **Checking the preview lock** (from the browser pane, on the preview's own page): `fetch(path, {credentials:'omit', redirect:'manual'})` must give `opaqueredirect` for every path, `/cdn-cgi/access/get-identity` shows who's signed in, and `conquerra.<account>.workers.dev` must show "nothing here".
 - **New Cloudflare custom domains** can take over an hour before their DNS record appears.
 - **Syncing to the claude.ai Project:** `project_write` each changed doc with `local_path` (from your clone) under `claude/<same path>`: prompts under `claude/prompts/`, art docs under `claude/art/`. Delete Project copies of files removed from the repo.
 - **Art reviews:** contact sheets (Python with PIL in your clone, or on the device in `art/incoming/_review/`). Gemini's "magenta" is often lighter pink; the importer handles it.

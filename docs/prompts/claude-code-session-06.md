@@ -79,7 +79,7 @@ Don't create another one; don't change it.
 1. Ask Nate to run `npx wrangler login` (or run it for him; a browser opens and he clicks **Allow**).
 2. `pnpm deploy:preview`. It runs the tests, builds, uploads, and checks the lock.
 3. **Check the lock yourself** and report what you saw:
-   - A request to `https://conquerra.overconfidenceonline.com` with no login must redirect to the Cloudflare Access sign-in (`keel-nkurtz.cloudflareaccess.com`), never return the game.
+   - A request to `https://conquerra.overconfidenceonline.com` with no login must redirect to the Cloudflare Access sign-in (`<team>.cloudflareaccess.com`), never return the game.
    - `wrangler deployments list` works.
    - There is **no** `conquerra.<account>.workers.dev` address (it must not answer).
 4. Update the README's one-time steps: step 3 (the Access app) is done; keep the text short for adding friends later (add their email to the "Conquerra players" policy).

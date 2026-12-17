@@ -39,7 +39,7 @@ export function mapNameOf(mapId: string): string {
 
 const LEVELS: readonly BotChoice[] = ["recruit", "captain", "marshal", "mixed"];
 
-/** A name for someone who just signed in, from their email ("nkurtz@gmail.com" → "Nkurtz"); they can change it later. */
+/** A name for someone who just signed in, from their email ("natek@example.com" → "Natek"); they can change it later. */
 export function nameFromEmail(email: string): string {
   const local = (email.split("@")[0] ?? "").replace(/[._+-]+/g, " ").replace(/\d+/g, "").trim();
   const first = local.split(" ")[0] || "Player";

@@ -2,11 +2,13 @@
 
 *Checked in Nate's Cloudflare dashboard, Oct 2, 2026. No changes were made.*
 
+**The repository is public on purpose** (Nate, Dec 15, QA1-02), so nothing personal or secret goes in it: no email addresses, account names, passwords, keys or tokens (secrets go in with `wrangler secret put`). Earlier commits still hold the old text (Nate's Gmail, the account's name and id); rewriting the history isn't worth it. `apps/web/wrangler.jsonc` keeps the account id, because Wrangler needs it to deploy and Cloudflare doesn't treat it as secret.
+
 ## What Nate already has
 
 | Item | Current setup | Matters for Conquerra? |
 |---|---|---|
-| Account | "Nkurtz@gmail.com's Account" (ID `a3c440cb9c05c9f7f9007386e9c0f6c4`) | Same account |
+| Account | Your Cloudflare account (Wrangler reads its id from `apps/web/wrangler.jsonc`) | Same account |
 | Domain | `overconfidenceonline.com`, active, Free plan, DNS on Cloudflare | `conquerra.overconfidenceonline.com` goes here |
 | Main site | The domain root and `www` point to a Pages project, `overconfidence-online`, which deploys automatically from GitHub `overconfidence7/overconfidence-online` | A pattern to copy: deploy from GitHub |
 | Other apps | Workers **keel** (`keel.` subdomain) and **curse-of-stats** (`curseofstats.` subdomain), deployed with Wrangler, not connected to GitHub | Same subdomain pattern |
@@ -14,7 +16,7 @@
 | Durable Objects | One SQLite-backed namespace in use (curse-of-stats). Works on the Free plan | Our game rooms use the same thing |
 | D1 databases | `keel_db`, `curse-of-stats` | We add `conquerra_db` |
 | R2 buckets | `keel-files`, `curse-of-stats-assets` (both empty, $0) | We add `conquerra-replays` |
-| Zero Trust (Access) | Free plan, team domain `keel-nkurtz.cloudflareaccess.com`, **Google login already configured**, 1 app (Keel), 2 of 50 seats used | The friends beta reuses this: Google sign-in with zero new setup |
+| Zero Trust (Access) | Free plan, team domain `<team>.cloudflareaccess.com`, **Google login already configured**, 1 app (Keel), 2 of 50 seats used | The friends beta reuses this: Google sign-in with zero new setup |
 | Email | Email Routing on the domain; Keel sends from `keel@overconfidenceonline.com` | Optional later: "your turn" emails from `conquerra@...` |
 | API tokens | None | Needed only if we deploy from GitHub Actions (see below) |
 
@@ -28,13 +30,13 @@
 - Setup (built in session 5; see the README, "The private preview"):
   - A Worker `conquerra` serving the built game as static assets (`apps/web/wrangler.jsonc`), deployed with Wrangler from Nate's computer (`pnpm deploy:preview`). Deploying from GitHub waits until M4.
   - No public address: `workers_dev = false`, preview URLs off. Only the custom domain `conquerra.overconfidenceonline.com`.
-  - A new Access application "Conquerra" using the existing Google login, allowing only `nkurtz@gmail.com`, created before the domain goes live. Session duration 1 month, so the installed app doesn't ask to sign in every day.
+  - A new Access application "Conquerra" using the existing Google login, allowing only Nate's Gmail, created before the domain goes live. Session duration 1 month, so the installed app doesn't ask to sign in every day.
   - **Done Oct 4:** the Access app "Conquerra" exists (Google sign-in only, instant sign-in, 1 month, policy "Conquerra players" allowing only Nate's email). **Live Oct 4** (deployed in session 6, lock verified by the orchestrator). The Worker's DNS record took over an hour to appear the first time. Update with `pnpm deploy:preview`.
   - **Session 6 (Oct 4):** Wrangler logged in on Nate's computer; the Worker `conquerra` is uploaded (versions `2751944d`, then `095343fd`). Cloudflare confirms: workers.dev address **off**, preview addresses **off**, custom domain `conquerra.overconfidenceonline.com` attached with a certificate. **But the address doesn't answer yet:** the zone's own nameservers have no record for `conquerra` (keel resolves fine), so nobody can open it, which is safe. Next: look in the dashboard (DNS → Records, and Workers → conquerra → Domains & Routes) for why the record is missing, then re-run `pnpm check:preview`.
   - `wrangler deployments list --config apps/web/wrangler.jsonc` works.
 
 ### M4 (online with friends): the real backend (built in session 26)
-- **Built, session 26 (Oct 13):** the Worker `conquerra` now has a script (`apps/web/server/`): static files as before, plus the online API under `/api` (only `/api/*` runs the Worker's code: `run_worker_first`). Bindings: the Durable Object `GameRoom` (SQLite storage, migration tag `v1`), D1 `conquerra_db` (id `eed2c38b-1ca4-4e45-8b0b-b3c808183a6c`, migrations in `apps/web/migrations/`), the variables `ACCESS_TEAM` (`keel-nkurtz.cloudflareaccess.com`) and `ACCESS_AUD` (the Conquerra app's AUD tag, in `apps/web/wrangler.jsonc`). Workers Logs on (observability). No R2 yet.
+- **Built, session 26 (Oct 13):** the Worker `conquerra` now has a script (`apps/web/server/`): static files as before, plus the online API under `/api` (only `/api/*` runs the Worker's code: `run_worker_first`). Bindings: the Durable Object `GameRoom` (SQLite storage, migration tag `v1`), D1 `conquerra_db` (id `eed2c38b-1ca4-4e45-8b0b-b3c808183a6c`, migrations in `apps/web/migrations/`), the variables `ACCESS_TEAM` (`<team>.cloudflareaccess.com`) and `ACCESS_AUD` (the Conquerra app's AUD tag, in `apps/web/wrangler.jsonc`). Workers Logs on (observability). No R2 yet.
 - **Deploy:** `pnpm deploy:preview` runs the tests, builds, applies any new D1 migration (`wrangler d1 migrations apply conquerra_db --remote`), deploys (which creates the Durable Object's storage the first time), and runs the lock check (every page, the API and a real WebSocket must be refused without signing in).
 - **Local:** `npx wrangler dev --config apps/web/wrangler.jsonc` (after `pnpm build`), with `DEV_EMAIL=you@example.com` in `apps/web/.dev.vars` (git-ignored, never uploaded) standing in for the sign-in, and `npx wrangler d1 migrations apply conquerra_db --local` once.
 - **"Your turn" pushes (session 29):** the room signs each push with its VAPID key. The public half is the variable `VAPID_PUBLIC` in `apps/web/wrangler.jsonc`. The private half is the secret `VAPID_PRIVATE`, set with `wrangler secret put` straight from `node apps/web/scripts/vapid-keys.mjs` (it's never printed or written to a file, and isn't in `.dev.vars`, so a local `wrangler dev` sends no pushes). Making a new pair means every browser turns the setting on again, so only if the private key is lost or leaked. Subscriptions live in D1 (`push_subs`, migration `0004_push.sql`). `npx tsx apps/web/scripts/push-check.ts` sends a test push through Google's real push service to a throwaway Chrome profile (a Chrome window opens for a few seconds) with a throwaway key.
@@ -43,7 +45,7 @@
 
 #### Nate's steps for M4 (copy-paste simple)
 **1. The AUD tag (once, session 26).** The Worker checks every API call's sign-in against the Conquerra Access app's "audience" tag. It isn't a secret (it's inside every sign-in token).
-   1. Open https://one.dash.cloudflare.com and pick "Nkurtz@gmail.com's Account".
+   1. Open https://one.dash.cloudflare.com and pick your Cloudflare account.
    2. Left menu: **Access controls → Applications** (on older layouts: **Access → Applications**).
    3. Find **Conquerra**, click the three dots (or its name), then **Edit** / **Configure**.
    4. Open the **Additional settings** tab, find **Application Audience (AUD) Tag**, and click the copy button next to it. It's a long string of letters and digits.
@@ -71,7 +73,7 @@
    - **If a build fails:** the preview keeps the last good version (nothing half-deployed). The build log says why; paste it to Claude Code.
 
 **3. Friends (session 27): add a friend to the guest list (about 2 minutes, once per friend).** Someone whose email isn't on the list can't open the preview at all, link or not. The game link only gives a seat at one table; signing in is always Access.
-   1. Open https://one.dash.cloudflare.com and pick "Nkurtz@gmail.com's Account".
+   1. Open https://one.dash.cloudflare.com and pick your Cloudflare account.
    2. Left menu: **Access controls → Applications** (on older layouts: **Access → Applications**).
    3. Find **Conquerra**, click the three dots (or its name), then **Edit** / **Configure**, and open the **Policies** tab.
    4. Click the policy **Conquerra players**, then **Edit**.
@@ -81,12 +83,12 @@
    - Free up to 50 people in all (shared with Keel). To remove someone, delete their email from the same rule.
 
 **4. Email for long turns (session 29): a verified address (about 2 minutes, once per address).** On the Free plan Cloudflare only delivers the game's emails to addresses verified in your account.
-   1. Open https://dash.cloudflare.com and pick "Nkurtz@gmail.com's Account".
+   1. Open https://dash.cloudflare.com and pick your Cloudflare account.
    2. Left menu: **Compute → Email Service → Email Routing** (on older layouts: pick the site **overconfidenceonline.com**, then **Email → Email Routing**).
    3. Open **Destination addresses** and click **Add destination address**.
-   4. Type the address (for you: `nkurtz@gmail.com`) and **Save**.
+   4. Type the address (for you: Nate's Gmail) and **Save**.
    5. Open the email Cloudflare sends to that address and click its verify link.
-   - **Already done for `nkurtz@gmail.com`** (verified Aug 20, from the routing rule): the session's test email reached your inbox on Oct 15. Repeat these steps for a friend's address when they want turn emails.
+   - **Already done for Nate's Gmail** (verified Aug 20, from the routing rule): the session's test email reached your inbox on Oct 15. Repeat these steps for a friend's address when they want turn emails.
 
 #### What M4 needed, as planned
 - **Worker** `conquerra`: serves the web app and the API on `conquerra.overconfidenceonline.com`.

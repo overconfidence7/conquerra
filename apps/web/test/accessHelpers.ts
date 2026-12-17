@@ -14,7 +14,7 @@ export async function accessKeyPair(kid = "test-key") {
   return { pub, sign };
 }
 
-export const TEAM = "keel-nkurtz.cloudflareaccess.com";
+export const TEAM = "qa-team.cloudflareaccess.com";
 export const AUD = "conquerra-aud-tag";
 export const NOW = Date.UTC(2026, 9, 13, 12, 0, 0);
 export const goodClaims = (now = NOW) => ({ iss: `https://${TEAM}`, aud: [AUD], email: "Nate@Example.com", sub: "user-1", iat: now / 1000 - 10, nbf: now / 1000 - 10, exp: now / 1000 + 3600, type: "app" });

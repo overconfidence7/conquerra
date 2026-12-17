@@ -53,7 +53,7 @@ describe("the server's files (session 26)", () => {
     // (Session 35: and the page itself, for the crawlers' preview tags.)
     expect(cfg.assets.run_worker_first).toEqual(["/", "/api/*", "/assets/*"]);
     expect(cfg.migrations[0]!.new_sqlite_classes).toEqual(["GameRoom"]);
-    expect(cfg.vars.ACCESS_TEAM).toBe("keel-nkurtz.cloudflareaccess.com");
+    expect(cfg.vars.ACCESS_TEAM).toMatch(/^[a-z0-9-]+\.cloudflareaccess\.com$/);
     expect(raw).not.toContain("DEV_EMAIL");
     // Session 29: the push key's public half is in the config (65 bytes, base64url); the private half never is.
     expect(cfg.vars.VAPID_PUBLIC).toMatch(/^B[\w-]{86}$/);
@@ -62,7 +62,7 @@ describe("the server's files (session 26)", () => {
   });
 
   it("a name for a new account from its email, and a new game's settings checked", () => {
-    expect(nameFromEmail("nkurtz@gmail.com")).toBe("Nkurtz");
+    expect(nameFromEmail("natek@example.com")).toBe("Natek");
     expect(nameFromEmail("jo.smith42@x.org")).toBe("Jo");
     expect(cleanNewGame({ settings: { ...settings, mapId: "atlantis" } })).toEqual({ error: "That map isn't one of the game's maps." });
     expect(cleanNewGame({ settings: { ...settings, bots: 12 } })).toEqual({ error: `Embervale takes 1 to ${maps.embervale!.maxPlayers - 1} bots.` });
