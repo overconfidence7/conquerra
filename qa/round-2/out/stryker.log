@@ -1,40 +1,1788 @@
-[33m08:54:50 (6093) WARN OptionsValidator[39m Unknown stryker config option "$comment".
-[33m08:54:50 (6093) WARN OptionsValidator[39m Possible causes:
+[33m10:10:49 (21303) WARN OptionsValidator[39m Unknown stryker config option "$comment".
+[33m10:10:49 (21303) WARN OptionsValidator[39m Possible causes:
      * Is it a typo on your end?
      * Did you only write this property as a comment? If so, please postfix it with "_comment".
      * You might be missing a plugin that is supposed to use it. Stryker loaded plugins from: ["/home/claude/scratch/node_modules/@stryker-mutator/vitest-runner/dist/src/index.js"]
      * The plugin that is using it did not contribute explicit validation. 
      (disable "warnings.unknownOptions" to ignore this warning)
-[32m08:54:50 (6093) INFO ProjectReader[39m Found 5 of 277 file(s) to be mutated.
-[32m08:54:51 (6093) INFO Instrumenter[39m Instrumented 5 source file(s) with 2206 mutant(s)
-[32m08:54:51 (6093) INFO ConcurrencyTokenProvider[39m Creating 2 test runner process(es).
-[32m08:54:52 (6093) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
-[32m08:54:53 (6093) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
-[32m08:55:46 (6093) INFO DryRunExecutor[39m Initial test run succeeded. Ran 429 tests in 52 seconds (net 19388.119668999992 ms, overhead 33025.88033100001 ms).
-Mutation testing 0% (elapsed: <1m, remaining: ~32m) 114/2206 tested (0 survived, 0 timed out)
-Mutation testing 0% (elapsed: <1m, remaining: ~1h 4m) 114/2206 tested (0 survived, 0 timed out)
-Mutation testing 0% (elapsed: <1m, remaining: ~1h 4m) 115/2206 tested (0 survived, 0 timed out)
-Mutation testing 1% (elapsed: <1m, remaining: ~42m) 118/2206 tested (0 survived, 0 timed out)
-Mutation testing 1% (elapsed: <1m, remaining: ~53m) 121/2206 tested (0 survived, 0 timed out)
-Mutation testing 1% (elapsed: ~1m, remaining: ~1h 3m) 123/2206 tested (0 survived, 0 timed out)
-Mutation testing 1% (elapsed: ~1m, remaining: ~1h 14m) 125/2206 tested (0 survived, 0 timed out)
-Mutation testing 1% (elapsed: ~1m, remaining: ~1h 24m) 128/2206 tested (0 survived, 0 timed out)
-Mutation testing 1% (elapsed: ~1m, remaining: ~1h 35m) 129/2206 tested (0 survived, 0 timed out)
-Mutation testing 1% (elapsed: ~1m, remaining: ~1h 45m) 131/2206 tested (0 survived, 0 timed out)
-Mutation testing 1% (elapsed: ~1m, remaining: ~1h 56m) 133/2206 tested (0 survived, 0 timed out)
-Mutation testing 1% (elapsed: ~2m, remaining: ~2h 6m) 136/2206 tested (0 survived, 0 timed out)
-Mutation testing 1% (elapsed: ~2m, remaining: ~2h 16m) 138/2206 tested (0 survived, 0 timed out)
-Mutation testing 1% (elapsed: ~2m, remaining: ~2h 27m) 140/2206 tested (1 survived, 0 timed out)
-Mutation testing 1% (elapsed: ~2m, remaining: ~2h 37m) 142/2206 tested (2 survived, 0 timed out)
-Mutation testing 1% (elapsed: ~2m, remaining: ~2h 23m) 144/2206 tested (2 survived, 1 timed out)
-Mutation testing 1% (elapsed: ~2m, remaining: ~2h 32m) 147/2206 tested (2 survived, 1 timed out)
-Mutation testing 1% (elapsed: ~3m, remaining: ~2h 41m) 153/2206 tested (2 survived, 1 timed out)
-Mutation testing 1% (elapsed: ~3m, remaining: ~2h 50m) 158/2206 tested (3 survived, 1 timed out)
-Mutation testing 1% (elapsed: ~3m, remaining: ~2h 59m) 162/2206 tested (4 survived, 1 timed out)
-Mutation testing 1% (elapsed: ~3m, remaining: ~3h 8m) 166/2206 tested (5 survived, 1 timed out)
-Mutation testing 1% (elapsed: ~3m, remaining: ~3h 17m) 170/2206 tested (5 survived, 1 timed out)
-Mutation testing 1% (elapsed: ~3m, remaining: ~3h 26m) 174/2206 tested (7 survived, 1 timed out)
-Mutation testing 1% (elapsed: ~4m, remaining: ~3h 34m) 176/2206 tested (7 survived, 1 timed out)
-Mutation testing 1% (elapsed: ~4m, remaining: ~3h 43m) 181/2206 tested (9 survived, 1 timed out)
-Mutation testing 1% (elapsed: ~4m, remaining: ~3h 52m) 185/2206 tested (9 survived, 1 timed out)
-Mutation testing 1% (elapsed: ~4m, remaining: ~4h 0m) 190/2206 tested (10 survived, 1 timed out)
+[32m10:10:49 (21303) INFO ProjectReader[39m Found 3 of 284 file(s) to be mutated.
+[32m10:10:50 (21303) INFO Instrumenter[39m Instrumented 3 source file(s) with 490 mutant(s)
+[32m10:10:50 (21303) INFO ConcurrencyTokenProvider[39m Creating 2 test runner process(es).
+[32m10:10:52 (21303) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m10:10:55 (21303) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m10:12:40 (21303) INFO DryRunExecutor[39m Initial test run succeeded. Ran 429 tests in 1 minute 44 seconds (net 39363.10333200011 ms, overhead 65173.89666799989 ms).
+Mutation testing 0% (elapsed: <1m, remaining: n/a) 16/490 tested (0 survived, 0 timed out)
+Mutation testing 0% (elapsed: <1m, remaining: n/a) 16/490 tested (0 survived, 0 timed out)
+Mutation testing 0% (elapsed: <1m, remaining: n/a) 16/490 tested (0 survived, 0 timed out)
+Mutation testing 0% (elapsed: <1m, remaining: n/a) 16/490 tested (0 survived, 0 timed out)
+Mutation testing 0% (elapsed: <1m, remaining: n/a) 16/490 tested (0 survived, 0 timed out)
+Mutation testing 0% (elapsed: ~1m, remaining: n/a) 16/490 tested (0 survived, 0 timed out)
+Mutation testing 0% (elapsed: ~1m, remaining: ~6h 2m) 17/490 tested (0 survived, 0 timed out)
+Mutation testing 2% (elapsed: ~1m, remaining: ~47m) 25/490 tested (0 survived, 0 timed out)
+Mutation testing 2% (elapsed: ~1m, remaining: ~53m) 25/490 tested (0 survived, 0 timed out)
+Mutation testing 2% (elapsed: ~1m, remaining: ~59m) 25/490 tested (0 survived, 0 timed out)
+Mutation testing 2% (elapsed: ~1m, remaining: ~1h 5m) 25/490 tested (0 survived, 0 timed out)
+Mutation testing 2% (elapsed: ~2m, remaining: ~1h 11m) 25/490 tested (0 survived, 0 timed out)
+Mutation testing 2% (elapsed: ~2m, remaining: ~1h 17m) 25/490 tested (0 survived, 0 timed out)
+Mutation testing 2% (elapsed: ~2m, remaining: ~1h 23m) 25/490 tested (0 survived, 0 timed out)
+Mutation testing 2% (elapsed: ~2m, remaining: ~1h 28m) 25/490 tested (0 survived, 0 timed out)
+Mutation testing 2% (elapsed: ~2m, remaining: ~1h 34m) 25/490 tested (0 survived, 0 timed out)
+Mutation testing 2% (elapsed: ~2m, remaining: ~1h 40m) 25/490 tested (0 survived, 0 timed out)
+Mutation testing 2% (elapsed: ~3m, remaining: ~1h 46m) 25/490 tested (0 survived, 0 timed out)
+Mutation testing 2% (elapsed: ~3m, remaining: ~1h 52m) 25/490 tested (0 survived, 0 timed out)
+Mutation testing 4% (elapsed: ~3m, remaining: ~1h 19m) 29/490 tested (1 survived, 0 timed out)
+Mutation testing 4% (elapsed: ~3m, remaining: ~1h 23m) 29/490 tested (1 survived, 0 timed out)
+Mutation testing 4% (elapsed: ~3m, remaining: ~1h 27m) 29/490 tested (1 survived, 0 timed out)
+Mutation testing 4% (elapsed: ~3m, remaining: ~1h 31m) 29/490 tested (1 survived, 0 timed out)
+Mutation testing 4% (elapsed: ~4m, remaining: ~1h 35m) 29/490 tested (1 survived, 0 timed out)
+Mutation testing 4% (elapsed: ~4m, remaining: ~1h 31m) 30/490 tested (1 survived, 0 timed out)
+Mutation testing 5% (elapsed: ~4m, remaining: ~1h 17m) 33/490 tested (1 survived, 0 timed out)
+Mutation testing 5% (elapsed: ~4m, remaining: ~1h 15m) 34/490 tested (1 survived, 0 timed out)
+Mutation testing 5% (elapsed: ~4m, remaining: ~1h 18m) 34/490 tested (1 survived, 0 timed out)
+Mutation testing 5% (elapsed: ~4m, remaining: ~1h 21m) 34/490 tested (1 survived, 0 timed out)
+Mutation testing 5% (elapsed: ~5m, remaining: ~1h 23m) 34/490 tested (1 survived, 0 timed out)
+Mutation testing 5% (elapsed: ~5m, remaining: ~1h 26m) 34/490 tested (1 survived, 0 timed out)
+Mutation testing 5% (elapsed: ~5m, remaining: ~1h 29m) 34/490 tested (1 survived, 0 timed out)
+Mutation testing 5% (elapsed: ~5m, remaining: ~1h 32m) 34/490 tested (1 survived, 0 timed out)
+Mutation testing 5% (elapsed: ~5m, remaining: ~1h 35m) 34/490 tested (1 survived, 0 timed out)
+Mutation testing 5% (elapsed: ~5m, remaining: ~1h 37m) 34/490 tested (1 survived, 0 timed out)
+Mutation testing 5% (elapsed: ~6m, remaining: ~1h 40m) 34/490 tested (1 survived, 0 timed out)
+Mutation testing 5% (elapsed: ~6m, remaining: ~1h 43m) 34/490 tested (1 survived, 0 timed out)
+Mutation testing 6% (elapsed: ~6m, remaining: ~1h 34m) 36/490 tested (3 survived, 0 timed out)
+Mutation testing 6% (elapsed: ~6m, remaining: ~1h 37m) 36/490 tested (3 survived, 0 timed out)
+Mutation testing 6% (elapsed: ~6m, remaining: ~1h 39m) 36/490 tested (3 survived, 0 timed out)
+Mutation testing 6% (elapsed: ~6m, remaining: ~1h 42m) 36/490 tested (3 survived, 0 timed out)
+Mutation testing 6% (elapsed: ~7m, remaining: ~1h 44m) 36/490 tested (3 survived, 0 timed out)
+Mutation testing 6% (elapsed: ~7m, remaining: ~1h 41m) 38/490 tested (3 survived, 0 timed out)
+Mutation testing 6% (elapsed: ~7m, remaining: ~1h 42m) 41/490 tested (3 survived, 0 timed out)
+Mutation testing 6% (elapsed: ~7m, remaining: ~1h 42m) 45/490 tested (3 survived, 0 timed out)
+Mutation testing 6% (elapsed: ~7m, remaining: ~1h 43m) 48/490 tested (3 survived, 0 timed out)
+Mutation testing 7% (elapsed: ~7m, remaining: ~1h 40m) 50/490 tested (3 survived, 0 timed out)
+Mutation testing 7% (elapsed: ~8m, remaining: ~1h 42m) 50/490 tested (3 survived, 0 timed out)
+Mutation testing 7% (elapsed: ~8m, remaining: ~1h 44m) 50/490 tested (3 survived, 0 timed out)
+Mutation testing 7% (elapsed: ~8m, remaining: ~1h 41m) 51/490 tested (4 survived, 0 timed out)
+Mutation testing 7% (elapsed: ~8m, remaining: ~1h 44m) 51/490 tested (4 survived, 0 timed out)
+Mutation testing 7% (elapsed: ~8m, remaining: ~1h 46m) 51/490 tested (4 survived, 0 timed out)
+Mutation testing 7% (elapsed: ~8m, remaining: ~1h 48m) 51/490 tested (4 survived, 0 timed out)
+Mutation testing 7% (elapsed: ~9m, remaining: ~1h 50m) 51/490 tested (4 survived, 0 timed out)
+Mutation testing 7% (elapsed: ~9m, remaining: ~1h 52m) 51/490 tested (4 survived, 0 timed out)
+Mutation testing 7% (elapsed: ~9m, remaining: ~1h 54m) 51/490 tested (4 survived, 0 timed out)
+Mutation testing 8% (elapsed: ~9m, remaining: ~1h 46m) 53/490 tested (4 survived, 0 timed out)
+Mutation testing 9% (elapsed: ~9m, remaining: ~1h 32m) 57/490 tested (4 survived, 0 timed out)
+Mutation testing 9% (elapsed: ~9m, remaining: ~1h 30m) 61/490 tested (5 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~10m, remaining: ~1h 28m) 62/490 tested (5 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~10m, remaining: ~1h 27m) 63/490 tested (5 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~10m, remaining: ~1h 28m) 63/490 tested (5 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~10m, remaining: ~1h 30m) 63/490 tested (5 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~10m, remaining: ~1h 29m) 64/490 tested (5 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~10m, remaining: ~1h 30m) 64/490 tested (5 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~11m, remaining: ~1h 30m) 65/490 tested (6 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~11m, remaining: ~1h 31m) 65/490 tested (6 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~11m, remaining: ~1h 32m) 65/490 tested (6 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~11m, remaining: ~1h 34m) 65/490 tested (6 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~11m, remaining: ~1h 35m) 65/490 tested (6 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~11m, remaining: ~1h 37m) 65/490 tested (6 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~12m, remaining: ~1h 38m) 65/490 tested (6 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~12m, remaining: ~1h 39m) 65/490 tested (6 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~12m, remaining: ~1h 41m) 65/490 tested (6 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~12m, remaining: ~1h 39m) 66/490 tested (6 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~12m, remaining: ~1h 37m) 67/490 tested (6 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~12m, remaining: ~1h 38m) 67/490 tested (6 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~13m, remaining: ~1h 39m) 67/490 tested (6 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~13m, remaining: ~1h 41m) 67/490 tested (6 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~13m, remaining: ~1h 42m) 67/490 tested (6 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~13m, remaining: ~1h 43m) 67/490 tested (6 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~13m, remaining: ~1h 45m) 67/490 tested (6 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~13m, remaining: ~1h 46m) 67/490 tested (6 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~14m, remaining: ~1h 47m) 67/490 tested (6 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~14m, remaining: ~1h 48m) 67/490 tested (6 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~14m, remaining: ~1h 50m) 67/490 tested (6 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~14m, remaining: ~1h 51m) 67/490 tested (6 survived, 0 timed out)
+Mutation testing 13% (elapsed: ~14m, remaining: ~1h 32m) 74/490 tested (7 survived, 0 timed out)
+Mutation testing 13% (elapsed: ~14m, remaining: ~1h 33m) 74/490 tested (7 survived, 0 timed out)
+Mutation testing 13% (elapsed: ~15m, remaining: ~1h 34m) 74/490 tested (7 survived, 0 timed out)
+Mutation testing 13% (elapsed: ~15m, remaining: ~1h 35m) 74/490 tested (7 survived, 0 timed out)
+Mutation testing 13% (elapsed: ~15m, remaining: ~1h 35m) 75/490 tested (7 survived, 0 timed out)
+Mutation testing 14% (elapsed: ~15m, remaining: ~1h 34m) 76/490 tested (8 survived, 0 timed out)
+Mutation testing 14% (elapsed: ~15m, remaining: ~1h 35m) 76/490 tested (8 survived, 0 timed out)
+Mutation testing 14% (elapsed: ~15m, remaining: ~1h 33m) 78/490 tested (8 survived, 0 timed out)
+Mutation testing 14% (elapsed: ~16m, remaining: ~1h 34m) 78/490 tested (8 survived, 0 timed out)
+Mutation testing 14% (elapsed: ~16m, remaining: ~1h 33m) 79/490 tested (8 survived, 0 timed out)
+Mutation testing 14% (elapsed: ~16m, remaining: ~1h 32m) 80/490 tested (8 survived, 0 timed out)
+Mutation testing 14% (elapsed: ~16m, remaining: ~1h 33m) 80/490 tested (8 survived, 0 timed out)
+Mutation testing 15% (elapsed: ~16m, remaining: ~1h 33m) 81/490 tested (8 survived, 0 timed out)
+Mutation testing 15% (elapsed: ~16m, remaining: ~1h 34m) 81/490 tested (8 survived, 0 timed out)
+Mutation testing 15% (elapsed: ~17m, remaining: ~1h 34m) 81/490 tested (8 survived, 0 timed out)
+Mutation testing 15% (elapsed: ~17m, remaining: ~1h 35m) 81/490 tested (8 survived, 0 timed out)
+Mutation testing 15% (elapsed: ~17m, remaining: ~1h 32m) 83/490 tested (9 survived, 0 timed out)
+Mutation testing 15% (elapsed: ~17m, remaining: ~1h 33m) 83/490 tested (9 survived, 0 timed out)
+Mutation testing 15% (elapsed: ~17m, remaining: ~1h 33m) 83/490 tested (9 survived, 0 timed out)
+Mutation testing 15% (elapsed: ~17m, remaining: ~1h 34m) 83/490 tested (9 survived, 0 timed out)
+Mutation testing 15% (elapsed: ~18m, remaining: ~1h 35m) 83/490 tested (9 survived, 0 timed out)
+Mutation testing 16% (elapsed: ~18m, remaining: ~1h 32m) 85/490 tested (9 survived, 0 timed out)
+Mutation testing 16% (elapsed: ~18m, remaining: ~1h 32m) 85/490 tested (9 survived, 0 timed out)
+Mutation testing 16% (elapsed: ~18m, remaining: ~1h 33m) 85/490 tested (9 survived, 0 timed out)
+Mutation testing 16% (elapsed: ~18m, remaining: ~1h 34m) 85/490 tested (9 survived, 0 timed out)
+Mutation testing 16% (elapsed: ~18m, remaining: ~1h 35m) 85/490 tested (9 survived, 0 timed out)
+Mutation testing 16% (elapsed: ~19m, remaining: ~1h 34m) 86/490 tested (9 survived, 0 timed out)
+Mutation testing 17% (elapsed: ~19m, remaining: ~1h 32m) 87/490 tested (9 survived, 0 timed out)
+Mutation testing 17% (elapsed: ~19m, remaining: ~1h 31m) 88/490 tested (10 survived, 0 timed out)
+Mutation testing 17% (elapsed: ~19m, remaining: ~1h 32m) 88/490 tested (10 survived, 0 timed out)
+Mutation testing 17% (elapsed: ~19m, remaining: ~1h 33m) 88/490 tested (10 survived, 0 timed out)
+Mutation testing 17% (elapsed: ~19m, remaining: ~1h 33m) 88/490 tested (10 survived, 0 timed out)
+Mutation testing 20% (elapsed: ~20m, remaining: ~1h 18m) 97/490 tested (10 survived, 0 timed out)
+Mutation testing 21% (elapsed: ~20m, remaining: ~1h 14m) 100/490 tested (11 survived, 0 timed out)
+Mutation testing 21% (elapsed: ~20m, remaining: ~1h 15m) 100/490 tested (11 survived, 0 timed out)
+Mutation testing 22% (elapsed: ~20m, remaining: ~1h 9m) 105/490 tested (11 survived, 0 timed out)
+Mutation testing 26% (elapsed: ~20m, remaining: ~58m) 115/490 tested (11 survived, 0 timed out)
+Mutation testing 27% (elapsed: ~20m, remaining: ~54m) 120/490 tested (11 survived, 0 timed out)
+Mutation testing 27% (elapsed: ~21m, remaining: ~54m) 120/490 tested (11 survived, 0 timed out)
+Mutation testing 27% (elapsed: ~21m, remaining: ~55m) 120/490 tested (11 survived, 0 timed out)
+Mutation testing 28% (elapsed: ~21m, remaining: ~54m) 121/490 tested (11 survived, 0 timed out)
+Mutation testing 28% (elapsed: ~21m, remaining: ~53m) 123/490 tested (11 survived, 0 timed out)
+Mutation testing 28% (elapsed: ~21m, remaining: ~53m) 123/490 tested (11 survived, 0 timed out)
+Mutation testing 28% (elapsed: ~21m, remaining: ~54m) 123/490 tested (11 survived, 0 timed out)
+Mutation testing 28% (elapsed: ~22m, remaining: ~54m) 123/490 tested (11 survived, 0 timed out)
+Mutation testing 28% (elapsed: ~22m, remaining: ~55m) 123/490 tested (11 survived, 0 timed out)
+Mutation testing 28% (elapsed: ~22m, remaining: ~55m) 123/490 tested (11 survived, 0 timed out)
+Mutation testing 29% (elapsed: ~22m, remaining: ~54m) 125/490 tested (13 survived, 0 timed out)
+Mutation testing 29% (elapsed: ~22m, remaining: ~54m) 125/490 tested (13 survived, 0 timed out)
+Mutation testing 29% (elapsed: ~22m, remaining: ~55m) 125/490 tested (13 survived, 0 timed out)
+Mutation testing 29% (elapsed: ~23m, remaining: ~54m) 126/490 tested (13 survived, 0 timed out)
+Mutation testing 30% (elapsed: ~23m, remaining: ~53m) 128/490 tested (13 survived, 0 timed out)
+Mutation testing 30% (elapsed: ~23m, remaining: ~53m) 128/490 tested (13 survived, 0 timed out)
+Mutation testing 30% (elapsed: ~23m, remaining: ~54m) 128/490 tested (13 survived, 0 timed out)
+Mutation testing 30% (elapsed: ~23m, remaining: ~53m) 129/490 tested (13 survived, 0 timed out)
+Mutation testing 30% (elapsed: ~23m, remaining: ~54m) 129/490 tested (13 survived, 0 timed out)
+Mutation testing 30% (elapsed: ~24m, remaining: ~53m) 130/490 tested (14 survived, 0 timed out)
+Mutation testing 30% (elapsed: ~24m, remaining: ~54m) 130/490 tested (14 survived, 0 timed out)
+Mutation testing 30% (elapsed: ~24m, remaining: ~54m) 130/490 tested (14 survived, 0 timed out)
+Mutation testing 31% (elapsed: ~24m, remaining: ~53m) 131/490 tested (15 survived, 0 timed out)
+Mutation testing 31% (elapsed: ~24m, remaining: ~54m) 131/490 tested (15 survived, 0 timed out)
+Mutation testing 31% (elapsed: ~24m, remaining: ~54m) 131/490 tested (15 survived, 0 timed out)
+Mutation testing 31% (elapsed: ~25m, remaining: ~54m) 132/490 tested (16 survived, 0 timed out)
+Mutation testing 31% (elapsed: ~25m, remaining: ~54m) 132/490 tested (16 survived, 0 timed out)
+Mutation testing 32% (elapsed: ~25m, remaining: ~53m) 134/490 tested (16 survived, 0 timed out)
+Mutation testing 32% (elapsed: ~25m, remaining: ~52m) 135/490 tested (17 survived, 0 timed out)
+Mutation testing 32% (elapsed: ~25m, remaining: ~53m) 135/490 tested (17 survived, 0 timed out)
+Mutation testing 32% (elapsed: ~25m, remaining: ~53m) 135/490 tested (17 survived, 0 timed out)
+Mutation testing 32% (elapsed: ~26m, remaining: ~53m) 135/490 tested (17 survived, 0 timed out)
+Mutation testing 32% (elapsed: ~26m, remaining: ~54m) 135/490 tested (17 survived, 0 timed out)
+Mutation testing 32% (elapsed: ~26m, remaining: ~53m) 136/490 tested (18 survived, 0 timed out)
+Mutation testing 33% (elapsed: ~26m, remaining: ~53m) 137/490 tested (19 survived, 0 timed out)
+Mutation testing 33% (elapsed: ~26m, remaining: ~52m) 138/490 tested (19 survived, 0 timed out)
+Mutation testing 33% (elapsed: ~26m, remaining: ~53m) 138/490 tested (19 survived, 0 timed out)
+Mutation testing 33% (elapsed: ~27m, remaining: ~53m) 138/490 tested (19 survived, 0 timed out)
+Mutation testing 33% (elapsed: ~27m, remaining: ~53m) 138/490 tested (19 survived, 0 timed out)
+Mutation testing 34% (elapsed: ~27m, remaining: ~51m) 142/490 tested (19 survived, 0 timed out)
+Mutation testing 34% (elapsed: ~27m, remaining: ~51m) 142/490 tested (19 survived, 0 timed out)
+Mutation testing 34% (elapsed: ~27m, remaining: ~51m) 142/490 tested (19 survived, 0 timed out)
+Mutation testing 35% (elapsed: ~27m, remaining: ~51m) 143/490 tested (20 survived, 0 timed out)
+Mutation testing 35% (elapsed: ~28m, remaining: ~51m) 143/490 tested (20 survived, 0 timed out)
+Mutation testing 35% (elapsed: ~28m, remaining: ~52m) 143/490 tested (20 survived, 0 timed out)
+Mutation testing 35% (elapsed: ~28m, remaining: ~51m) 144/490 tested (20 survived, 0 timed out)
+Mutation testing 36% (elapsed: ~28m, remaining: ~49m) 148/490 tested (21 survived, 0 timed out)
+Mutation testing 36% (elapsed: ~28m, remaining: ~49m) 148/490 tested (21 survived, 0 timed out)
+Mutation testing 36% (elapsed: ~28m, remaining: ~50m) 148/490 tested (21 survived, 0 timed out)
+Mutation testing 38% (elapsed: ~29m, remaining: ~46m) 154/490 tested (21 survived, 0 timed out)
+Mutation testing 38% (elapsed: ~29m, remaining: ~46m) 154/490 tested (21 survived, 0 timed out)
+Mutation testing 38% (elapsed: ~29m, remaining: ~47m) 154/490 tested (21 survived, 0 timed out)
+Mutation testing 38% (elapsed: ~29m, remaining: ~46m) 155/490 tested (21 survived, 0 timed out)
+Mutation testing 39% (elapsed: ~29m, remaining: ~45m) 158/490 tested (21 survived, 0 timed out)
+Mutation testing 39% (elapsed: ~29m, remaining: ~45m) 158/490 tested (21 survived, 0 timed out)
+Mutation testing 39% (elapsed: ~30m, remaining: ~45m) 158/490 tested (21 survived, 0 timed out)
+Mutation testing 39% (elapsed: ~30m, remaining: ~45m) 159/490 tested (22 survived, 0 timed out)
+Mutation testing 40% (elapsed: ~30m, remaining: ~45m) 160/490 tested (23 survived, 0 timed out)
+Mutation testing 40% (elapsed: ~30m, remaining: ~44m) 161/490 tested (23 survived, 0 timed out)
+Mutation testing 41% (elapsed: ~30m, remaining: ~43m) 163/490 tested (23 survived, 0 timed out)
+Mutation testing 41% (elapsed: ~30m, remaining: ~43m) 164/490 tested (23 survived, 0 timed out)
+Mutation testing 42% (elapsed: ~31m, remaining: ~42m) 166/490 tested (23 survived, 0 timed out)
+Mutation testing 42% (elapsed: ~31m, remaining: ~42m) 167/490 tested (23 survived, 0 timed out)
+Mutation testing 42% (elapsed: ~31m, remaining: ~42m) 167/490 tested (23 survived, 0 timed out)
+Mutation testing 42% (elapsed: ~31m, remaining: ~42m) 169/490 tested (23 survived, 0 timed out)
+Mutation testing 43% (elapsed: ~31m, remaining: ~40m) 174/490 tested (23 survived, 0 timed out)
+Mutation testing 43% (elapsed: ~31m, remaining: ~40m) 174/490 tested (23 survived, 0 timed out)
+Mutation testing 44% (elapsed: ~32m, remaining: ~39m) 178/490 tested (24 survived, 0 timed out)
+Mutation testing 44% (elapsed: ~32m, remaining: ~39m) 179/490 tested (24 survived, 0 timed out)
+Mutation testing 44% (elapsed: ~32m, remaining: ~39m) 180/490 tested (25 survived, 0 timed out)
+Mutation testing 45% (elapsed: ~32m, remaining: ~39m) 183/490 tested (26 survived, 0 timed out)
+Mutation testing 45% (elapsed: ~32m, remaining: ~39m) 184/490 tested (26 survived, 0 timed out)
+Mutation testing 45% (elapsed: ~32m, remaining: ~39m) 184/490 tested (26 survived, 0 timed out)
+Mutation testing 45% (elapsed: ~33m, remaining: ~39m) 184/490 tested (26 survived, 0 timed out)
+Mutation testing 45% (elapsed: ~33m, remaining: ~39m) 185/490 tested (26 survived, 0 timed out)
+Mutation testing 45% (elapsed: ~33m, remaining: ~39m) 186/490 tested (26 survived, 0 timed out)
+Mutation testing 46% (elapsed: ~33m, remaining: ~38m) 189/490 tested (26 survived, 0 timed out)
+Mutation testing 46% (elapsed: ~33m, remaining: ~38m) 190/490 tested (27 survived, 0 timed out)
+Mutation testing 47% (elapsed: ~33m, remaining: ~37m) 191/490 tested (28 survived, 0 timed out)
+Mutation testing 47% (elapsed: ~34m, remaining: ~37m) 192/490 tested (28 survived, 0 timed out)
+Mutation testing 47% (elapsed: ~34m, remaining: ~37m) 194/490 tested (28 survived, 0 timed out)
+Mutation testing 48% (elapsed: ~34m, remaining: ~36m) 197/490 tested (29 survived, 0 timed out)
+Mutation testing 48% (elapsed: ~34m, remaining: ~36m) 203/490 tested (30 survived, 0 timed out)
+Mutation testing 48% (elapsed: ~34m, remaining: ~36m) 205/490 tested (32 survived, 0 timed out)
+Mutation testing 49% (elapsed: ~34m, remaining: ~35m) 212/490 tested (32 survived, 0 timed out)
+Mutation testing 49% (elapsed: ~35m, remaining: ~35m) 214/490 tested (33 survived, 0 timed out)
+Mutation testing 49% (elapsed: ~35m, remaining: ~35m) 214/490 tested (33 survived, 0 timed out)
+Mutation testing 49% (elapsed: ~35m, remaining: ~35m) 214/490 tested (33 survived, 0 timed out)
+Mutation testing 50% (elapsed: ~35m, remaining: ~35m) 215/490 tested (34 survived, 0 timed out)
+Mutation testing 50% (elapsed: ~35m, remaining: ~35m) 216/490 tested (35 survived, 0 timed out)
+Mutation testing 50% (elapsed: ~35m, remaining: ~35m) 216/490 tested (35 survived, 0 timed out)
+Mutation testing 51% (elapsed: ~36m, remaining: ~34m) 220/490 tested (35 survived, 0 timed out)
+Mutation testing 51% (elapsed: ~36m, remaining: ~34m) 221/490 tested (36 survived, 0 timed out)
+Mutation testing 51% (elapsed: ~36m, remaining: ~34m) 221/490 tested (36 survived, 0 timed out)
+Mutation testing 51% (elapsed: ~36m, remaining: ~34m) 223/490 tested (36 survived, 0 timed out)
+Mutation testing 53% (elapsed: ~36m, remaining: ~32m) 230/490 tested (36 survived, 0 timed out)
+Mutation testing 53% (elapsed: ~36m, remaining: ~31m) 233/490 tested (36 survived, 0 timed out)
+Mutation testing 54% (elapsed: ~37m, remaining: ~30m) 238/490 tested (36 survived, 0 timed out)
+Mutation testing 54% (elapsed: ~37m, remaining: ~30m) 238/490 tested (36 survived, 0 timed out)
+Mutation testing 54% (elapsed: ~37m, remaining: ~30m) 239/490 tested (37 survived, 0 timed out)
+Mutation testing 55% (elapsed: ~37m, remaining: ~30m) 240/490 tested (38 survived, 0 timed out)
+Mutation testing 55% (elapsed: ~37m, remaining: ~30m) 241/490 tested (39 survived, 0 timed out)
+Mutation testing 55% (elapsed: ~37m, remaining: ~29m) 243/490 tested (39 survived, 0 timed out)
+Mutation testing 57% (elapsed: ~38m, remaining: ~28m) 248/490 tested (39 survived, 0 timed out)
+Mutation testing 57% (elapsed: ~38m, remaining: ~27m) 249/490 tested (39 survived, 0 timed out)
+Mutation testing 57% (elapsed: ~38m, remaining: ~27m) 249/490 tested (39 survived, 0 timed out)
+Mutation testing 57% (elapsed: ~38m, remaining: ~28m) 249/490 tested (39 survived, 0 timed out)
+Mutation testing 58% (elapsed: ~38m, remaining: ~27m) 250/490 tested (39 survived, 0 timed out)
+Mutation testing 58% (elapsed: ~38m, remaining: ~27m) 251/490 tested (39 survived, 0 timed out)
+Mutation testing 58% (elapsed: ~39m, remaining: ~27m) 251/490 tested (39 survived, 0 timed out)
+Mutation testing 58% (elapsed: ~39m, remaining: ~27m) 251/490 tested (39 survived, 0 timed out)
+Mutation testing 58% (elapsed: ~39m, remaining: ~27m) 251/490 tested (39 survived, 0 timed out)
+Mutation testing 58% (elapsed: ~39m, remaining: ~27m) 252/490 tested (39 survived, 0 timed out)
+Mutation testing 58% (elapsed: ~39m, remaining: ~27m) 252/490 tested (39 survived, 0 timed out)
+Mutation testing 60% (elapsed: ~39m, remaining: ~25m) 258/490 tested (39 survived, 0 timed out)
+Mutation testing 60% (elapsed: ~40m, remaining: ~25m) 258/490 tested (39 survived, 0 timed out)
+Mutation testing 60% (elapsed: ~40m, remaining: ~25m) 258/490 tested (39 survived, 0 timed out)
+Mutation testing 60% (elapsed: ~40m, remaining: ~25m) 258/490 tested (39 survived, 0 timed out)
+Mutation testing 61% (elapsed: ~40m, remaining: ~25m) 260/490 tested (39 survived, 0 timed out)
+Mutation testing 61% (elapsed: ~40m, remaining: ~25m) 260/490 tested (39 survived, 0 timed out)
+Mutation testing 61% (elapsed: ~40m, remaining: ~25m) 261/490 tested (40 survived, 0 timed out)
+Mutation testing 62% (elapsed: ~41m, remaining: ~24m) 263/490 tested (40 survived, 0 timed out)
+Mutation testing 63% (elapsed: ~41m, remaining: ~23m) 267/490 tested (40 survived, 0 timed out)
+Mutation testing 63% (elapsed: ~41m, remaining: ~23m) 267/490 tested (40 survived, 0 timed out)
+Mutation testing 63% (elapsed: ~41m, remaining: ~24m) 267/490 tested (40 survived, 0 timed out)
+Mutation testing 63% (elapsed: ~41m, remaining: ~24m) 267/490 tested (40 survived, 0 timed out)
+Mutation testing 63% (elapsed: ~41m, remaining: ~24m) 267/490 tested (40 survived, 0 timed out)
+Mutation testing 63% (elapsed: ~42m, remaining: ~23m) 268/490 tested (40 survived, 0 timed out)
+Mutation testing 64% (elapsed: ~42m, remaining: ~23m) 269/490 tested (41 survived, 0 timed out)
+Mutation testing 64% (elapsed: ~42m, remaining: ~23m) 269/490 tested (41 survived, 0 timed out)
+Mutation testing 64% (elapsed: ~42m, remaining: ~23m) 269/490 tested (41 survived, 0 timed out)
+Mutation testing 64% (elapsed: ~42m, remaining: ~23m) 269/490 tested (41 survived, 0 timed out)
+Mutation testing 64% (elapsed: ~42m, remaining: ~23m) 271/490 tested (41 survived, 0 timed out)
+Mutation testing 65% (elapsed: ~43m, remaining: ~22m) 272/490 tested (42 survived, 0 timed out)
+Mutation testing 65% (elapsed: ~43m, remaining: ~23m) 272/490 tested (42 survived, 0 timed out)
+Mutation testing 65% (elapsed: ~43m, remaining: ~23m) 272/490 tested (42 survived, 0 timed out)
+Mutation testing 65% (elapsed: ~43m, remaining: ~23m) 272/490 tested (42 survived, 0 timed out)
+Mutation testing 67% (elapsed: ~43m, remaining: ~21m) 278/490 tested (42 survived, 0 timed out)
+Mutation testing 68% (elapsed: ~43m, remaining: ~20m) 280/490 tested (43 survived, 0 timed out)
+Mutation testing 68% (elapsed: ~44m, remaining: ~20m) 280/490 tested (43 survived, 0 timed out)
+Mutation testing 68% (elapsed: ~44m, remaining: ~20m) 280/490 tested (43 survived, 0 timed out)
+Mutation testing 68% (elapsed: ~44m, remaining: ~20m) 280/490 tested (43 survived, 0 timed out)
+Mutation testing 69% (elapsed: ~44m, remaining: ~19m) 284/490 tested (43 survived, 0 timed out)
+Mutation testing 71% (elapsed: ~44m, remaining: ~17m) 291/490 tested (43 survived, 0 timed out)
+Mutation testing 72% (elapsed: ~44m, remaining: ~17m) 292/490 tested (44 survived, 0 timed out)
+Mutation testing 72% (elapsed: ~45m, remaining: ~17m) 292/490 tested (44 survived, 0 timed out)
+Mutation testing 72% (elapsed: ~45m, remaining: ~16m) 293/490 tested (44 survived, 0 timed out)
+Mutation testing 72% (elapsed: ~45m, remaining: ~17m) 293/490 tested (44 survived, 0 timed out)
+Mutation testing 74% (elapsed: ~45m, remaining: ~15m) 298/490 tested (44 survived, 0 timed out)
+Mutation testing 74% (elapsed: ~45m, remaining: ~15m) 300/490 tested (46 survived, 0 timed out)
+Mutation testing 74% (elapsed: ~45m, remaining: ~15m) 304/490 tested (49 survived, 0 timed out)
+Mutation testing 74% (elapsed: ~46m, remaining: ~15m) 308/490 tested (53 survived, 0 timed out)
+Mutation testing 74% (elapsed: ~46m, remaining: ~15m) 315/490 tested (56 survived, 0 timed out)
+Mutation testing 74% (elapsed: ~46m, remaining: ~15m) 323/490 tested (57 survived, 0 timed out)
+Mutation testing 74% (elapsed: ~46m, remaining: ~15m) 325/490 tested (58 survived, 0 timed out)
+Mutation testing 74% (elapsed: ~46m, remaining: ~15m) 326/490 tested (58 survived, 0 timed out)
+Mutation testing 75% (elapsed: ~46m, remaining: ~15m) 327/490 tested (58 survived, 0 timed out)
+Mutation testing 77% (elapsed: ~47m, remaining: ~13m) 333/490 tested (58 survived, 0 timed out)
+Mutation testing 78% (elapsed: ~47m, remaining: ~13m) 335/490 tested (58 survived, 0 timed out)
+Mutation testing 78% (elapsed: ~47m, remaining: ~13m) 335/490 tested (58 survived, 0 timed out)
+Mutation testing 78% (elapsed: ~47m, remaining: ~13m) 335/490 tested (58 survived, 0 timed out)
+Mutation testing 78% (elapsed: ~47m, remaining: ~12m) 336/490 tested (58 survived, 0 timed out)
+Mutation testing 79% (elapsed: ~47m, remaining: ~12m) 337/490 tested (58 survived, 0 timed out)
+Mutation testing 79% (elapsed: ~48m, remaining: ~12m) 338/490 tested (58 survived, 0 timed out)
+Mutation testing 80% (elapsed: ~48m, remaining: ~11m) 340/490 tested (59 survived, 0 timed out)
+Mutation testing 80% (elapsed: ~48m, remaining: ~11m) 342/490 tested (59 survived, 0 timed out)
+Mutation testing 80% (elapsed: ~48m, remaining: ~11m) 342/490 tested (59 survived, 0 timed out)
+Mutation testing 82% (elapsed: ~48m, remaining: ~10m) 348/490 tested (59 survived, 0 timed out)
+Mutation testing 83% (elapsed: ~48m, remaining: ~9m) 351/490 tested (59 survived, 0 timed out)
+Mutation testing 83% (elapsed: ~49m, remaining: ~9m) 351/490 tested (59 survived, 0 timed out)
+Mutation testing 83% (elapsed: ~49m, remaining: ~9m) 351/490 tested (59 survived, 0 timed out)
+Mutation testing 83% (elapsed: ~49m, remaining: ~10m) 351/490 tested (59 survived, 0 timed out)
+Mutation testing 83% (elapsed: ~49m, remaining: ~10m) 351/490 tested (59 survived, 0 timed out)
+Mutation testing 83% (elapsed: ~49m, remaining: ~10m) 351/490 tested (59 survived, 0 timed out)
+Mutation testing 83% (elapsed: ~49m, remaining: ~9m) 353/490 tested (61 survived, 0 timed out)
+Mutation testing 84% (elapsed: ~50m, remaining: ~9m) 361/490 tested (61 survived, 0 timed out)
+Mutation testing 84% (elapsed: ~50m, remaining: ~9m) 367/490 tested (62 survived, 1 timed out)
+Mutation testing 84% (elapsed: ~50m, remaining: ~9m) 372/490 tested (62 survived, 2 timed out)
+Mutation testing 84% (elapsed: ~50m, remaining: ~9m) 376/490 tested (62 survived, 2 timed out)
+Mutation testing 85% (elapsed: ~50m, remaining: ~8m) 382/490 tested (62 survived, 2 timed out)
+Mutation testing 85% (elapsed: ~50m, remaining: ~8m) 382/490 tested (62 survived, 2 timed out)
+Mutation testing 85% (elapsed: ~51m, remaining: ~8m) 382/490 tested (62 survived, 2 timed out)
+Mutation testing 85% (elapsed: ~51m, remaining: ~8m) 382/490 tested (62 survived, 2 timed out)
+Mutation testing 85% (elapsed: ~51m, remaining: ~8m) 382/490 tested (62 survived, 2 timed out)
+Mutation testing 85% (elapsed: ~51m, remaining: ~8m) 384/490 tested (63 survived, 2 timed out)
+Mutation testing 85% (elapsed: ~51m, remaining: ~8m) 386/490 tested (63 survived, 2 timed out)
+Mutation testing 85% (elapsed: ~51m, remaining: ~8m) 386/490 tested (63 survived, 2 timed out)
+Mutation testing 85% (elapsed: ~52m, remaining: ~8m) 386/490 tested (63 survived, 2 timed out)
+Mutation testing 86% (elapsed: ~52m, remaining: ~8m) 394/490 tested (63 survived, 2 timed out)
+Mutation testing 86% (elapsed: ~52m, remaining: ~8m) 398/490 tested (64 survived, 3 timed out)
+Mutation testing 87% (elapsed: ~52m, remaining: ~7m) 413/490 tested (64 survived, 3 timed out)
+Mutation testing 87% (elapsed: ~52m, remaining: ~7m) 418/490 tested (67 survived, 3 timed out)
+Mutation testing 87% (elapsed: ~52m, remaining: ~7m) 424/490 tested (67 survived, 3 timed out)
+Mutation testing 88% (elapsed: ~53m, remaining: ~7m) 430/490 tested (69 survived, 3 timed out)
+Mutation testing 88% (elapsed: ~53m, remaining: ~7m) 430/490 tested (69 survived, 3 timed out)
+Mutation testing 88% (elapsed: ~53m, remaining: ~7m) 430/490 tested (69 survived, 3 timed out)
+Mutation testing 88% (elapsed: ~53m, remaining: ~6m) 432/490 tested (69 survived, 3 timed out)
+Mutation testing 90% (elapsed: ~53m, remaining: ~5m) 441/490 tested (69 survived, 3 timed out)
+Mutation testing 90% (elapsed: ~53m, remaining: ~5m) 441/490 tested (69 survived, 3 timed out)
+Mutation testing 90% (elapsed: ~54m, remaining: ~5m) 441/490 tested (69 survived, 3 timed out)
+Mutation testing 91% (elapsed: ~54m, remaining: ~5m) 444/490 tested (69 survived, 3 timed out)
+Mutation testing 91% (elapsed: ~54m, remaining: ~5m) 445/490 tested (70 survived, 3 timed out)
+Mutation testing 91% (elapsed: ~54m, remaining: ~5m) 445/490 tested (70 survived, 3 timed out)
+Mutation testing 91% (elapsed: ~54m, remaining: ~5m) 447/490 tested (72 survived, 3 timed out)
+Mutation testing 91% (elapsed: ~54m, remaining: ~5m) 450/490 tested (75 survived, 3 timed out)
+Mutation testing 91% (elapsed: ~55m, remaining: ~5m) 455/490 tested (76 survived, 3 timed out)
+Mutation testing 91% (elapsed: ~55m, remaining: ~5m) 458/490 tested (77 survived, 3 timed out)
+Mutation testing 93% (elapsed: ~55m, remaining: ~3m) 468/490 tested (79 survived, 3 timed out)
+Mutation testing 96% (elapsed: ~55m, remaining: ~1m) 481/490 tested (79 survived, 3 timed out)
+Mutation testing 99% (elapsed: ~55m, remaining: <1m) 489/490 tested (79 survived, 3 timed out)
+Mutation testing 99% (elapsed: ~55m, remaining: <1m) 489/490 tested (79 survived, 3 timed out)
+Mutation testing 99% (elapsed: ~56m, remaining: <1m) 489/490 tested (79 survived, 3 timed out)
+Mutation testing 99% (elapsed: ~56m, remaining: <1m) 489/490 tested (79 survived, 3 timed out)
+
+All tests
+  blackout.test.ts
+    ~ blackout fog (session 30) land never seen is unknown: no owner, no troops, no memory; land in sight is as ever (covered 17)
+    ~ blackout fog (session 30) a seen territory stays seen: once it slips into the fog it's last-seen intel, never unknown again (covered 235)
+    ~ blackout fog (session 30) the game itself is the same with blackout on or off: the same orders, the same state, turn after turn (covered 91)
+    ~ blackout fog (session 30) unknown carries nothing: never a name, a terrain, an owner or a troop count, in the view or in the replay's fog news (covered 227)
+  chain.test.ts
+    ✓ chained attacks a 3-hop chain plays out in round-robin order, one hop per slot (killed 2)
+    ~ chained attacks leaves 1 troop behind at every hop (covered 206)
+    ~ chained attacks a rival's order can land between two hops and cut the chain (covered 206)
+    ~ chained attacks a failed middle hop falls back, and the hops after it fizzle or run their backup (covered 225)
+    ~ chained attacks the survivors of a failed attack rest for the rest of the turn (covered 190)
+    ~ chained attacks an army that moved into your own land can go on from there (covered 84)
+    ✓ chained attacks Follow through steps aside when you queued your own next hop, so the army isn't sent twice (killed 1)
+    ~ chained attacks cavalry still moves two territories inside one order (covered 210)
+    ~ fog and chains a chain into the fog never shows the rival more than they could see (covered 210)
+    ~ fog and chains a hop's conditions can't see past the fog (covered 206)
+    ✘ amounts as shares rounds sensibly, always sends at least 1 and always leaves the garrison (covered 0)
+    ~ amounts as shares a share is taken of the army there when the order plays (covered 103)
+    ~ amounts as shares Just enough sends the fewest troops likely to win, plus a margin (covered 206)
+    ~ amounts as shares unknown amounts sent by a broken client just fizzle (covered 78)
+    ~ the Leader goes along through a chain (session 16) a chain whose every hop takes the Leader carries it to the last land taken, with its +20% at each step (covered 207)
+    ~ the Leader goes along through a chain (session 16) Follow through carries the Leader on with its army (to a chosen next place, or the weakest neighbour) (covered 207)
+    ~ the Leader goes along through a chain (session 16) a Leader left at home stays there while the army chains on (covered 206)
+    ~ the Leader goes along through a chain (session 16) the replay shows the Leader where it really is after every step of the chain (covered 217)
+  chaos.test.ts
+    ✓ A1 (QA round 1). hostile orders of every kind, on every official map embervale: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (killed 1)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map embervale, with one of the Fallen: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 257)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map greatmarch: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 91)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map greatmarch, with one of the Fallen: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 261)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map shattered-isles: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 252)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map shattered-isles, with one of the Fallen: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 284)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map twin-realms: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 227)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map twin-realms, with one of the Fallen: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 91)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map moon-coast: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 246)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map moon-coast, with one of the Fallen: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 250)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map ringsea: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 124)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map ringsea, with one of the Fallen: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 137)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map crownlands: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 92)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map crownlands, with one of the Fallen: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 246)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map wyrmland: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 91)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map wyrmland, with one of the Fallen: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 91)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map ashwing: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 110)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map ashwing, with one of the Fallen: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 97)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map sundered-crowns: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 97)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map sundered-crowns, with one of the Fallen: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 91)
+    ✓ A1 (QA round 1). hostile orders of every kind, on every official map krakenmere: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (killed 1)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map krakenmere, with one of the Fallen: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 227)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map rootholm: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 253)
+    ~ A1 (QA round 1). hostile orders of every kind, on every official map rootholm, with one of the Fallen: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype (covered 112)
+    ~ A2 (QA round 1). deep chains are refused or played, never thrown a fallback chain 50 deep (covered 78)
+    ~ A2 (QA round 1). deep chains are refused or played, never thrown a then chain 50 deep (covered 78)
+    ~ A2 (QA round 1). deep chains are refused or played, never thrown a fallback chain 3000 deep (covered 78)
+    ~ A2 (QA round 1). deep chains are refused or played, never thrown a then chain 3000 deep (covered 78)
+    ~ A2 (QA round 1). deep chains are refused or played, never thrown a fallback chain 12000 deep (covered 78)
+    ~ A2 (QA round 1). deep chains are refused or played, never thrown a then chain 12000 deep (covered 78)
+  clean.test.ts
+    ✘ cleanOrder: every kind's real shape passes as it is recruit (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is recruitAll (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is recruitShare (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is hire (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is hireSpy (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is spy (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is spyHome (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is build (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is invest (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is move (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is moveEnough (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is retreat (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is advance (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is instruct (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is instructNone (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is instructFront (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is instructDefend (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is budget (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is budgetGold (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is release (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is worldEvent (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is spoils (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is propose (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is proposeTruce (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is proposeWar (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is answer (covered 0)
+    ✘ cleanOrder: every kind's real shape passes as it is break (covered 0)
+    ✘ cleanOrder: each field missing, one at a time recruit: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time recruitAll: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time recruitShare: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time hire: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time hireSpy: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time spy: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time spyHome: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time build: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time invest: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time move: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time moveEnough: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time retreat: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time advance: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time instruct: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time instructNone: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time instructFront: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time instructDefend: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time budget: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time budgetGold: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time release: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time worldEvent: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time spoils: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time propose: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time proposeTruce: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time proposeWar: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time answer: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time break: a missing field drops the order (an optional one doesn't) (covered 0)
+    ✘ cleanOrder: each field missing, one at a time an offer missing any part of its terms is dropped (QA1-24) (covered 0)
+    ✘ cleanOrder: hostile values names from JavaScript's own (or the rules' own keys) are never a territory, building, specialist or event (covered 0)
+    ✘ cleanOrder: hostile values numbers that aren't finite, whole or in range (QA1-01's handBack, influence and budgets) (covered 0)
+    ✘ cleanOrder: hostile values a player who isn't at the table, a passage longer than the rules allow, an unknown kind or timing (covered 0)
+    ✘ cleanOrder: hostile values fields an order doesn't have are left out, and a known field of the wrong type drops it (covered 0)
+    ✘ cleanOrder: hostile values the shape checks the engine makes on offers never throw, whatever they're given (covered 0)
+    ✘ cleanOrder: nesting (QA1-06) fallback: 5 deep is kept, 6 deep is dropped (covered 0)
+    ✘ cleanOrder: nesting (QA1-06) fallback: 100,000 deep is dropped at once, without walking it (covered 0)
+    ✘ cleanOrder: nesting (QA1-06) then: 5 deep is kept, 6 deep is dropped (covered 0)
+    ✘ cleanOrder: nesting (QA1-06) then: 100,000 deep is dropped at once, without walking it (covered 0)
+    ✘ cleanOrder: nesting (QA1-06) the deepest the page writes (a preset's fallback and follow-up, each with their own) is kept (covered 0)
+    ✘ cleanOrder: nesting (QA1-06) 'not' nested more than 3 deep is dropped (covered 0)
+    ✘ cleanOrders drops only the orders that fail, keeps the rest in order, and refuses more than 400 or a non-list (covered 0)
+  combat.test.ts
+    ✓ combat math expected losses follow kill rates (killed 13)
+    ✓ combat math forts, terrain, rivers and leaders change the math (killed 4)
+    ✓ combat math only a finished fort counts, and siege cancels it (killed 3)
+    ✓ combat math healers cut their own side's losses (killed 5)
+    ✓ combat math other specialists don't change battle strength (killed 2)
+    ~ luck rolls luck 0 is fully deterministic (covered 6)
+    ✓ luck rolls luck 0.3 stays within +/-30% and averages to the expected value (killed 5)
+    ~ luck rolls never exceeds the army size (covered 20)
+  culture-ladder.test.ts
+    ✓ the culture ladder unlocks Rangers at culture 4 in the province and the Standard-bearer at 6, for 9 and 12 gold (killed 12)
+    ✓ the culture ladder Rangers: forest, hills and swamp defend like plains against their army; mountains still count (killed 8)
+    ✓ the culture ladder the Standard-bearer: its army attacks 10% stronger, and two don't stack (killed 5)
+    ~ the culture ladder in a real battle, and the odds preview says exactly the same (covered 223)
+    ✓ the culture ladder they cost their upkeep each turn like the others (killed 2)
+  culture.test.ts
+    ~ culture is raised one level at a time with gold, at a rising price, up to the max (covered 84)
+    ~ culture boosts holding bonuses: territory income and full-province bonus (covered 57)
+    ✓ culture is lost when the land is captured (session 16); its buildings stay (killed 1)
+    ~ culture is kept when an attack on it fails (covered 190)
+    ✓ culture protects against unrest when upkeep can't be paid (killed 1)
+    ~ culture is hidden from players who can't see the territory (covered 17)
+    ✓ loyal land: culture defends each level adds the rules' step to defense (+30% at level 5 with 6% a level), multiplying with terrain and forts (killed 5)
+    ~ loyal land: culture defends the odds preview counts it exactly as the engine does (covered 216)
+    ~ loyal land: culture defends a captured territory starts again at culture 0 for its new owner (session 16) (covered 206)
+  diplomacy.test.ts
+    ✓ diplomacy: the re-confirm rule a deal starts only if both sides confirm in the same planning phase, as the turn resolves, before any move (killed 1)
+    ~ diplomacy: the re-confirm rule an offer nobody confirmed lapses as the turn resolves (only the two sides hear of it) (covered 84)
+    ~ diplomacy: the re-confirm rule an attack between the two players during the replay voids every open offer between them (covered 196)
+    ~ diplomacy: the re-confirm rule the Fallen and knocked-out players don't make deals, and an offer that no longer makes sense fails with its reason (covered 84)
+    ~ diplomacy: the re-confirm rule one deal of each kind between the same two players at a time (covered 84)
+    ~ diplomacy: the deal cards truce: it runs its turns, then ends as kept; attacks after it are ordinary attacks (covered 196)
+    ~ diplomacy: the deal cards truce on a whole province or named borders covers only those borders (covered 199)
+    ~ diplomacy: the deal cards truce until a player is knocked out ends when they are (its goal), and counts as big (covered 207)
+    ~ diplomacy: the deal cards trade: gold now changes hands at once; gold each turn is paid as each turn ends, for its turns (covered 84)
+    ✓ diplomacy: the deal cards trade: a handshake payment that can't be made breaks the deal (Oathbreaker) (killed 1)
+    ~ diplomacy: the deal cards trade of land: the giver's troops step back, one of the receiver's moves in, buildings stay and culture is lost (covered 86)
+    ~ diplomacy: the deal cards trade of land: capitals can't be traded, nor land that doesn't border the receiver, nor more than 3 territories (covered 84)
+    ~ diplomacy: the deal cards joint war: both name the same target, with a truce between the partners; attacking the partner breaks it (covered 200)
+    ~ diplomacy: the deal cards joint war: a truce with the target breaks it; it ends when the target is out; a partner who never struck is noted (covered 87)
+    ~ diplomacy: the deal cards right of passage is stored (its moves come later) and expires like any deal (covered 84)
+    ✓ diplomacy: breaking a handshake deal brings a public Oathbreaker mark, a gold fine and unrest on the breaker's land next to the wronged player, scaled by the deal's size (killed 1)
+    ✘ diplomacy: breaking a handshake deal the example in the design: a truce everywhere for 3 turns over 6 territories costs about 17 gold (Nate doubled it in session 15; it was 8) (covered 0)
+    ~ diplomacy: breaking a handshake deal culture protects against the unrest (covered 205)
+    ~ diplomacy: breaking a handshake deal a deal can be renounced outright (a break order), and a binding pact can't be (covered 87)
+    ~ diplomacy: binding pacts each side pays up front; an attack across it is called off with a report line; it can't be broken (covered 84)
+    ~ diplomacy: binding pacts gold owed each turn is taken automatically; anything short becomes unrest (covered 87)
+    ~ diplomacy: binding pacts can't start without the gold to pay for it (covered 84)
+    ~ diplomacy: knocked-out players, fog, saves, determinism a knocked-out player's deals end (covered 207)
+    ~ diplomacy: knocked-out players, fog, saves, determinism fog: everyone knows who has a deal with whom; a trade's terms reach only the two sides; truce borders only where you can see both sides (covered 94)
+    ~ diplomacy: knocked-out players, fog, saves, determinism a game saved before diplomacy carries on with no deals (state version 4 -> 5, then on to today's) (covered 84)
+    ~ diplomacy: knocked-out players, fog, saves, determinism is deterministic: offers and answers are orders, so a saved game with deals plays back to exactly its snapshot (covered 81)
+    ~ diplomacy: knocked-out players, fog, saves, determinism diplomacy off: offers do nothing (covered 84)
+    ~ diplomacy: knocked-out players, fog, saves, determinism a general may not be told to raid a partner (covered 84)
+    ~ diplomacy: report lines in plain words a deal starting, ending and broken, and an offer lapsing, each read as one plain sentence (covered 200)
+    ~ diplomacy: report lines in plain words session 29: a counter isn't a decline (the report says how it was countered, with the counter's note) (covered 84)
+  fallen.test.ts
+    ~ the Fallen: Influence each of the Fallen earns Influence every turn, more the more Fallen there are (covered 84)
+    ~ the Fallen: Influence several Fallen can pool Influence for one event (and a bigger one); alone and short, nothing happens and nothing is spent (covered 87)
+    ~ the Fallen: Influence the living can't play world events (covered 84)
+    ~ the Fallen: every cap holds no event touches a capital (covered 84)
+    ~ the Fallen: every cap holds plague never takes the garrison, spares the capital, and stays in its province (covered 87)
+    ~ the Fallen: every cap holds an uprising never knocks a player out (never their last territory) and only rises against a thin garrison (covered 87)
+    ~ the Fallen: every cap holds at most one event lands on each living player per turn (the other's Influence isn't spent) (covered 87)
+    ~ the Fallen: every cap holds each event rests for its cooldown (covered 87)
+    ✓ the Fallen: every cap holds culture protects: each level blocks its share of the effect (killed 1)
+    ~ the Fallen: what each event does a storm closes one border for the turn: moves across it don't happen (covered 84)
+    ~ the Fallen: what each event does mercenaries: a neutral army appears next to the land (covered 87)
+    ~ the Fallen: what each event does famine cuts that player's income this turn (covered 87)
+    ~ the Fallen: fog and fairness an event on your own land is always reported; someone else's only if you can see where it happened (covered 209)
+    ~ the Fallen: fog and fairness is deterministic: the same game and orders give exactly the same turn (covered 209)
+    ~ the Fallen: fog and fairness switched off, knocked-out players earn nothing and play nothing (covered 94)
+    ~ the Fallen from their first turn out (session 19) a player knocked out this turn starts with enough Influence for one of the cheaper events, and can play it straight away (covered 210)
+    ~ the Fallen from their first turn out (session 19) with the Fallen switched off, a knocked-out player gets no Influence (covered 207)
+  fate.test.ts
+    ~ Fate: the draw everyone still in draws exactly one card a turn, as the turn ends (so it's there when planning starts) (covered 81)
+    ~ Fate: the draw about 7 in 10 are events and 3 in 10 missions (with room for missions) (covered 81)
+    ~ Fate: the draw at most 2 missions open at once: a third draw becomes an event (covered 81)
+    ~ Fate: the draw is seeded and provably fair: the deck's own sequence from the secret seed; same seed, same draws; the dice unchanged (covered 217)
+    ~ Fate: the draw the lobby switch: with Fate off, no events and no missions (covered 78)
+    ~ Fate: the draw is deterministic: the same game twice ends in exactly the same place (covered 81)
+    ~ Fate: the caps never on a capital, at most one Fate event per territory a turn, never knocks anyone out (covered 81)
+    ~ Fate: the caps culture protects: a fever kills fewer where the land is loyal (covered 93)
+    ~ Fate: the caps all-or-nothing events are shrugged off with culture's chance (a fire never burns at the top level's 75%... most of the time) (covered 93)
+    ~ Fate: the caps an uprising never takes a player's last territory (covered 84)
+    ~ Fate: what each event does (numbers from rules.fate) a harvest gives the holder gold; blight takes some (covered 87)
+    ~ Fate: what each event does (numbers from rules.fate) a wandering band joins whoever holds the land, neutral land too (covered 87)
+    ~ Fate: what each event does (numbers from rules.fate) master masons finish a building at once; fire burns one going up (covered 87)
+    ~ Fate: what each event does (numbers from rules.fate) a flooded ford closes the river crossing for all of the next turn: everyone who can see it knows while planning, and orders across it can't go (covered 97)
+    ~ Fate: what each event does (numbers from rules.fate) plague and the uprising are the Fallen's own world events (covered 87)
+    ~ Fate: what players see the holder always sees it; others in full only if they can see the land, otherwise a surface detail with no names or numbers (covered 81)
+    ~ Fate: what players see missions are yours alone: others never see them (covered 91)
+    ~ Fate: missions complete, lapse and pay out take land in a province: pays its gold the turn you do (covered 206)
+    ~ Fate: missions complete, lapse and pay out win a battle across a river: pays when you do (a pass mission's Siege joins the army at your capital) (covered 206)
+    ~ Fate: missions complete, lapse and pay out lapses when the deadline passes (covered 84)
+    ~ Fate: missions complete, lapse and pay out hold land: pays culture there if you still hold it at the deadline; fails the moment it's lost (covered 206)
+    ~ Fate: missions complete, lapse and pay out lose no land: pays at the deadline; a taken territory ends it (covered 206)
+    ~ Fate: missions complete, lapse and pay out a spree counts the land you take across turns (covered 206)
+    ✓ Fate: missions complete, lapse and pay out build a fort, raise culture, hold a whole province (killed 1)
+  fog.test.ts
+    ~ fog of war (v0.2 §8) shows full detail only on your land and the land bordering it (covered 17)
+    ~ fog of war (v0.2 §8) fogged territories carry nothing at all: no owner, troops or culture (covered 17)
+    ~ fog of war (v0.2 §8) watchtowers see one step further (covered 6)
+    ~ fog of war (v0.2 §8) shows everything when fog is off, and to eliminated players when the Fallen are switched off (covered 17)
+    ~ fog of war (v0.2 §8) the Fallen see who holds what everywhere, but no troop numbers (covered 6)
+    ~ fog-filtered replay fogged battles arrive as surface details; quiet fogged moves don't arrive at all (covered 206)
+    ~ fog-filtered replay you always see battles you're in, and your own income but nobody else's (covered 206)
+    ~ fog-filtered replay a returning leader shows to its owner, but not to a rival who can't see where it came back (covered 207)
+    ~ fog-filtered replay every step is either kept, turned into a surface detail, or dropped — never invented (covered 78)
+    ~ a rival's order ids (session 26: the fog on the wire) events you may see keep your own order ids; a rival's arrive with the id blanked (covered 121)
+  history.test.ts
+    ~ the game's record for its end (session 16) land held after every turn, from the start (turn 0) (covered 206)
+    ~ the game's record for its end (session 16) tallies what each House did: battles won (taken and held), Leaders felled, culture, buildings, recruits (covered 232)
+    ~ the game's record for its end (session 16) is hidden from everyone during the game (no land counts), and shown to everyone once it's over (covered 17)
+    ~ the game's record for its end (session 16) is deterministic, and a game saved before it carries on (state version 8 -> 9): the graph starts where it was saved (covered 81)
+  intel.test.ts
+    ~ last seen intel (v0.2 §8) remembers land on sight, and keeps the old values once it slips into the fog (covered 235)
+    ✓ last seen intel (v0.2 §8) records buildings, and what you see replaces what you remembered (killed 1)
+    ~ last seen intel (v0.2 §8) never remembers anything the player couldn't have seen at the time (covered 261)
+    ~ last seen intel (v0.2 §8) remembers the capture of your own land, even once it's deep in the fog (covered 216)
+    ✓ last seen intel (v0.2 §8) a battle that wipes out both sides leaves the last defender holding (never 0 troops) (killed 3)
+    ~ last seen intel (v0.2 §8) keeps no memory with fog off (covered 72)
+    ~ last seen intel (v0.2 §8) a forged entry (a fooled spy, M3) looks exactly like a real sighting (covered 17)
+    ~ last seen intel (v0.2 §8) shows whose capital a territory is, once you can see it (covered 17)
+  leaders.test.ts
+    ~ two leaders from the start everyone has a Leader and a Steward, named from the seed (no two alike), with no command and no budget (covered 6)
+    ~ two leaders from the start you name yours in the lobby (trimmed, at most the rules' length); a person's Steward starts on Run the realm with 20% (covered 6)
+    ~ two leaders from the start only you see your leaders (your view's own record) (covered 17)
+    ~ commands an instruct order sets a leader's command as the turn starts, takes no slot, and null switches it off (covered 84)
+    ~ commands a command that doesn't fit the leader, makes no sense, or is for a leader you don't have, is ignored (covered 78)
+    ~ commands only one leader runs the whole military, and only one Steward the realm: the newest takes it over (covered 84)
+    ✓ budgets and purses a share of the turn's income goes into the purse as income comes in (rounded down) (killed 21)
+    ~ budgets and purses an exact amount each turn, never more than the treasury holds; budgets keep from turn to turn (covered 84)
+    ~ budgets and purses it saves up: unspent gold stays in the purse (covered 84)
+    ~ budgets and purses you take gold back (one order, as the turn starts): it's yours to spend that same turn (covered 103)
+    ✓ budgets and purses a leader's orders are paid from its purse, never from your treasury (killed 12)
+    ✓ budgets and purses purses pay upkeep you can't before anyone deserts (no dodging costs) (killed 1)
+    ✓ budgets and purses purses count as your gold in the score (killed 7)
+    ~ budgets and purses only you hear of your purses in the replay, and the replay's board keeps them exactly (covered 85)
+    ~ budgets and purses a turn never changes the game it started from, purses included (session 20: the replay's board used to share them) (covered 85)
+    ~ captured leaders knocking a player out gives you their Leader (at your capital) and their Steward, reporting to yours, with no budget (covered 218)
+    ~ captured leaders a captured leader's Report to is one order to change (or clear), like any command (covered 208)
+    ~ captured leaders at your strongest territory if you've lost your capital (covered 208)
+    ~ captured leaders a knocked-out player's own captured leaders go with them (covered 208)
+    ~ captured leaders goes with its army when told to, and takes commands like your own (covered 206)
+    ✓ captured leaders adds no fighting bonus (only your own Leader does) (killed 2)
+    ~ captured leaders a captured Leader is gone for good when its land is taken; its purse comes home (covered 206)
+    ~ captured leaders and when its army is wiped out attacking; your own Leader always comes back (covered 197)
+    ~ captured leaders Stewards can't be lost: your captured Steward stays whatever happens on the map (covered 206)
+    ~ captured leaders up to 4 of each kind (your own included): with one too many, you choose who goes; if you don't, the defaults go (covered 84)
+    ~ saves from before leaders session 17's save (state version 9) loads: generals become leaders with their instruction, Govern's progress goes into the purse (covered 112)
+    ~ saves from before leaders the older fixtures still come all the way up to date (covered 16)
+    ~ session 20: Report to, the 100% cap, Clean up and Push back a leader that reports to another: its budget, and its purse, go into its senior's purse each turn (covered 84)
+    ~ session 20: Report to, the 100% cap, Clean up and Push back Report to: never to itself, to a leader you don't have, or to one that reports itself; Take back ends it (covered 84)
+    ~ session 20: Report to, the 100% cap, Clean up and Push back budgets add up to at most 100%: shares over it are trimmed in roster order (your Leader first) (covered 84)
+    ~ session 20: Report to, the 100% cap, Clean up and Push back a save from before session 20 with budgets over 100% is trimmed as it loads (covered 6)
+    ~ session 20: Report to, the 100% cap, Clean up and Push back Clean up any time; Push back names a rival still in that isn't a partner (covered 84)
+    ~ session 20: Report to, the 100% cap, Clean up and Push back knocking a player out with a leader's order says which leader did it (covered 208)
+    ~ determinism the same game with Report to, Clean up and Push back plays out exactly the same twice (covered 81)
+    ~ determinism the same game with leaders, budgets and purses plays out exactly the same twice (covered 87)
+    ✘ your Steward's share at the start (session 19) is 20% on a roomy table and 10% on a crowded one (at most 12 territories a player) (covered 0)
+    ~ a Steward with nothing worth building hands its spare gold back (session 23) at the end of the turn, after its own orders, whatever is over `keep` goes to your treasury: exactly that much (covered 85)
+    ~ a Steward with nothing worth building hands its spare gold back (session 23) nothing over `keep`, nothing handed back; and only you see it (covered 84)
+  odds-promise.test.ts
+    ✓ the odds preview keeps its promises guaranteed always captures; impossible never does (any battle, any luck) (killed 26)
+    ✓ the odds preview keeps its promises guaranteed always captures and impossible never does at a wall too (session 20b: the preview sees the shared garrison) (killed 13)
+    ✓ the odds preview keeps its promises 35 against 1 always wins, at every luck level (killed 5)
+    ~ the odds preview keeps its promises the defenders' losses are still capped at their army, and the attackers' at theirs (covered 227)
+  passage.test.ts
+    ~ right of passage: moving through a partner's land with passage, an army marches through the partner's land and attacks beyond; it never stops there (covered 206)
+    ~ right of passage: moving through a partner's land a move through it can end on your own land beyond (covered 84)
+    ~ right of passage: moving through a partner's land it can't stop in the partner's land, or fight the partner whose land it crossed (covered 84)
+    ~ right of passage: moving through a partner's land without right of passage the move doesn't go; it only lets its proposer through, unless it's both ways (covered 84)
+    ~ right of passage: moving through a partner's land a chain goes on from the land it took beyond (each hop in its own slot) (covered 206)
+    ~ right of passage: moving through a partner's land land on the way that changed hands stops the army at your last territory before it (covered 84)
+    ~ right of passage: moving through a partner's land land that changes hands earlier in the same turn counts when the move comes up (covered 207)
+    ~ right of passage: moving through a partner's land when the deal expires, the way closes (covered 84)
+    ~ right of passage: moving through a partner's land the way is checked: connected, no more than the limit, no storm-closed crossing (covered 84)
+    ~ right of passage: moving through a partner's land a failed attack's survivors fall back to where they started, never into the partner's land (covered 196)
+    ~ right of passage: moving through a partner's land the odds use the last border crossed, the same in the preview and the engine (covered 216)
+    ~ right of passage: moving through a partner's land the partner watches the march through its land; everyone sees passage land where they can see it (covered 216)
+    ~ right of passage: moving through a partner's land is deterministic: the same game and orders give the same result (covered 220)
+  personalities.test.ts
+    ~ leaders with personalities (session 20c) the lobby's choice reaches the game: your Leader and Steward carry it, and your view shows it (covered 17)
+    ✘ leaders with personalities (session 20c) anything else is Neutral (covered 0)
+    ~ leaders with personalities (session 20c) for life: a captured leader keeps its personality, working for whoever knocked its House out (covered 215)
+    ~ leaders with personalities (session 20c) an older save comes up to date with every leader Neutral (state version 10 -> 11), and plays on (covered 78)
+  presets.test.ts
+    ✘ contingency presets there are five, each with a plain-language description (covered 0)
+    ✘ contingency presets expand into ordinary conditions and fallbacks (covered 0)
+    ~ contingency presets Only if still stronger: cancels the attack if the target was reinforced first (covered 196)
+    ~ contingency presets Hold if threatened: cancels the move if enemies next to the launch point grew (covered 84)
+    ~ contingency presets Retreat if outnumbered: pulls back to the safest territory you hold (covered 84)
+    ~ contingency presets Follow through: after a capture the army pushes on (covered 206)
+    ~ contingency presets Reinforce if hit: sends reserves only if the destination was attacked earlier (covered 196)
+    ~ contingency presets conditions can't peek through fog (covered 78)
+  properties.test.ts
+    ✓ engine properties survives random orders and keeps every invariant (killed 5)
+    ~ engine properties is deterministic: same seed and orders give byte-identical results (covered 261)
+  recruit.test.ts
+    ✓ recruiting: where at the capital, any barracks, and anywhere in a province you hold completely (killed 15)
+    ✓ recruiting: where not in a province you only partly hold (killed 5)
+    ~ recruiting: where hiring stays at the capital and barracks (covered 121)
+    ✓ recruiting: where checks the province when the order plays: lose part of it first and the recruit is called off (killed 1)
+    ✘ recruiting: how many All, a share of your gold when it plays, or an exact number (covered 0)
+    ~ recruiting: how many split across sites: half here, the rest there (covered 121)
+    ~ recruiting: how many All spends what's left when it plays, even if an earlier order was called off (covered 97)
+  replay-fog.test.ts
+    ✓ the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order (killed 3)
+    ~ the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full (covered 206)
+    ~ the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full (covered 206)
+    ~ the fog lifts during the replay losing land fogs its surroundings from that step on (covered 206)
+    ✓ the fog lifts during the replay remembers what you saw part-way through the turn, including land you took and lost again (killed 1)
+    ~ the fog lifts during the replay a player knocked out this turn watches the whole turn, as a spectator would (covered 201)
+    ~ the fog lifts during the replay with fog off nothing changes: no vision events, and every battle shows (covered 200)
+    ✓ the step-by-step replay never leaks rebuilds the real board at every step from the start of the turn and the event log (killed 3)
+    ✓ the step-by-step replay never leaks every replay event and every vision snapshot matches the real game at that step, and only where the player could see (killed 2)
+    ~ the step-by-step replay never leaks works out vision from the event log without being told anything else (same result twice) (covered 254)
+  resolve.test.ts
+    ~ setup gives each player a capital, leader and starting army (covered 6)
+    ~ setup stores the turn timer and turn limit (default 300 s; longer allowed; nonsense rejected) (covered 6)
+    ✘ setup rejects bad player counts (covered 0)
+    ~ setup spreads capitals apart on the big map (covered 6)
+    ~ turn resolution does not modify the input state (covered 78)
+    ~ turn resolution moves leave the garrison behind and capture weak neutrals (covered 206)
+    ✓ turn resolution interleaves orders round-robin, one per player per round (killed 7)
+    ~ turn resolution recruiting more than you can afford buys as many as you can pay for (covered 97)
+    ~ turn resolution an order whose conditions fail runs its fallback instead (covered 97)
+    ~ turn resolution an order that is no longer possible fizzles and the queue continues (covered 206)
+    ~ turn resolution troops that moved in can go on in a later order (chained moves) (covered 84)
+    ~ turn resolution Seize the Initiative goes before everyone, then goes on cooldown (covered 97)
+    ~ turn resolution Lie in Wait runs after everyone else (covered 97)
+    ✓ turn resolution taking the last territory eliminates a player and ends the game (killed 2)
+    ~ turn resolution a fallen leader comes back for free at the capital, ready for the next turn (covered 207)
+    ~ turn resolution if the capital is lost, the leader comes back at the player's strongest territory (covered 207)
+    ~ turn resolution living leaders and eliminated players don't get a return event (covered 208)
+    ✓ turn resolution collects income and charges upkeep that grows with empire size (killed 3)
+    ✓ turn resolution conquest mode ends on the turn limit with the highest score (killed 4)
+    ~ turn resolution classic games stop at the hard turn cap (covered 104)
+    ~ turn resolution survives garbage in the order list (covered 78)
+  saves.test.ts
+    ~ saved games: the snapshot format a save is the game as it stands, and reads back exactly (covered 6)
+    ~ saved games: the snapshot format the save made at the start of session 13 still loads, comes up to date, and plays on (covered 95)
+    ~ saved games: the snapshot format the save made at the end of session 14 (state version 5, with deals in its record) loads, comes up to date, and plays on (covered 92)
+    ~ saved games: the snapshot format a save carries its history for pnpm sim --replay (which only matches while the engine plays those turns the same way) (covered 16)
+    ~ saved games: the snapshot format a fresh game's history plays back to exactly its snapshot (covered 81)
+    ✘ saved games: the snapshot format an old 'Save this game' file, a newer save, junk and a damaged save each say why, in plain words (covered 0)
+    ✘ saved games: the snapshot format a state older than any migration we have says it's from an older version (covered 0)
+    ~ Houses chosen in the lobby (session 16) each player gets the House they chose; the rest take the first ones free, in order (covered 6)
+    ~ Houses chosen in the lobby (session 16) is public in every view, and never changes how the game plays (covered 88)
+    ~ Houses chosen in the lobby (session 16) a game saved before it keeps the colours it had: one per seat, in order (state version 7 -> 8) (covered 22)
+  specialists.test.ts
+    ~ specialists are hired with gold at your capital or a barracks, up to 2 per army (covered 92)
+    ✓ specialists fancier specialists need culture in the province (killed 4)
+    ~ specialists travel with the army by default, or stay if you list none (covered 85)
+    ~ specialists an army can't carry more than 2: extras stay behind (covered 85)
+    ~ specialists cavalry lets the army move two territories through land you hold (covered 210)
+    ✓ specialists siege breaks forts (killed 2)
+    ~ specialists engineers finish a fort on the spot; without them it takes longer (covered 85)
+    ~ specialists scouts let the army see further (covered 79)
+    ~ specialists are lost when their army is destroyed (attacking or defending), and retreat with survivors (covered 210)
+    ✓ specialists cost upkeep every turn (killed 2)
+  spies.test.ts
+    ✓ spies: hiring, upkeep and the cap a spy is hired at your capital or a barracks for 8 gold; it's its own piece, not part of an army (killed 2)
+    ✓ spies: hiring, upkeep and the cap up to 5 spies; each costs 1 gold a turn only while away (free at home), and if you can't pay, troops desert as with any upkeep (killed 12)
+    ~ spies: hiring, upkeep and the cap with fog off there's nothing to spy on: spies can't be hired (covered 84)
+    ~ spies: travel and its fog lift travels 2 territories a turn toward the province it's sent to, and lifts the fog 2 around it where nobody holds the province whole (covered 104)
+    ~ spies: travel and its fog lift other players never see your spies, and nothing about them reaches their view (covered 104)
+    ~ spies: travel and its fog lift recall: the spy is back at your capital as the next turn starts (covered 107)
+    ~ spies: spy against spy 0 defenders against 1 spies: in (covered 94)
+    ~ spies: spy against spy 1 defenders against 1 spies: blocked (covered 97)
+    ~ spies: spy against spy 2 defenders against 1 spies: killed (covered 97)
+    ~ spies: spy against spy 3 defenders against 1 spies: fooled (covered 97)
+    ~ spies: spy against spy 1 defenders against 2 spies: in (covered 97)
+    ~ spies: spy against spy 2 defenders against 2 spies: blocked (covered 97)
+    ~ spies: spy against spy 3 defenders against 2 spies: killed (covered 97)
+    ~ spies: spy against spy 2 defenders against 3 spies: in (covered 97)
+    ~ spies: spy against spy 3 defenders against 3 spies: blocked (covered 97)
+    ~ spies: spy against spy the defender is told when a spy is blocked or killed, never when one is fooled, and never whose it was (covered 97)
+    ~ spies: spy against spy an infiltration lasts turn after turn, until the defence changes; then the contest runs again (covered 107)
+    ~ spies: spy against spy only a player who holds a province whole can defend it; a province that stops being whole has no defence (covered 97)
+    ~ spies: what a fooled spy shows is close to the truth: the owner and buildings are right; troops, culture and Leaders are wrong or moved (covered 107)
+    ~ spies: what a fooled spy shows is deterministic: the same game gives the same false picture (covered 107)
+    ~ spies: what a fooled spy shows never leaks: a fooled view has exactly the shape of a real one, with nothing saying it's false (covered 107)
+    ~ spies: what a fooled spy shows what you see directly always wins: land next to yours is shown as it truly is, so the odds preview can't be fooled (covered 107)
+    ~ spies: no effect on combat, saves and determinism spies never change a battle: the same attack rolls the same with or without them (covered 233)
+    ~ spies: no effect on combat, saves and determinism a saved game with spies loads and plays on exactly as it would have (covered 97)
+    ~ spies: no effect on combat, saves and determinism a game saved before spies carries on with none (state version 5 -> 6) (covered 97)
+    ~ spies: no effect on combat, saves and determinism a knocked-out player's spies are gone (covered 208)
+    ~ spies: the fog never leaks (property) random defences, armies and spy orders: views show only your own spies, spy reports only where you don't see, fooled reports keep the true owner and nothing says they're false (covered 108)
+  spoils.test.ts
+    ~ Spoils: earning one card at the end of a turn you took land, at most one a turn; none on a turn you didn't (covered 206)
+    ~ Spoils: earning the marks come from the game's seed (the deck's own sequence): same seed, same marks; and the dice don't change (covered 206)
+    ✘ Spoils: sets and windfalls (numbers from rules.spoils) knows the sets in a hand (covered 0)
+    ~ Spoils: sets and windfalls (numbers from rules.spoils) three Swords (session 16): troops spread over your most threatened land, and gold (covered 84)
+    ✘ Spoils: sets and windfalls (numbers from rules.spoils) spreading troops: one at a time to whichever of your territories is worst off against the rival army next door (covered 0)
+    ~ Spoils: sets and windfalls (numbers from rules.spoils) three Towers: a finished fort with a small garrison on land you choose (not where there's already a building), and gold (covered 85)
+    ~ Spoils: sets and windfalls (numbers from rules.spoils) three Laurels: culture in a province you hold (up to its number of territories, never above the top level) (covered 90)
+    ~ Spoils: sets and windfalls (numbers from rules.spoils) one of each (the best set, session 16): troops over your front, a finished building of your choice on land you choose, and the most gold (covered 85)
+    ~ Spoils: sets and windfalls (numbers from rules.spoils) windfalls never grow: the tenth set gives what the first did (covered 84)
+    ~ Spoils: sets and windfalls (numbers from rules.spoils) a set you don't hold just doesn't happen (covered 84)
+    ~ Spoils: sets and windfalls (numbers from rules.spoils) turning in is an order: it plays in its own slot, in turn with everyone else's (covered 206)
+    ~ Spoils: the hand limit at the limit you must turn a set in that turn; if you don't, the game does as the turn ends (before the new card) (covered 206)
+    ~ Spoils: the hand limit the automatic choice is sensible: one of each (the best), else Swords, else a fort where you're most threatened, else Laurels at home (covered 6)
+    ~ Spoils: what others see opponents (and their bots) see how many cards you hold, never which marks (covered 17)
+    ~ Spoils: what others see the card you earn is only in your replay; a windfall shows to those who can see the land (covered 206)
+    ~ Spoils: determinism and saves the same game with the same orders ends in exactly the same place (covered 78)
+    ~ Spoils: determinism and saves a game saved before the decks carries on without them (covered 16)
+  wall-bonus.test.ts
+    ✓ walls that pay back: the stacking bonus (session 25) the multiplier for walls of 1, 2, 3, 5 and 8, capped at +40% and uncapped (killed 16)
+    ✓ walls that pay back: the stacking bonus (session 25) an older game's rules (no stacking numbers) give no bonus, so its history replays as it was played (killed 3)
+    ✓ walls that pay back: the stacking bonus (session 25) the engine counts it, and the odds preview counts exactly what the engine counts (killed 16)
+    ✓ walls that pay back: the stacking bonus (session 25) the whole wall counts, whatever the lending reach (the same connectivity as the lending) (killed 1)
+    ~ walls that pay back: the stacking bonus (session 25) Siege cuts the fort's bonus only: the wall's bonus stands (covered 311)
+    ✓ walls that pay back: the stacking bonus (session 25) losses fall as before: the defenders lose what they would have (the attacked land first, then the lenders); only the attackers lose more (killed 2)
+    ✓ walls that pay back: the stacking bonus (session 25) guaranteed always captures and impossible never does at walls of every size (capped and uncapped, any luck, Siege or not) (killed 1)
+  walls.test.ts
+    ✓ walls: when a territory is walled culture 5 and a fort make it walled at the end of the turn the last piece is finished, and not before (killed 27)
+    ~ walls: when a territory is walled a fort that finishes at the end of the turn on culture-5 land: walled that same end of turn (covered 97)
+    ✓ walls: when a territory is walled no walls with walls switched off (or in an older game's rules) (killed 5)
+    ✓ walls: joining and splitting touching walled territories of one House form one wall; land of another House, or across water, doesn't join (killed 31)
+    ✓ walls: joining and splitting the wall falls with the land: b captured splits a-b-c into a and c, and b leaves with its culture (killed 9)
+    ✓ walls: shared defenders Nate's example: three walled territories with 4 troops each, one attacked: the attacker faces 10 (killed 9)
+    ✓ walls: shared defenders losses fall on the attacked territory first (down to 1), then on the lenders in proportion (killed 17)
+    ~ walls: shared defenders shareWallLosses: the attacked land first, then in proportion, and its last troop only when everyone else is gone (covered 39)
+    ✓ walls: shared defenders with one battle a turn, each territory lends only to the first; by default (Nate), to every battle, its losses carried over (killed 1)
+    ✓ walls: shared defenders only within reach steps along the wall; half the spare troops when the wall doesn't lend all (killed 4)
+    ✓ walls: shared defenders Siege cuts the fort's bonus, not the shared defenders; walls never attack (a walled army attacks with its own) (killed 4)
+    ~ walls: what each player sees, and the odds preview anyone who sees part of a wall sees all of it and its shared garrison; nobody else sees anything of it (covered 99)
+    ✓ walls: what each player sees, and the odds preview the odds preview uses the shared garrison and matches the engine exactly (killed 5)
+    ~ walls: what each player sees, and the odds preview a remembered wall: land seen walled stays remembered walled in the fog (covered 253)
+    ~ walls: what each player sees, and the odds preview a battle at a wall shows in the replay with its lenders; a new wall shows to whoever sees it (covered 103)
+    ~ walls: determinism and saves is deterministic: the same game and orders give exactly the same turn (covered 320)
+    ~ walls: determinism and saves an older save (state version 11) loads: land with culture 5 and a fort is walled straight away (covered 28)
+
+[Survived] ArithmeticOperator
+packages/engine/src/combat.ts:55:39
+-     return Math.min(h.maxLossReduction, count(specialists, "healers") * h.lossReduction);
++     return Math.min(h.maxLossReduction, count(specialists, "healers") / h.lossReduction);
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 137 more tests!
+
+
+[Survived] OptionalChaining
+packages/engine/src/combat.ts:70:8
+-     if (!w?.on || size <= 1) return 1;
++     if (!w.on || size <= 1) return 1;
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 138 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/combat.ts:70:17
+-     if (!w?.on || size <= 1) return 1;
++     if (!w?.on || false) return 1;
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 138 more tests!
+
+
+[Survived] EqualityOperator
+packages/engine/src/combat.ts:70:17
+-     if (!w?.on || size <= 1) return 1;
++     if (!w?.on || size < 1) return 1;
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 138 more tests!
+
+
+[Survived] OptionalChaining
+packages/engine/src/combat.ts:89:64
+-     return attackerSpecialists.includes("standardBearer") ? 1 + (rules.specialists.standardBearer?.attackBonus ?? 0) : 1;
++     return attackerSpecialists.includes("standardBearer") ? 1 + (rules.specialists.standardBearer.attackBonus ?? 0) : 1;
+Tests ran:
+    the culture ladder the Standard-bearer: its army attacks 10% stronger, and two don't stack
+    the culture ladder in a real battle, and the odds preview says exactly the same
+
+
+[Survived] ArithmeticOperator
+packages/engine/src/combat.ts:95:38
+-     const leaderD = b.defenderLeader ? 1 + rules.leader.strengthBonus : 1;
++     const leaderD = b.defenderLeader ? 1 - rules.leader.strengthBonus : 1;
+Tests ran:
+    the fog lifts during the replay a player knocked out this turn watches the whole turn, as a spectator would
+    the step-by-step replay never leaks rebuilds the real board at every step from the start of the turn and the event log
+    the step-by-step replay never leaks every replay event and every vision snapshot matches the real game at that step, and only where the player could see
+  and 20 more tests!
+
+
+[Survived] ArithmeticOperator
+packages/engine/src/combat.ts:96:26
+-     const attackStrength = b.attackers * rules.troops.attack * borderMult * leaderA * bannerBonus(rules, b.attackerSpecialists);
++     const attackStrength = b.attackers / rules.troops.attack * borderMult * leaderA * bannerBonus(rules, b.attackerSpecialists);
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 137 more tests!
+
+
+[Survived] ArithmeticOperator
+packages/engine/src/combat.ts:102:20
+-       const broken = count(b.attackerSpecialists, "siege") * rules.specialists.siege.fortBreak;
++       const broken = count(b.attackerSpecialists, "siege") / rules.specialists.siege.fortBreak;
+Tests ran:
+    the step-by-step replay never leaks rebuilds the real board at every step from the start of the turn and the event log
+    the step-by-step replay never leaks every replay event and every vision snapshot matches the real game at that step, and only where the player could see
+    the odds preview keeps its promises guaranteed always captures; impossible never does (any battle, any luck)
+  and 22 more tests!
+
+
+[Survived] ArithmeticOperator
+packages/engine/src/combat.ts:105:27
+-     const defenseStrength = b.defenders * rules.troops.defense * terrainDefense(rules, b.terrain, b.attackerSpecialists) * fortMult * cultureDefense(rules, b.culture) * wallDefense(rules, b.wallSize ?? 0) * leaderD;
++     const defenseStrength = b.defenders * rules.troops.defense * terrainDefense(rules, b.terrain, b.attackerSpecialists) * fortMult * cultureDefense(rules, b.culture) * wallDefense(rules, b.wallSize ?? 0) / leaderD;
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 137 more tests!
+
+
+[Survived] ArithmeticOperator
+packages/engine/src/combat.ts:105:27
+-     const defenseStrength = b.defenders * rules.troops.defense * terrainDefense(rules, b.terrain, b.attackerSpecialists) * fortMult * cultureDefense(rules, b.culture) * wallDefense(rules, b.wallSize ?? 0) * leaderD;
++     const defenseStrength = b.defenders / rules.troops.defense * terrainDefense(rules, b.terrain, b.attackerSpecialists) * fortMult * cultureDefense(rules, b.culture) * wallDefense(rules, b.wallSize ?? 0) * leaderD;
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 137 more tests!
+
+
+[Survived] ArithmeticOperator
+packages/engine/src/combat.ts:107:16
+-     const eDef = attackStrength * rules.combat.attackKillRate * (1 - healerReduction(rules, b.defenderSpecialists));
++     const eDef = attackStrength / rules.combat.attackKillRate * (1 - healerReduction(rules, b.defenderSpecialists));
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 137 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/combat.ts:124:20
+-       captureLikely: eDef >= b.defenders && eAtk < b.attackers,
++       captureLikely: true && eAtk < b.attackers,
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 137 more tests!
+
+
+[Survived] EqualityOperator
+packages/engine/src/combat.ts:124:20
+-       captureLikely: eDef >= b.defenders && eAtk < b.attackers,
++       captureLikely: eDef > b.defenders && eAtk < b.attackers,
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 137 more tests!
+
+
+[Survived] EqualityOperator
+packages/engine/src/combat.ts:124:43
+-       captureLikely: eDef >= b.defenders && eAtk < b.attackers,
++       captureLikely: eDef >= b.defenders && eAtk <= b.attackers,
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 120 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/combat.ts:125:24
+-       captureImpossible: defenderLossRange[1] < b.defenders || attackerLossRange[0] >= b.attackers,
++       captureImpossible: false,
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 137 more tests!
+
+
+[Survived] LogicalOperator
+packages/engine/src/combat.ts:125:24
+-       captureImpossible: defenderLossRange[1] < b.defenders || attackerLossRange[0] >= b.attackers,
++       captureImpossible: defenderLossRange[1] < b.defenders && attackerLossRange[0] >= b.attackers,
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 137 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/combat.ts:125:24
+-       captureImpossible: defenderLossRange[1] < b.defenders || attackerLossRange[0] >= b.attackers,
++       captureImpossible: false || attackerLossRange[0] >= b.attackers,
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 137 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/combat.ts:125:62
+-       captureImpossible: defenderLossRange[1] < b.defenders || attackerLossRange[0] >= b.attackers,
++       captureImpossible: defenderLossRange[1] < b.defenders || false,
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 120 more tests!
+
+
+[Survived] EqualityOperator
+packages/engine/src/combat.ts:125:62
+-       captureImpossible: defenderLossRange[1] < b.defenders || attackerLossRange[0] >= b.attackers,
++       captureImpossible: defenderLossRange[1] < b.defenders || attackerLossRange[0] > b.attackers,
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 120 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/combat.ts:126:18
+-       fortCounted: fortMult > 1,
++       fortCounted: false,
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 137 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/combat.ts:138:7
+-     if (luck <= 0) return Math.min(cap, Math.round(expected));
++     if (true) return Math.min(cap, Math.round(expected));
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 132 more tests!
+
+
+[Survived] EqualityOperator
+packages/engine/src/combat.ts:142:22
+-     const n = whole + (rng.next() < raw - whole ? 1 : 0);
++     const n = whole + (rng.next() >= raw - whole ? 1 : 0);
+Tests ran:
+    the step-by-step replay never leaks rebuilds the real board at every step from the start of the turn and the event log
+    the step-by-step replay never leaks every replay event and every vision snapshot matches the real game at that step, and only where the player could see
+    the step-by-step replay never leaks works out vision from the event log without being told anything else (same result twice)
+  and 27 more tests!
+
+
+[Survived] EqualityOperator
+packages/engine/src/combat.ts:142:22
+-     const n = whole + (rng.next() < raw - whole ? 1 : 0);
++     const n = whole + (rng.next() <= raw - whole ? 1 : 0);
+Tests ran:
+    the step-by-step replay never leaks rebuilds the real board at every step from the start of the turn and the event log
+    the step-by-step replay never leaks every replay event and every vision snapshot matches the real game at that step, and only where the player could see
+    the step-by-step replay never leaks works out vision from the event log without being told anything else (same result twice)
+  and 27 more tests!
+
+
+[NoCoverage] ArrayDeclaration
+packages/engine/src/economy.ts:56:52
+-     for (const m of idx.provinceMembers.get(prov) ?? []) {
++     for (const m of idx.provinceMembers.get(prov) ?? ["Stryker was here"]) {
+
+[NoCoverage] ArrayDeclaration
+packages/engine/src/economy.ts:67:60
+-     const members = prov ? (idx.provinceMembers.get(prov) ?? []) : [];
++     const members = prov ? (idx.provinceMembers.get(prov) ?? ["Stryker was here"]) : [];
+
+[NoCoverage] ArrayDeclaration
+packages/engine/src/economy.ts:67:66
+-     const members = prov ? (idx.provinceMembers.get(prov) ?? []) : [];
++     const members = prov ? (idx.provinceMembers.get(prov) ?? []) : ["Stryker was here"];
+
+[NoCoverage] ArrayDeclaration
+packages/engine/src/economy.ts:103:36
+-     for (const spy of state.spies ?? []) if (spy.owner === player) specialistUpkeep += spyUpkeep(rules, state, spy);
++     for (const spy of state.spies ?? ["Stryker was here"]) if (spy.owner === player) specialistUpkeep += spyUpkeep(rules, state, spy);
+
+[NoCoverage] ArrayDeclaration
+packages/engine/src/economy.ts:108:57
+-       const members = idx.provinceMembers.get(prov.id) ?? [];
++       const members = idx.provinceMembers.get(prov.id) ?? ["Stryker was here"];
+
+[NoCoverage] ArrayDeclaration
+packages/engine/src/economy.ts:135:57
+-       const members = idx.provinceMembers.get(prov.id) ?? [];
++       const members = idx.provinceMembers.get(prov.id) ?? ["Stryker was here"];
+
+[NoCoverage] ArrayDeclaration
+packages/engine/src/economy.ts:140:39
+-     const gold = p.gold + (p.leaders ?? []).reduce((a, l) => a + l.purse, 0);
++     const gold = p.gold + (p.leaders ?? ["Stryker was here"]).reduce((a, l) => a + l.purse, 0);
+
+[Survived] OptionalChaining
+packages/engine/src/economy.ts:30:33
+-     return spy.target === null && s.territories[spy.at]?.owner === spy.owner ? rules.spies.upkeepAtHome : rules.spies.upkeep;
++     return spy.target === null && s.territories[spy.at].owner === spy.owner ? rules.spies.upkeepAtHome : rules.spies.upkeep;
+Tests ran:
+    the step-by-step replay never leaks rebuilds the real board at every step from the start of the turn and the event log
+    the step-by-step replay never leaks every replay event and every vision snapshot matches the real game at that step, and only where the player could see
+    the step-by-step replay never leaks works out vision from the event log without being told anything else (same result twice)
+  and 29 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/economy.ts:38:7
+-     if (level >= rules.culture.max) return null;
++     if (false) return null;
+Tests ran:
+    engine properties survives random orders and keeps every invariant
+    engine properties is deterministic: same seed and orders give byte-identical results
+    A1 (QA round 1). hostile orders of every kind, on every official map embervale: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype
+  and 17 more tests!
+
+
+[Survived] EqualityOperator
+packages/engine/src/economy.ts:38:7
+-     if (level >= rules.culture.max) return null;
++     if (level > rules.culture.max) return null;
+Tests ran:
+    engine properties survives random orders and keeps every invariant
+    engine properties is deterministic: same seed and orders give byte-identical results
+    A1 (QA round 1). hostile orders of every kind, on every official map embervale: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype
+  and 17 more tests!
+
+
+[Survived] OptionalChaining
+packages/engine/src/economy.ts:53:16
+-     const prov = idx.byId.get(territory)?.province;
++     const prov = idx.byId.get(territory).province;
+Tests ran:
+    the step-by-step replay never leaks rebuilds the real board at every step from the start of the turn and the event log
+    the step-by-step replay never leaks every replay event and every vision snapshot matches the real game at that step, and only where the player could see
+    engine properties survives random orders and keeps every invariant
+  and 5 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/economy.ts:54:7
+-     if (!prov) return 0;
++     if (false) return 0;
+Tests ran:
+    the step-by-step replay never leaks rebuilds the real board at every step from the start of the turn and the event log
+    the step-by-step replay never leaks every replay event and every vision snapshot matches the real game at that step, and only where the player could see
+    engine properties survives random orders and keeps every invariant
+  and 5 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/economy.ts:58:9
+-       if (t.owner === player) sum += t.culture;
++       if (true) sum += t.culture;
+Tests ran:
+    the step-by-step replay never leaks rebuilds the real board at every step from the start of the turn and the event log
+    the step-by-step replay never leaks every replay event and every vision snapshot matches the real game at that step, and only where the player could see
+    engine properties survives random orders and keeps every invariant
+  and 5 more tests!
+
+
+[Survived] OptionalChaining
+packages/engine/src/economy.ts:66:16
+-     const prov = idx.byId.get(territory)?.province;
++     const prov = idx.byId.get(territory).province;
+Tests ran:
+    engine properties survives random orders and keeps every invariant
+    A1 (QA round 1). hostile orders of every kind, on every official map embervale: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype
+    A1 (QA round 1). hostile orders of every kind, on every official map shattered-isles, with one of the Fallen: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype
+  and 5 more tests!
+
+
+[Survived] EqualityOperator
+packages/engine/src/economy.ts:68:10
+-     return members.length > 0 && members.every((m) => state.territories[m]?.owner === player);
++     return members.length >= 0 && members.every((m) => state.territories[m]?.owner === player);
+Tests ran:
+    engine properties survives random orders and keeps every invariant
+    A1 (QA round 1). hostile orders of every kind, on every official map embervale: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype
+    A1 (QA round 1). hostile orders of every kind, on every official map shattered-isles, with one of the Fallen: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype
+  and 5 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/economy.ts:68:10
+-     return members.length > 0 && members.every((m) => state.territories[m]?.owner === player);
++     return true && members.every((m) => state.territories[m]?.owner === player);
+Tests ran:
+    engine properties survives random orders and keeps every invariant
+    A1 (QA round 1). hostile orders of every kind, on every official map embervale: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype
+    A1 (QA round 1). hostile orders of every kind, on every official map shattered-isles, with one of the Fallen: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype
+  and 5 more tests!
+
+
+[Survived] OptionalChaining
+packages/engine/src/economy.ts:68:53
+-     return members.length > 0 && members.every((m) => state.territories[m]?.owner === player);
++     return members.length > 0 && members.every((m) => state.territories[m].owner === player);
+Tests ran:
+    engine properties survives random orders and keeps every invariant
+    A1 (QA round 1). hostile orders of every kind, on every official map embervale: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype
+    A1 (QA round 1). hostile orders of every kind, on every official map shattered-isles, with one of the Fallen: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype
+  and 5 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/economy.ts:77:7
+-     if (!t || t.owner !== player) return false;
++     if (false) return false;
+Tests ran:
+    the step-by-step replay never leaks rebuilds the real board at every step from the start of the turn and the event log
+    the step-by-step replay never leaks every replay event and every vision snapshot matches the real game at that step, and only where the player could see
+    the step-by-step replay never leaks works out vision from the event log without being told anything else (same result twice)
+  and 30 more tests!
+
+
+[Survived] LogicalOperator
+packages/engine/src/economy.ts:77:7
+-     if (!t || t.owner !== player) return false;
++     if (!t && t.owner !== player) return false;
+Tests ran:
+    the step-by-step replay never leaks rebuilds the real board at every step from the start of the turn and the event log
+    the step-by-step replay never leaks every replay event and every vision snapshot matches the real game at that step, and only where the player could see
+    the step-by-step replay never leaks works out vision from the event log without being told anything else (same result twice)
+  and 30 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/economy.ts:77:13
+-     if (!t || t.owner !== player) return false;
++     if (!t || false) return false;
+Tests ran:
+    the step-by-step replay never leaks rebuilds the real board at every step from the start of the turn and the event log
+    the step-by-step replay never leaks every replay event and every vision snapshot matches the real game at that step, and only where the player could see
+    the step-by-step replay never leaks works out vision from the event log without being told anything else (same result twice)
+  and 30 more tests!
+
+
+[Survived] OptionalChaining
+packages/engine/src/economy.ts:79:24
+-     return territory === p?.capital || t.building === "barracks" || holdsWholeProvince(ctx, state, player, territory);
++     return territory === p.capital || t.building === "barracks" || holdsWholeProvince(ctx, state, player, territory);
+Tests ran:
+    the step-by-step replay never leaks rebuilds the real board at every step from the start of the turn and the event log
+    the step-by-step replay never leaks every replay event and every vision snapshot matches the real game at that step, and only where the player could see
+    the step-by-step replay never leaks works out vision from the event log without being told anything else (same result twice)
+  and 30 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/economy.ts:84:10
+-     return need <= 0 || provinceCulture(ctx, state, player, territory) >= need;
++     return false || provinceCulture(ctx, state, player, territory) >= need;
+Tests ran:
+    the step-by-step replay never leaks rebuilds the real board at every step from the start of the turn and the event log
+    the step-by-step replay never leaks every replay event and every vision snapshot matches the real game at that step, and only where the player could see
+    the step-by-step replay never leaks works out vision from the event log without being told anything else (same result twice)
+  and 11 more tests!
+
+
+[Survived] EqualityOperator
+packages/engine/src/economy.ts:84:10
+-     return need <= 0 || provinceCulture(ctx, state, player, territory) >= need;
++     return need < 0 || provinceCulture(ctx, state, player, territory) >= need;
+Tests ran:
+    the step-by-step replay never leaks rebuilds the real board at every step from the start of the turn and the event log
+    the step-by-step replay never leaks every replay event and every vision snapshot matches the real game at that step, and only where the player could see
+    the step-by-step replay never leaks works out vision from the event log without being told anything else (same result twice)
+  and 11 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/economy.ts:103:44
+-     for (const spy of state.spies ?? []) if (spy.owner === player) specialistUpkeep += spyUpkeep(rules, state, spy);
++     for (const spy of state.spies ?? []) if (true) specialistUpkeep += spyUpkeep(rules, state, spy);
+Tests ran:
+    the step-by-step replay never leaks rebuilds the real board at every step from the start of the turn and the event log
+    the step-by-step replay never leaks every replay event and every vision snapshot matches the real game at that step, and only where the player could see
+    the step-by-step replay never leaks works out vision from the event log without being told anything else (same result twice)
+  and 32 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/economy.ts:104:39
+-     const p = state.players.find((x) => x.id === player)!;
++     const p = state.players.find((x) => true)!;
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 303 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/economy.ts:105:19
+-     const capital = state.territories[p.capital]?.owner === player ? rules.economy.capitalIncome : 0;
++     const capital = true ? rules.economy.capitalIncome : 0;
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 303 more tests!
+
+
+[Survived] OptionalChaining
+packages/engine/src/economy.ts:105:19
+-     const capital = state.territories[p.capital]?.owner === player ? rules.economy.capitalIncome : 0;
++     const capital = state.territories[p.capital].owner === player ? rules.economy.capitalIncome : 0;
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 303 more tests!
+
+
+[Survived] MethodExpression
+packages/engine/src/economy.ts:109:29
+-       if (!members.length || !members.every((m) => state.territories[m]!.owner === player)) continue;
++       if (!members.length || !members.some(m => state.territories[m]!.owner === player)) continue;
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 303 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/economy.ts:132:33
+-     for (const id of idx.ids) if (state.territories[id]!.owner === player) owned++;
++     for (const id of idx.ids) if (true) owned++;
+Tests ran:
+    the fog lifts during the replay a player knocked out this turn watches the whole turn, as a spectator would
+    spies: no effect on combat, saves and determinism a knocked-out player's spies are gone
+    budgets and purses purses count as your gold in the score
+  and 9 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/economy.ts:132:33
+-     for (const id of idx.ids) if (state.territories[id]!.owner === player) owned++;
++     for (const id of idx.ids) if (false) owned++;
+Tests ran:
+    the fog lifts during the replay a player knocked out this turn watches the whole turn, as a spectator would
+    spies: no effect on combat, saves and determinism a knocked-out player's spies are gone
+    budgets and purses purses count as your gold in the score
+  and 9 more tests!
+
+
+[Survived] EqualityOperator
+packages/engine/src/economy.ts:132:33
+-     for (const id of idx.ids) if (state.territories[id]!.owner === player) owned++;
++     for (const id of idx.ids) if (state.territories[id]!.owner !== player) owned++;
+Tests ran:
+    the fog lifts during the replay a player knocked out this turn watches the whole turn, as a spectator would
+    spies: no effect on combat, saves and determinism a knocked-out player's spies are gone
+    budgets and purses purses count as your gold in the score
+  and 9 more tests!
+
+
+[Survived] UpdateOperator
+packages/engine/src/economy.ts:132:74
+-     for (const id of idx.ids) if (state.territories[id]!.owner === player) owned++;
++     for (const id of idx.ids) if (state.territories[id]!.owner === player) owned--;
+Tests ran:
+    the fog lifts during the replay a player knocked out this turn watches the whole turn, as a spectator would
+    spies: no effect on combat, saves and determinism a knocked-out player's spies are gone
+    budgets and purses purses count as your gold in the score
+  and 9 more tests!
+
+
+[Survived] BlockStatement
+packages/engine/src/economy.ts:134:41
+-     for (const prov of ctx.map.provinces) {
+-       const members = idx.provinceMembers.get(prov.id) ?? [];
+-       if (members.every((m) => state.territories[m]!.owner === player)) provinces++;
+-     }
++     for (const prov of ctx.map.provinces) {}
+Tests ran:
+    the fog lifts during the replay a player knocked out this turn watches the whole turn, as a spectator would
+    spies: no effect on combat, saves and determinism a knocked-out player's spies are gone
+    budgets and purses purses count as your gold in the score
+  and 9 more tests!
+
+
+[Survived] LogicalOperator
+packages/engine/src/economy.ts:135:21
+-       const members = idx.provinceMembers.get(prov.id) ?? [];
++       const members = idx.provinceMembers.get(prov.id) && [];
+Tests ran:
+    the fog lifts during the replay a player knocked out this turn watches the whole turn, as a spectator would
+    spies: no effect on combat, saves and determinism a knocked-out player's spies are gone
+    budgets and purses purses count as your gold in the score
+  and 9 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/economy.ts:136:9
+-       if (members.every((m) => state.territories[m]!.owner === player)) provinces++;
++       if (true) provinces++;
+Tests ran:
+    the fog lifts during the replay a player knocked out this turn watches the whole turn, as a spectator would
+    spies: no effect on combat, saves and determinism a knocked-out player's spies are gone
+    budgets and purses purses count as your gold in the score
+  and 9 more tests!
+
+
+[Survived] MethodExpression
+packages/engine/src/economy.ts:136:9
+-       if (members.every((m) => state.territories[m]!.owner === player)) provinces++;
++       if (members.some(m => state.territories[m]!.owner === player)) provinces++;
+Tests ran:
+    the fog lifts during the replay a player knocked out this turn watches the whole turn, as a spectator would
+    spies: no effect on combat, saves and determinism a knocked-out player's spies are gone
+    budgets and purses purses count as your gold in the score
+  and 9 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/economy.ts:136:9
+-       if (members.every((m) => state.territories[m]!.owner === player)) provinces++;
++       if (false) provinces++;
+Tests ran:
+    the fog lifts during the replay a player knocked out this turn watches the whole turn, as a spectator would
+    spies: no effect on combat, saves and determinism a knocked-out player's spies are gone
+    budgets and purses purses count as your gold in the score
+  and 9 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/economy.ts:136:30
+-       if (members.every((m) => state.territories[m]!.owner === player)) provinces++;
++       if (members.every((m) => true)) provinces++;
+Tests ran:
+    the fog lifts during the replay a player knocked out this turn watches the whole turn, as a spectator would
+    spies: no effect on combat, saves and determinism a knocked-out player's spies are gone
+    budgets and purses purses count as your gold in the score
+  and 9 more tests!
+
+
+[Survived] ArrowFunction
+packages/engine/src/economy.ts:136:23
+-       if (members.every((m) => state.territories[m]!.owner === player)) provinces++;
++       if (members.every(() => undefined)) provinces++;
+Tests ran:
+    the fog lifts during the replay a player knocked out this turn watches the whole turn, as a spectator would
+    spies: no effect on combat, saves and determinism a knocked-out player's spies are gone
+    budgets and purses purses count as your gold in the score
+  and 9 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/economy.ts:136:30
+-       if (members.every((m) => state.territories[m]!.owner === player)) provinces++;
++       if (members.every((m) => false)) provinces++;
+Tests ran:
+    the fog lifts during the replay a player knocked out this turn watches the whole turn, as a spectator would
+    spies: no effect on combat, saves and determinism a knocked-out player's spies are gone
+    budgets and purses purses count as your gold in the score
+  and 9 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/economy.ts:139:39
+-     const p = state.players.find((x) => x.id === player)!;
++     const p = state.players.find((x) => true)!;
+Tests ran:
+    the fog lifts during the replay a player knocked out this turn watches the whole turn, as a spectator would
+    spies: no effect on combat, saves and determinism a knocked-out player's spies are gone
+    budgets and purses purses count as your gold in the score
+  and 9 more tests!
+
+
+[Survived] ArithmeticOperator
+packages/engine/src/economy.ts:141:18
+-     return owned + provinces * 3 + Math.floor(gold / 10);
++     return owned + provinces / 3 + Math.floor(gold / 10);
+Tests ran:
+    the fog lifts during the replay a player knocked out this turn watches the whole turn, as a spectator would
+    spies: no effect on combat, saves and determinism a knocked-out player's spies are gone
+    budgets and purses purses count as your gold in the score
+  and 9 more tests!
+
+
+[NoCoverage] ArrayDeclaration
+packages/engine/src/walls.ts:54:47
+-       for (const n of idx.neighbors.get(cur) ?? []) {
++       for (const n of idx.neighbors.get(cur) ?? ["Stryker was here"]) {
+
+[NoCoverage] ArrayDeclaration
+packages/engine/src/walls.ts:67:37
+-     if (!wallRules(ctx.rules)) return [];
++     if (!wallRules(ctx.rules)) return ["Stryker was here"];
+
+[NoCoverage] ArrayDeclaration
+packages/engine/src/walls.ts:93:18
+-     if (!w) return [];
++     if (!w) return ["Stryker was here"];
+
+[NoCoverage] BlockStatement
+packages/engine/src/walls.ts:109:120
+-   export function wallDefenders(ctx: GameContext, board: Board, t: TerritoryId, used?: ReadonlySet<TerritoryId>): number {
+-     return (board[t]?.troops ?? 0) + wallLenders(ctx, board, t, used).reduce((a, l) => a + l.troops, 0);
+-   }
++   export function wallDefenders(ctx: GameContext, board: Board, t: TerritoryId, used?: ReadonlySet<TerritoryId>): number {}
+
+[NoCoverage] ArithmeticOperator
+packages/engine/src/walls.ts:110:10
+-     return (board[t]?.troops ?? 0) + wallLenders(ctx, board, t, used).reduce((a, l) => a + l.troops, 0);
++     return (board[t]?.troops ?? 0) - wallLenders(ctx, board, t, used).reduce((a, l) => a + l.troops, 0);
+
+[NoCoverage] LogicalOperator
+packages/engine/src/walls.ts:110:11
+-     return (board[t]?.troops ?? 0) + wallLenders(ctx, board, t, used).reduce((a, l) => a + l.troops, 0);
++     return (board[t]?.troops && 0) + wallLenders(ctx, board, t, used).reduce((a, l) => a + l.troops, 0);
+
+[NoCoverage] OptionalChaining
+packages/engine/src/walls.ts:110:11
+-     return (board[t]?.troops ?? 0) + wallLenders(ctx, board, t, used).reduce((a, l) => a + l.troops, 0);
++     return (board[t].troops ?? 0) + wallLenders(ctx, board, t, used).reduce((a, l) => a + l.troops, 0);
+
+[NoCoverage] ArrowFunction
+packages/engine/src/walls.ts:110:76
+-     return (board[t]?.troops ?? 0) + wallLenders(ctx, board, t, used).reduce((a, l) => a + l.troops, 0);
++     return (board[t]?.troops ?? 0) + wallLenders(ctx, board, t, used).reduce(() => undefined, 0);
+
+[NoCoverage] ArithmeticOperator
+packages/engine/src/walls.ts:110:86
+-     return (board[t]?.troops ?? 0) + wallLenders(ctx, board, t, used).reduce((a, l) => a + l.troops, 0);
++     return (board[t]?.troops ?? 0) + wallLenders(ctx, board, t, used).reduce((a, l) => a - l.troops, 0);
+
+[Survived] ConditionalExpression
+packages/engine/src/walls.ts:32:17
+-     return !!w && t.owner !== null && t.culture >= w.culture && (!w.needsFort || t.building === "fort");
++     return !!w && true && t.culture >= w.culture && (!w.needsFort || t.building === "fort");
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 299 more tests!
+
+
+[Survived] LogicalOperator
+packages/engine/src/walls.ts:36:73
+-   export const isWalled = (rules: Rules, t: Land | undefined): boolean => !!t?.walled && qualifiesForWall(rules, t);
++   export const isWalled = (rules: Rules, t: Land | undefined): boolean => !!t?.walled || qualifiesForWall(rules, t);
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 329 more tests!
+
+
+[Survived] OptionalChaining
+packages/engine/src/walls.ts:36:75
+-   export const isWalled = (rules: Rules, t: Land | undefined): boolean => !!t?.walled && qualifiesForWall(rules, t);
++   export const isWalled = (rules: Rules, t: Land | undefined): boolean => !!t.walled && qualifiesForWall(rules, t);
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 329 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/walls.ts:48:7
+-     if (!isWalled(ctx.rules, start)) return out;
++     if (false) return out;
+Tests ran:
+    the odds preview keeps its promises guaranteed always captures and impossible never does at a wall too (session 20b: the preview sees the shared garrison)
+    walls that pay back: the stacking bonus (session 25) an older game's rules (no stacking numbers) give no bonus, so its history replays as it was played
+    walls that pay back: the stacking bonus (session 25) the engine counts it, and the odds preview counts exactly what the engine counts
+  and 15 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/walls.ts:67:7
+-     if (!wallRules(ctx.rules)) return [];
++     if (false) return [];
+Tests ran:
+    engine properties survives random orders and keeps every invariant
+    A1 (QA round 1). hostile orders of every kind, on every official map embervale: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype
+    A1 (QA round 1). hostile orders of every kind, on every official map embervale, with one of the Fallen: 12 turns of hostile orders keep every invariant, never throw, never touch Object.prototype
+  and 79 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/walls.ts:93:7
+-     if (!w) return [];
++     if (false) return [];
+Tests ran:
+    the odds preview keeps its promises guaranteed always captures and impossible never does at a wall too (session 20b: the preview sees the shared garrison)
+    walls that pay back: the stacking bonus (session 25) an older game's rules (no stacking numbers) give no bonus, so its history replays as it was played
+    walls that pay back: the stacking bonus (session 25) the engine counts it, and the odds preview counts exactly what the engine counts
+  and 13 more tests!
+
+
+[Survived] ArrowFunction
+packages/engine/src/walls.ts:98:14
+-     steps.sort((a, b) => a[1] - b[1]);
++     steps.sort(() => undefined);
+Tests ran:
+    the odds preview keeps its promises guaranteed always captures and impossible never does at a wall too (session 20b: the preview sees the shared garrison)
+    walls that pay back: the stacking bonus (session 25) an older game's rules (no stacking numbers) give no bonus, so its history replays as it was played
+    walls that pay back: the stacking bonus (session 25) the engine counts it, and the odds preview counts exactly what the engine counts
+  and 13 more tests!
+
+
+[Survived] MethodExpression
+packages/engine/src/walls.ts:98:3
+-     steps.sort((a, b) => a[1] - b[1]);
++     steps;
+Tests ran:
+    the odds preview keeps its promises guaranteed always captures and impossible never does at a wall too (session 20b: the preview sees the shared garrison)
+    walls that pay back: the stacking bonus (session 25) an older game's rules (no stacking numbers) give no bonus, so its history replays as it was played
+    walls that pay back: the stacking bonus (session 25) the engine counts it, and the odds preview counts exactly what the engine counts
+  and 13 more tests!
+
+
+[Survived] ArithmeticOperator
+packages/engine/src/walls.ts:98:24
+-     steps.sort((a, b) => a[1] - b[1]);
++     steps.sort((a, b) => a[1] + b[1]);
+Tests ran:
+    walls that pay back: the stacking bonus (session 25) an older game's rules (no stacking numbers) give no bonus, so its history replays as it was played
+    walls that pay back: the stacking bonus (session 25) the engine counts it, and the odds preview counts exactly what the engine counts
+    walls that pay back: the stacking bonus (session 25) the whole wall counts, whatever the lending reach (the same connectivity as the lending)
+  and 12 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/walls.ts:103:9
+-       if (troops > 0) out.push({ territory: x, troops });
++       if (true) out.push({ territory: x, troops });
+Tests ran:
+    the odds preview keeps its promises guaranteed always captures and impossible never does at a wall too (session 20b: the preview sees the shared garrison)
+    walls that pay back: the stacking bonus (session 25) an older game's rules (no stacking numbers) give no bonus, so its history replays as it was played
+    walls that pay back: the stacking bonus (session 25) the engine counts it, and the odds preview counts exactly what the engine counts
+  and 13 more tests!
+
+
+[Survived] EqualityOperator
+packages/engine/src/walls.ts:103:9
+-       if (troops > 0) out.push({ territory: x, troops });
++       if (troops >= 0) out.push({ territory: x, troops });
+Tests ran:
+    the odds preview keeps its promises guaranteed always captures and impossible never does at a wall too (session 20b: the preview sees the shared garrison)
+    walls that pay back: the stacking bonus (session 25) an older game's rules (no stacking numbers) give no bonus, so its history replays as it was played
+    walls that pay back: the stacking bonus (session 25) the engine counts it, and the odds preview counts exactly what the engine counts
+  and 13 more tests!
+
+
+[Survived] ArithmeticOperator
+packages/engine/src/walls.ts:126:49
+-     const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac - a.frac || a.i - b.i);
++     const order = exact.map((x, i) => ({ i, frac: x + Math.floor(x) })).sort((a, b) => b.frac - a.frac || a.i - b.i);
+Tests ran:
+    the odds preview keeps its promises guaranteed always captures and impossible never does at a wall too (session 20b: the preview sees the shared garrison)
+    walls that pay back: the stacking bonus (session 25) an older game's rules (no stacking numbers) give no bonus, so its history replays as it was played
+    walls that pay back: the stacking bonus (session 25) the engine counts it, and the odds preview counts exactly what the engine counts
+  and 13 more tests!
+
+
+[Survived] MethodExpression
+packages/engine/src/walls.ts:126:17
+-     const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac - a.frac || a.i - b.i);
++     const order = exact.map((x, i) => ({
++     i,
++     frac: x - Math.floor(x)
++   }));
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 130 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/walls.ts:126:86
+-     const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac - a.frac || a.i - b.i);
++     const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => true);
+Tests ran:
+    walls that pay back: the stacking bonus (session 25) an older game's rules (no stacking numbers) give no bonus, so its history replays as it was played
+    walls that pay back: the stacking bonus (session 25) the engine counts it, and the odds preview counts exactly what the engine counts
+    walls that pay back: the stacking bonus (session 25) Siege cuts the fort's bonus only: the wall's bonus stands
+  and 11 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/walls.ts:126:86
+-     const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac - a.frac || a.i - b.i);
++     const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => false);
+Tests ran:
+    walls that pay back: the stacking bonus (session 25) an older game's rules (no stacking numbers) give no bonus, so its history replays as it was played
+    walls that pay back: the stacking bonus (session 25) the engine counts it, and the odds preview counts exactly what the engine counts
+    walls that pay back: the stacking bonus (session 25) Siege cuts the fort's bonus only: the wall's bonus stands
+  and 11 more tests!
+
+
+[Survived] LogicalOperator
+packages/engine/src/walls.ts:126:86
+-     const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac - a.frac || a.i - b.i);
++     const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac - a.frac && a.i - b.i);
+Tests ran:
+    walls that pay back: the stacking bonus (session 25) an older game's rules (no stacking numbers) give no bonus, so its history replays as it was played
+    walls that pay back: the stacking bonus (session 25) the engine counts it, and the odds preview counts exactly what the engine counts
+    walls that pay back: the stacking bonus (session 25) Siege cuts the fort's bonus only: the wall's bonus stands
+  and 11 more tests!
+
+
+[Survived] ArithmeticOperator
+packages/engine/src/walls.ts:126:86
+-     const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac - a.frac || a.i - b.i);
++     const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac + a.frac || a.i - b.i);
+Tests ran:
+    walls that pay back: the stacking bonus (session 25) an older game's rules (no stacking numbers) give no bonus, so its history replays as it was played
+    walls that pay back: the stacking bonus (session 25) the engine counts it, and the odds preview counts exactly what the engine counts
+    walls that pay back: the stacking bonus (session 25) Siege cuts the fort's bonus only: the wall's bonus stands
+  and 11 more tests!
+
+
+[Survived] ArithmeticOperator
+packages/engine/src/walls.ts:126:105
+-     const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac - a.frac || a.i - b.i);
++     const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac - a.frac || a.i + b.i);
+Tests ran:
+    walls that pay back: the stacking bonus (session 25) an older game's rules (no stacking numbers) give no bonus, so its history replays as it was played
+    walls that pay back: the stacking bonus (session 25) the engine counts it, and the odds preview counts exactly what the engine counts
+    walls that pay back: the stacking bonus (session 25) Siege cuts the fort's bonus only: the wall's bonus stands
+  and 11 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/walls.ts:129:9
+-       if (out[i]! < lent[i]!.troops) (out[i]!++, left--);
++       if (true) (out[i]!++, left--);
+Tests ran:
+    walls that pay back: the stacking bonus (session 25) guaranteed always captures and impossible never does at walls of every size (capped and uncapped, any luck, Siege or not)
+    walls: shared defenders losses fall on the attacked territory first (down to 1), then on the lenders in proportion
+    walls: shared defenders shareWallLosses: the attacked land first, then in proportion, and its last troop only when everyone else is gone
+  and 3 more tests!
+
+
+[Survived] ArrowFunction
+packages/engine/src/walls.ts:126:76
+-     const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac - a.frac || a.i - b.i);
++     const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort(() => undefined);
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 130 more tests!
+
+
+[Survived] EqualityOperator
+packages/engine/src/walls.ts:129:9
+-       if (out[i]! < lent[i]!.troops) (out[i]!++, left--);
++       if (out[i]! <= lent[i]!.troops) (out[i]!++, left--);
+Tests ran:
+    walls that pay back: the stacking bonus (session 25) guaranteed always captures and impossible never does at walls of every size (capped and uncapped, any luck, Siege or not)
+    walls: shared defenders losses fall on the attacked territory first (down to 1), then on the lenders in proportion
+    walls: shared defenders shareWallLosses: the attacked land first, then in proportion, and its last troop only when everyone else is gone
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+packages/engine/src/walls.ts:148:16
+-       } else if (!ok && t.walled) delete t.walled;
++       } else if (false) delete t.walled;
+Tests ran:
+    the fog lifts during the replay a 3-hop chain into the fog reveals the land step by step, in order
+    the fog lifts during the replay a rival's battle on land you only saw part-way through the turn shows in full
+    the fog lifts during the replay a rival's action on land that only came into view later in the turn does not show in full
+  and 293 more tests!
+
+
+Ran 24.66 tests per mutant on average.
+------------|------------------|----------|-----------|------------|----------|----------|
+            | % Mutation score |          |           |            |          |          |
+File        |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+------------|--------|---------|----------|-----------|------------|----------|----------|
+All files   |  80.41 |   83.12 |      391 |         3 |         80 |       16 |        0 |
+ combat.ts  |  84.46 |   84.46 |      125 |         0 |         23 |        0 |        0 |
+ economy.ts |  75.29 |   78.53 |      128 |         0 |         35 |        7 |        0 |
+ walls.ts   |  81.98 |   86.50 |      138 |         3 |         22 |        9 |        0 |
+------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m11:08:58 (21303) INFO JsonReporter[39m Your report can be found at: file:///home/claude/conquerra/qa/round-2/out/stryker/mutation.json
+[32m11:08:58 (21303) INFO MutationTestExecutor[39m Done in 58 minutes 9 seconds.

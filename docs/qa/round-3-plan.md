@@ -20,8 +20,9 @@ in, on a real network, for a whole evening, after a deploy, and is the game fair
 - The three standard-fog checks at the tip against the pinned numbers (or QA-2d's re-pin, with its reason).
 
 ## Part 1: test the tests, the rest of the engine
-- Stryker on `diplomacy.ts`, `resolve.ts`, `leaders.ts`, `spoils.ts` and `fate.ts` (round 2 did `combat`, `economy`,
-  `walls`, `clean`), one file a run so it fits 2 cores; the score before and after QA-2c's tests on round 2's four.
+- Stryker on `clean.ts`, `diplomacy.ts`, `resolve.ts`, `leaders.ts`, `spoils.ts` and `fate.ts` (round 2 did `combat`,
+  `economy` and `walls`: 80.4%), one file a run so it fits 2 cores (about 5 changes a minute here); the score of round
+  2's three after QA-2c's tests.
 - The fuzzer extended to people's diplomacy through the room (offers, answers, counters, withdrawals sent as messages,
   not orders) and to the Leaders panel's planning request (`planGenerals` with odd purses and commands).
 

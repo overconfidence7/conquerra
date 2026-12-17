@@ -248,7 +248,19 @@ and `docs-vs-code.ts` moved into the main suite so the doc can't drift again.
   games (`out/uncovered-union.txt`). Most are text or defaults; the game rules among them are listed under Part 1
   below (a wall lost when its land stops qualifying, an offer's checks, where a retreat goes, a House knocked out, the
   end ranking's tie-breaks, a Steward over the limit, the Mixed Spoils set).
-- **Mutation testing** (Stryker on `combat.ts`, `economy.ts`, `walls.ts`): STRYKER-SUMMARY
+- **Mutation testing** (Stryker on `combat.ts`, `economy.ts`, `walls.ts`; 490 changes to the code, each run against
+  the engine's tests): **80.4%** caught, **80 not noticed** by any test, 16 in code no test runs
+  (`out/stryker/mutation.json`, the list in `out/stryker-survivors.txt`). The ones that matter:
+  - **The score that decides a capped game** (`economy.ts:128-142`, `scoreFor`, also Conquest mode and, after QA-2a,
+    a game ended by agreement): no test checks it. Counting `provinces / 3` instead of `* 3`, or counting land
+    backwards, passes every test.
+  - **The odds the page shows before an attack** (`combat.ts:95-126`, `expectBattle`, which the "only if likely"
+    condition and the presets also use): the defending Leader's bonus in the forecast (`:95`), and both edges of
+    "likely" and "impossible" (`:124-125`) can change unnoticed.
+  - **Walls:** how lent troops are rounded and ordered (`walls.ts:98-126`) and whether a wall counts only when it's
+    still earned (`:32-36`).
+  - Harmless ones: `b.attackers / rules.troops.attack` (`combat.ts:96`) and the like survive because the rule is 1;
+    rounding against the dice at the exact edge (`:142`); optional chaining on values that always exist.
 
 **Fix.** QA-2c: a test for each rule and each surviving mutant that isn't harmless, and Stryker again for the score.
 
@@ -322,7 +334,9 @@ goes (709 to 721), a House knocked out (737 to 752: its influence, its captor) a
 tie-breaks (932 to 968); `spoils.ts`, 22 (the Mixed set's defaults); `fate.ts`, 28; `leaders.ts`, 18 (a Steward over
 the limit released, report chains). QA-2c writes tests for the rule ones.
 
-TODO-STRYKER
+**Mutation testing:** QA2-06. Round 2 ran Stryker on three of the five planned files (`combat`, `economy`, `walls`: 58
+minutes on 2 cores); `diplomacy.ts` and `clean.ts` (about 1,700 more changes, four hours here) go to round 3, and
+`clean.ts` is the file the fuzzer exercises hardest.
 
 ## Part 2: do the two ways of running a game agree
 
@@ -420,7 +434,8 @@ under `wrangler dev` (Part 0), not on the preview (this workspace can't reach it
 Round 1's G1 (sign-in, purchase, front page), G2 (delete my account, download my data), G4 (admin view), G6 (saves on
 the device only) and G8 (no support line) are unchanged and still go where round 1 put them. G7 (the cap told to
 players) goes with QA2-01. New:
+
 | # | Gap | Where it should go |
 | --- | --- | --- |
 | G9 | **Nobody knows when a cloud session stops early.** QA-1a and QA-1c both hit their usage limit; 1a's rerun finished, 1c's parts 2 and 3 were simply not done and nothing said so | every cloud prompt: the PROGRESS line first, then the work; the round's notification says which parts finished |
-| G10 | **No colour-blind setting** (QA2-04) | QA-2c or a later polish session |
+| G10 | **No colour-blind setting** (QA2-04) | with QA2-04 (Nate's decision 4), then a polish session |

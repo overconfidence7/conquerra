@@ -6,8 +6,7 @@ real bug: no Wrangler login, no secrets, no deploy. It runs unattended: make the
 
 You are the lead developer on **Conquerra**, a fantasy, military-first, simultaneous-turn strategy game. The owner is
 Nate, who directs the project but isn't a full-time developer. QA round 2 (`docs/qa/round-2-report.md`) measured the
-engine's tests: a grammar fuzzer, coverage, and mutation testing on `combat.ts`, `economy.ts`, `walls.ts` and
-`clean.ts`. It found game rules no test reaches and changes to the code no test notices (QA2-06), and thirteen numbers in
+engine's tests: a grammar fuzzer, coverage, and mutation testing on `combat.ts`, `economy.ts` and `walls.ts`. It found game rules no test reaches and changes to the code no test notices (QA2-06), and thirteen numbers in
 the rules reference that the code has moved past (QA2-05). This session closes those gaps.
 
 ## Setup (cloud)
@@ -29,8 +28,9 @@ mutant: file, line, what was changed); `qa/round-2/docs-vs-code.ts` and `out/doc
 - Every new test fails when the line it guards is broken (try it: break the line, watch the test fail, put it back).
 
 ## Part 1: tests for the surviving mutants (QA2-06)
-For each surviving mutant in `mutation.json` (`status: "Survived"`) in `combat.ts`, `economy.ts`, `walls.ts` and
-`clean.ts`: either a test that kills it (in the file's own test file under `packages/engine/test/`), or a one-line
+Start with the score (`economy.ts:128-142`, `scoreFor`: it decides who wins a capped game and, after QA-2a, a game
+ended by agreement, and no test checks it), then the battle forecast (`combat.ts:95-126`, `expectBattle`). The list:
+`qa/round-2/out/stryker-survivors.txt` (round 2: 80.4% caught, 80 survived of 490). For each surviving mutant in `mutation.json` (`status: "Survived"`) in `combat.ts`, `economy.ts` and `walls.ts`: either a test that kills it (in the file's own test file under `packages/engine/test/`), or a one-line
 comment in the report's list saying why it's harmless (an equivalent change, a default that can't be reached). Then
 re-run Stryker on those files (`qa/round-2/stryker/stryker.config.json`; Stryker and its vitest runner 8.7.1 installed
 in a scratch folder, see `qa/round-2/README.md`) and give the score before and after. Commit and push.

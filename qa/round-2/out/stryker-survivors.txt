@@ -1,0 +1,86 @@
+
+== economy.ts: 35 survived, 7 no coverage
+  30: OptionalChaining: s.territories[spy.at].owner  | return spy.target === null && s.territories[spy.at]?.owner === spy.owner ? rules.spies.upk
+  38: ConditionalExpression: false  | if (level >= rules.culture.max) return null;
+  38: EqualityOperator: level > rules.culture.max  | if (level >= rules.culture.max) return null;
+  53: OptionalChaining: idx.byId.get(territory).province  | const prov = idx.byId.get(territory)?.province;
+  54: ConditionalExpression: false  | if (!prov) return 0;
+  58: ConditionalExpression: true  | if (t.owner === player) sum += t.culture;
+  66: OptionalChaining: idx.byId.get(territory).province  | const prov = idx.byId.get(territory)?.province;
+  68: EqualityOperator: members.length >= 0  | return members.length > 0 && members.every((m) => state.territories[m]?.owner === player);
+  68: ConditionalExpression: true  | return members.length > 0 && members.every((m) => state.territories[m]?.owner === player);
+  68: OptionalChaining: state.territories[m].owner  | return members.length > 0 && members.every((m) => state.territories[m]?.owner === player);
+  77: ConditionalExpression: false  | if (!t || t.owner !== player) return false;
+  77: LogicalOperator: !t && t.owner !== player  | if (!t || t.owner !== player) return false;
+  77: ConditionalExpression: false  | if (!t || t.owner !== player) return false;
+  79: OptionalChaining: p.capital  | return territory === p?.capital || t.building === "barracks" || holdsWholeProvince(ctx, st
+  84: ConditionalExpression: false  | return need <= 0 || provinceCulture(ctx, state, player, territory) >= need;
+  84: EqualityOperator: need < 0  | return need <= 0 || provinceCulture(ctx, state, player, territory) >= need;
+  103: ConditionalExpression: true  | for (const spy of state.spies ?? []) if (spy.owner === player) specialistUpkeep += spyUpke
+  104: ConditionalExpression: true  | const p = state.players.find((x) => x.id === player)!;
+  105: ConditionalExpression: true  | const capital = state.territories[p.capital]?.owner === player ? rules.economy.capitalInco
+  105: OptionalChaining: state.territories[p.capital].owner  | const capital = state.territories[p.capital]?.owner === player ? rules.economy.capitalInco
+  109: MethodExpression: members.some(m => state.territories[m]!.owner === player)  | if (!members.length || !members.every((m) => state.territories[m]!.owner === player)) cont
+  132: ConditionalExpression: true  | for (const id of idx.ids) if (state.territories[id]!.owner === player) owned++;
+  132: ConditionalExpression: false  | for (const id of idx.ids) if (state.territories[id]!.owner === player) owned++;
+  132: EqualityOperator: state.territories[id]!.owner !== player  | for (const id of idx.ids) if (state.territories[id]!.owner === player) owned++;
+  132: UpdateOperator: owned--  | for (const id of idx.ids) if (state.territories[id]!.owner === player) owned++;
+  134: BlockStatement: {}  | for (const prov of ctx.map.provinces) {
+  135: LogicalOperator: idx.provinceMembers.get(prov.id) && []  | const members = idx.provinceMembers.get(prov.id) ?? [];
+  136: ConditionalExpression: true  | if (members.every((m) => state.territories[m]!.owner === player)) provinces++;
+  136: MethodExpression: members.some(m => state.territories[m]!.owner === player)  | if (members.every((m) => state.territories[m]!.owner === player)) provinces++;
+  136: ConditionalExpression: false  | if (members.every((m) => state.territories[m]!.owner === player)) provinces++;
+  136: ConditionalExpression: true  | if (members.every((m) => state.territories[m]!.owner === player)) provinces++;
+  136: ArrowFunction: () => undefined  | if (members.every((m) => state.territories[m]!.owner === player)) provinces++;
+  136: ConditionalExpression: false  | if (members.every((m) => state.territories[m]!.owner === player)) provinces++;
+  139: ConditionalExpression: true  | const p = state.players.find((x) => x.id === player)!;
+  141: ArithmeticOperator: provinces / 3  | return owned + provinces * 3 + Math.floor(gold / 10);
+
+== walls.ts: 22 survived, 9 no coverage
+  32: ConditionalExpression: true  | return !!w && t.owner !== null && t.culture >= w.culture && (!w.needsFort || t.building ==
+  36: LogicalOperator: !!t?.walled || qualifiesForWall(rules, t)  | export const isWalled = (rules: Rules, t: Land | undefined): boolean => !!t?.walled && qua
+  36: OptionalChaining: t.walled  | export const isWalled = (rules: Rules, t: Land | undefined): boolean => !!t?.walled && qua
+  48: ConditionalExpression: false  | if (!isWalled(ctx.rules, start)) return out;
+  67: ConditionalExpression: false  | if (!wallRules(ctx.rules)) return [];
+  93: ConditionalExpression: false  | if (!w) return [];
+  98: ArrowFunction: () => undefined  | steps.sort((a, b) => a[1] - b[1]);
+  98: MethodExpression: steps  | steps.sort((a, b) => a[1] - b[1]);
+  98: ArithmeticOperator: a[1] + b[1]  | steps.sort((a, b) => a[1] - b[1]);
+  103: ConditionalExpression: true  | if (troops > 0) out.push({ territory: x, troops });
+  103: EqualityOperator: troops >= 0  | if (troops > 0) out.push({ territory: x, troops });
+  126: ArithmeticOperator: x + Math.floor(x)  | const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac 
+  126: MethodExpression: exact.map((x, i) => ({ i, frac: x - Math.floor(x) }))  | const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac 
+  126: ConditionalExpression: true  | const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac 
+  126: ConditionalExpression: false  | const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac 
+  126: LogicalOperator: b.frac - a.frac && a.i - b.i  | const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac 
+  126: ArithmeticOperator: b.frac + a.frac  | const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac 
+  126: ArithmeticOperator: a.i + b.i  | const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac 
+  129: ConditionalExpression: true  | if (out[i]! < lent[i]!.troops) (out[i]!++, left--);
+  126: ArrowFunction: () => undefined  | const order = exact.map((x, i) => ({ i, frac: x - Math.floor(x) })).sort((a, b) => b.frac 
+  129: EqualityOperator: out[i]! <= lent[i]!.troops  | if (out[i]! < lent[i]!.troops) (out[i]!++, left--);
+  148: ConditionalExpression: false  | } else if (!ok && t.walled) delete t.walled;
+
+== combat.ts: 23 survived, 0 no coverage
+  55: ArithmeticOperator: count(specialists, "healers") / h.lossReduction  | return Math.min(h.maxLossReduction, count(specialists, "healers") * h.lossReduction);
+  70: OptionalChaining: w.on  | if (!w?.on || size <= 1) return 1;
+  70: ConditionalExpression: false  | if (!w?.on || size <= 1) return 1;
+  70: EqualityOperator: size < 1  | if (!w?.on || size <= 1) return 1;
+  89: OptionalChaining: rules.specialists.standardBearer.attackBonus  | return attackerSpecialists.includes("standardBearer") ? 1 + (rules.specialists.standardBea
+  95: ArithmeticOperator: 1 - rules.leader.strengthBonus  | const leaderD = b.defenderLeader ? 1 + rules.leader.strengthBonus : 1;
+  96: ArithmeticOperator: b.attackers / rules.troops.attack  | const attackStrength = b.attackers * rules.troops.attack * borderMult * leaderA * bannerBo
+  102: ArithmeticOperator: count(b.attackerSpecialists, "siege") / rules.specialists.si  | const broken = count(b.attackerSpecialists, "siege") * rules.specialists.siege.fortBreak;
+  105: ArithmeticOperator: b.defenders * rules.troops.defense * terrainDefense(rules, b  | const defenseStrength = b.defenders * rules.troops.defense * terrainDefense(rules, b.terra
+  105: ArithmeticOperator: b.defenders / rules.troops.defense  | const defenseStrength = b.defenders * rules.troops.defense * terrainDefense(rules, b.terra
+  107: ArithmeticOperator: attackStrength / rules.combat.attackKillRate  | const eDef = attackStrength * rules.combat.attackKillRate * (1 - healerReduction(rules, b.
+  124: ConditionalExpression: true  | captureLikely: eDef >= b.defenders && eAtk < b.attackers,
+  124: EqualityOperator: eDef > b.defenders  | captureLikely: eDef >= b.defenders && eAtk < b.attackers,
+  124: EqualityOperator: eAtk <= b.attackers  | captureLikely: eDef >= b.defenders && eAtk < b.attackers,
+  125: ConditionalExpression: false  | captureImpossible: defenderLossRange[1] < b.defenders || attackerLossRange[0] >= b.attacke
+  125: LogicalOperator: defenderLossRange[1] < b.defenders && attackerLossRange[0] >  | captureImpossible: defenderLossRange[1] < b.defenders || attackerLossRange[0] >= b.attacke
+  125: ConditionalExpression: false  | captureImpossible: defenderLossRange[1] < b.defenders || attackerLossRange[0] >= b.attacke
+  125: ConditionalExpression: false  | captureImpossible: defenderLossRange[1] < b.defenders || attackerLossRange[0] >= b.attacke
+  125: EqualityOperator: attackerLossRange[0] > b.attackers  | captureImpossible: defenderLossRange[1] < b.defenders || attackerLossRange[0] >= b.attacke
+  126: ConditionalExpression: false  | fortCounted: fortMult > 1,
+  138: ConditionalExpression: true  | if (luck <= 0) return Math.min(cap, Math.round(expected));
+  142: EqualityOperator: rng.next() >= raw - whole  | const n = whole + (rng.next() < raw - whole ? 1 : 0);
+  142: EqualityOperator: rng.next() <= raw - whole  | const n = whole + (rng.next() < raw - whole ? 1 : 0);

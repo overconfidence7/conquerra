@@ -30,7 +30,7 @@ env -u HTTP_PROXY -u HTTPS_PROXY npx wrangler dev --config apps/web/wrangler.jso
 - `node qa/round-2/uncovered-union.mjs <tests' coverage-final.json> <fuzzer's coverage-final.json>` (gunzip the
   committed `.json.gz` first): the branches neither reaches.
 - `node ~/scratch/node_modules/@stryker-mutator/core/bin/stryker.js run qa/round-2/stryker/stryker.config.json`:
-  mutation testing on `combat`, `economy`, `walls`, `clean` (about an hour on 2 cores).
+  mutation testing on `combat`, `economy`, `walls` (58 minutes on 2 cores; `stryker-survivors.txt` lists what lived).
 
 ## Part 2: do the two ways agree
 - `apps/web/test/qa/parity.qa.ts`: single player against the room, state by state.
