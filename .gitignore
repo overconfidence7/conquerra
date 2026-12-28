@@ -20,3 +20,6 @@ sound/incoming/*
 
 # QA round 2: a local link so scripts under qa/ can import @conquerra/* (qa/round-2/README.md)
 qa/node_modules
+
+# Nate's one-click deploy script, kept in his copy of this folder (clean-tree.mjs would stop on it otherwise)
+/RUN-DEPLOY.cmd
