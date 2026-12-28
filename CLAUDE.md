@@ -3,6 +3,7 @@
 **Conquerra**: a fantasy, military-first, simultaneous-turn strategy game (a fresh design inspired by Risk/War.app). Players set queued orders in a 5-minute window (longer timers optional), then everyone watches a shared replay of their visible area. Owner: Nate.
 
 ## Read first
+- **Running the daily cloud loop?** `docs/loop/README.md`, then `docs/loop/STATE.md`: they say what this session does.
 - `PROGRESS.md`: where the project stands (add a short, plain-language entry at the end of every session)
 - `docs/04-design-additions.md`: latest design (v0.2); wins over 02 where they disagree
 - `docs/02-game-design-outline.md`: base design (v0.1)

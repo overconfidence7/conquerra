@@ -16,6 +16,8 @@
 - Website (later): conquerra.overconfidenceonline.com
 
 ## Status right now
+**From Dec 28: a daily cloud loop improves the game** (`docs/loop/README.md`; where it stands: `docs/loop/STATE.md`). Launch sessions 36 to 38 wait for Nate and stay outside it. The phase below is as of Oct 26.
+
 **Phase: M5 (the public launch), session 35 done and reviewed (Oct 26): launch polish (the desktop's Houses panel folds past ten, the phone's panel off the watcher's box, a 400 at Far without the wall of pills, the Install line, a voice pass with twenty lines for Nate to pick, the open-graph tags ready for 36, a load test of 20 tables: every turn under 0.33 s), the band 6.0 above 12 seats (a 300 seats 20, Krakenmere 14), the strong spots dealt to bots first. CI was red through the session (14 test workers on GitHub's 2 cores); the orchestrator's fix makes the cap follow the core count. M4 still closes on Nate's solo play test. The plan is `docs/11-launch-plan.md`: **36 sign-in in the Worker and Workers Paid (Access retired)**, 37 the purchase and the site, 38 battle royale if the numbers allow. Next: **session 36** (`docs/prompts/claude-code-session-36.md`). **Orchestrator-13 is current** (`docs/prompts/orchestrator-13.md`); orchestrator-14 is due after session 38 (or 37 if 38 is skipped).**
 
 Claude Code sessions completed: **35** (a new orchestrator prompt is due after sessions 3, 6, 9, 12, 15, 18, ...)
@@ -1950,3 +1952,9 @@ Nate asked whether the orchestrator had tried the list itself. The mechanical it
 - **The worst:** **QA session 1c stopped on its usage limit after its first part**, so Nate's calls 2 and 3 were never built: **online games still end at turn 60, and a first visit still downloads 12.5 MB** (QA2-01). **The page's memory grows every turn** (112 MB at turn 1 to 916 MB at turn 16 on a phone profile; part of the cause found, part not: QA2-02). **Two-player games are often decided by the starting spot** (Wyrmland's safer capital wins 78.5% among equal bots; round 1's "seat 2 wins more" is the bots' fixed order of negotiating, not something a person meets: QA2-03). Some Houses look the same to colour-blind players (QA2-04).
 - **Counts:** 0 critical, 3 high, 3 medium, 5 low, 2 new product gaps.
 - **Next (cloud, not yet booked: a scheduled run can't book tasks by itself):** QA-2a (no turn limit online, end by agreement), QA-2b (the memory, the lighter first visit, two small page fixes), QA-2c (the engine's missing tests, the rules reference's numbers), QA-2d (fair two-player games), then QA round 3. Prompts in `docs/prompts/qa-session-2a.md` to `2d` and `qa-round-3.md`; the fix plan, Nate's five decisions and the scheduled tasks' prompts are in `docs/qa/fix-plan-2.md`.
+
+### Dec 28: the daily loop set up
+- Nate asked for the game to keep improving by itself with little from him. One cloud session a day now works through: **test** (games, attacks, fairness simulations), **fix**, **playtest** (check the fixes, then what would make it feel like a AAA game; a short list goes to Nate's phone), **build what he said yes to**, and round again. Every fourth time round, a review of whether it's working.
+- A run that's skipped or cut off picks up where it stopped: the bookmark (`docs/loop/STATE.md`) only moves when a step is finished.
+- **It starts with what round 2 left:** the four fix sessions written on Dec 17 were never booked. The first two (no turn limit online; the growing memory and the big first download) go first, then the first playtest and Nate's first list.
+- **Not live yet:** nothing since Oct 26 has been deployed, so the QA fixes wait for a deploy from Nate's computer.

@@ -1,5 +1,8 @@
 # QA round 3 (cloud): does it hold up as a product
 
+> **Runs as the daily loop's TEST step.** `docs/loop/sessions/test.md` wins where the two disagree: findings go to
+> `docs/loop/QUEUE.md`, no sessions are scheduled, and parts that don't fit one session go to round 4's plan.
+
 **Run this session in a cloud workspace, not on Nate's computer.** It reads and tests; it doesn't change the game's
 code (except the QA suite under `qa/` and `apps/web/test/qa/`, and docs). It runs unattended.
 

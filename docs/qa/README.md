@@ -9,6 +9,9 @@ steps to see it again, and ends with a fix plan and a harder plan for the next r
 | 1 (Dec 15) | `round-1-plan.md` | `round-1-report.md` | `fix-plan-1.md` (`docs/prompts/qa-session-1a.md`, `1b`, `1c`) | `round-2-plan.md` (`docs/prompts/qa-round-2.md`) |
 | 2 (Dec 17) | `round-2-plan.md` | `round-2-report.md` | `fix-plan-2.md` (`docs/prompts/qa-session-2a.md`, `2b`, `2c`, `2d`) | `round-3-plan.md` (`docs/prompts/qa-round-3.md`) |
 
+**From Dec 28, rounds run inside the daily loop** (`docs/loop/README.md`): its TEST step is the next numbered round, and
+findings go to `docs/loop/QUEUE.md`. No separate fix sessions are scheduled.
+
 ## Running round 1's checks yourself (any Linux box or a cloud session)
 
 ```
