@@ -174,7 +174,8 @@ describe("C1 and C2 (QA round 1)", () => {
     const store = { ...base, put: async (k: string, v: unknown) => { try { structuredClone(v); } catch (e) { refused.push(`${k}: ${(e as Error).message}`); throw e; } return base.put(k, v); } };
     const t = await startedTable(store as typeof base);
     const start = g(t).turn;
-    await t.askAs(KIT, JSON.parse(JSON.stringify({ type: "saveOrders", orders: [chain(4000, mine(t, "p2")[0]!)], turn: start })) as RoomBody);
+    // Handed over as it is (like C1b): a JSON round trip here overflowed the test's own stack on Windows.
+    await t.askAs(KIT, { type: "saveOrders", orders: [chain(4000, mine(t, "p2")[0]!)], turn: start } as RoomBody);
     await t.askAs(NATE, { type: "lockIn", orders: [], turn: start } as RoomBody);
     for (let i = 0; i < 2; i++) {
       t.advance(6 * 60_000);
