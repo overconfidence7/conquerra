@@ -124,6 +124,43 @@ describe("the online host on the page (session 26)", () => {
     expect(u.report!.events.some((e) => e.type === "recruited" && e.player === "p1")).toBe(true);
   });
 
+  it("the game ended while the connection was down: the page hears it, by agreement (nothing plays again) or on a last turn (which plays)", async () => {
+    const wait = () => new Promise((r) => setTimeout(r, 40));
+    // By agreement: the table agreed after a turn this page had already seen.
+    const h = harness();
+    await h.room.create({ gameId: "abc123def456", settings, people: [nate], seed: "seed" });
+    await h.host.load({ online: "abc123def456" });
+    await h.host.lockIn([], 1);
+    const g = h.room.table!;
+    h.advance(g.windowOpensAt! - h.roomNow());
+    h.socket()!.drop();
+    expect(g.askEnd("p1")).toEqual({ news: { kind: "ended" } });
+    await wait();
+    expect(h.pushed).toHaveLength(1);
+    expect(h.pushed[0]!.view).toMatchObject({ endReason: "agreed", turn: 1 });
+    expect(h.pushed[0]!.report).toBeNull();
+    // Another reconnect says nothing new.
+    h.socket()!.drop();
+    await wait();
+    expect(h.pushed).toHaveLength(1);
+
+    // On its last turn (a Conquest's 20th): the turn number doesn't move on, but the page still gets the end and its replay.
+    const c = harness();
+    await c.room.create({ gameId: "abc123def457", settings: { ...settings, mode: "conquest", bots: 1, botLevel: "recruit" }, people: [nate], seed: "seed" });
+    await c.host.load({ online: "abc123def457" });
+    const last = c.room.table!;
+    while (last.turn < 20 && !last.over) {
+      await c.host.lockIn(last.suggest("p1"), last.turn);
+      if (last.windowOpensAt) c.advance(Math.max(0, last.windowOpensAt - c.roomNow()));
+    }
+    expect(last).toMatchObject({ turn: 20, over: false });
+    c.socket()!.drop();
+    last.lockInFor("p1", [], 20);
+    await wait();
+    expect(c.pushed.at(-1)!.view).toMatchObject({ endReason: "turnLimit", turn: 20 });
+    expect(c.pushed.at(-1)!.report!.turn).toBe(20);
+  }, 60_000);
+
   it("opened somewhere else: this page stops and says so (no fighting over the seat)", async () => {
     const h = harness();
     await h.room.create({ gameId: "abc123def458", settings, people: [nate], seed: "seed3" });

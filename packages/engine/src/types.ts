@@ -361,6 +361,12 @@ export interface GameSettings {
   mode: GameMode;
   /** Conquest: the game ends here and the top score wins. Classic: optional cap. */
   turnLimit: number | null;
+  /**
+   * The hard cap (the loop's F1, Nate's call of Dec 15): the last turn a game can run to before it ends on score. Not
+   * set: the rules' own (`rules.game.maxTurnsHard`, single player's 60, and every game made before this). `null`: no
+   * cap (online tables). `hardCap` reads it.
+   */
+  turnCap?: number | null;
   /** 0..1 share of combat that is random. Default from rules (0.3). */
   luck: number;
   /**
@@ -433,7 +439,8 @@ export interface GameState {
   winner: PlayerId | "draw" | null;
   /** Each player's "last seen" memory of land they can't see right now (see intel.ts). Never sent whole to a client. */
   intel: Intel;
-  endReason: "lastStanding" | "turnLimit" | "turnCap" | null;
+  /** `agreed`: everyone still playing an online game agreed to end it on points (`endByAgreement`). */
+  endReason: "lastStanding" | "turnLimit" | "turnCap" | "agreed" | null;
   /** Turns until each world event can be played again (0 = ready). Public. */
   eventCooldowns: Record<WorldEventKind, number>;
   /**

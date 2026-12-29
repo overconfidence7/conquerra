@@ -34,6 +34,7 @@ import { BarMenu, ChatButton, ChatPopup, useCouncilUnread } from "./chat/ChatBit
 import { useLocalChat } from "./chat/localChat";
 import { closeChat, holdBotLines, unreadAll, useChat } from "./chat/chatStore";
 import { PauseCard, PausedLabel, usePause } from "./pause/pause";
+import { EndCard, useEndVote } from "./pause/endVote";
 import { useReplay } from "./useReplay";
 import { moreCue } from "./moreCue";
 import { useLayout, useLayoutChoice } from "./useLayout";
@@ -139,7 +140,7 @@ function useCovered(active: boolean, phone: boolean, reserveSelPanel: boolean, s
 /** Online (session 26): "3f9a2c…e1d0", the start and end of the seed's fingerprint. */
 const shortHash = (h: string) => `${h.slice(0, 8)}…${h.slice(-6)}`;
 
-function Settings({ phone, online, tactical, onTactical, onFit, onReport, onSaves, onLeave, onResign, onAskPause, onClose }: { phone: boolean; online: boolean; tactical: boolean; onTactical(): void; onFit(): void; onReport: (() => void) | null; onSaves(mode: "save" | "load"): void; onLeave(): void; onResign: (() => void) | null; onAskPause: (() => void) | null; onClose(): void }) {
+function Settings({ phone, online, tactical, onTactical, onFit, onReport, onSaves, onLeave, onResign, onAskPause, onAskEnd, onClose }: { phone: boolean; online: boolean; tactical: boolean; onTactical(): void; onFit(): void; onReport: (() => void) | null; onSaves(mode: "save" | "load"): void; onLeave(): void; onResign: (() => void) | null; onAskPause: (() => void) | null; onAskEnd: (() => void) | null; onClose(): void }) {
   const [credits, setCredits] = useState(false);
   // Session 31: in a lesson, leaving doesn't touch Continue (your own game).
   const lesson = useLesson((s) => !!s.run);
@@ -192,6 +193,12 @@ function Settings({ phone, online, tactical, onTactical, onFit, onReport, onSave
       {onAskPause && (
         <button className="menu-item" onClick={onAskPause}>
           Ask for a pause <span className="muted">the table votes</span>
+        </button>
+      )}
+      {/* Online (the loop's F1): there's no turn limit, so the table can agree to end it. */}
+      {onAskEnd && (
+        <button className="menu-item" onClick={onAskEnd}>
+          End the game on points <span className="muted">everyone has to agree</span>
         </button>
       )}
       {online && <FairLine />}
@@ -664,6 +671,8 @@ export function GameScreen() {
   const pausedOnline = usePause((s) => !!s.view?.paused);
   const seal = <LockSeal count={queue.length} busy={busy} disabled={!act} onLock={() => (mixer.play("seal"), pausedOnline ? void usePause.getState().act?.("ready") : void g.lockIn())} />;
   const canAskPause = !!g.online && !!act && !replaying && !!clock && !view.winner;
+  // (Not on turn 1: everyone starts level, so there's nothing to score.)
+  const canAskEnd = canAskPause && !pausedOnline && view.turn > 1;
   const actions = (
     <ActionBar
       ctx={ctx}
@@ -721,7 +730,8 @@ export function GameScreen() {
       onSaves={(mode) => (setSettings(false), setSaves(mode))}
       onLeave={() => g.playAgain()}
       onResign={g.online && !out && !gone && !view.winner ? () => (setSettings(false), void import("../host/onlineActions").then((m) => m.resignHere())) : null}
-      onAskPause={canAskPause ? () => (setSettings(false), usePause.setState({ asking: true })) : null}
+      onAskPause={canAskPause ? () => (setSettings(false), useEndVote.setState({ asking: false }), usePause.setState({ asking: true })) : null}
+      onAskEnd={canAskEnd ? () => (setSettings(false), usePause.setState({ asking: false }), useEndVote.setState({ asking: true })) : null}
       onClose={() => setSettings(false)}
     />
   );
@@ -740,7 +750,7 @@ export function GameScreen() {
       onChronicle={() => setChronicleOpen(true)}
       chat={<ChatButton phone={phone} />}
       pausedLabel={pausedOnline ? <PausedLabel /> : null}
-      onClockTap={canAskPause ? () => usePause.setState({ asking: true }) : null}
+      onClockTap={canAskPause ? () => (useEndVote.setState({ asking: false }), usePause.setState({ asking: true })) : null}
       onSettings={() => setSettings((s) => !s)}
       menu={phone ? <BarMenu phone onSettings={() => setSettings((s) => !s)} /> : null}
     />
@@ -836,6 +846,7 @@ export function GameScreen() {
       )}
       <ChatPopup replaying={replaying} top={phone ? 104 : 80} />
       {g.online && !replaying && <PauseCard top={phone ? 60 : 72} />}
+      {g.online && !replaying && <EndCard top={phone ? 60 : 72} />}
       {chatOpen && !phone && (
         <Suspense fallback={null}>
           <ChatPanel mode="desktop" />

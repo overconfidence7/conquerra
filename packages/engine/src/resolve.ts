@@ -2,7 +2,7 @@ import { SPECIALIST_TYPES, type BorderType, type SpecialistType } from "@conquer
 import { own } from "./clean";
 import { fewestToTake, recruitCount, troopsFor } from "./amounts";
 import { expectBattle, rollLosses, type BattleExpectation } from "./combat";
-import { canRecruitAt, cultureKept, cultureProtection, incomeFor, investCost, provinceCulture, scoreFor, specialistUnlocked } from "./economy";
+import { canRecruitAt, cultureKept, cultureProtection, incomeFor, hardCap, investCost, provinceCulture, scoreFor, specialistUnlocked } from "./economy";
 import { updateIntel } from "./intel";
 import { borderKey, fallenEndOfTurn, playWorldEvents } from "./fallen";
 import { distancesFrom, indexMap, type MapIndex } from "./mapIndex";
@@ -962,21 +962,16 @@ export function resolveTurn(ctx: GameContext, state: GameState, orders: OrdersBy
 
   // ----- Victory -----
   const stillIn = s.players.filter((p) => p.eliminatedTurn === null);
+  const cap = hardCap(rules, s.settings);
   const finish = (reason: NonNullable<GameState["endReason"]>) => {
-    const sc = Object.fromEntries(s.players.map((p) => [p.id, scoreFor(ctx, s, p.id)]));
-    let winner: PlayerId | "draw";
-    if (reason === "lastStanding") winner = stillIn[0]?.id ?? "draw";
-    else {
-      const ranked = stillIn.map((p) => p.id).sort((a, b) => sc[b]! - sc[a]!);
-      winner = ranked.length && (ranked.length === 1 || sc[ranked[0]!]! > sc[ranked[1]!]!) ? ranked[0]! : "draw";
-    }
+    const { winner, scores } = decide(ctx, s, reason);
     s.winner = winner;
     s.endReason = reason;
-    T.emit({ type: "gameOver", winner, reason, scores: sc });
+    T.emit({ type: "gameOver", winner, reason, scores });
   };
   if (stillIn.length <= 1) finish("lastStanding");
   else if (s.settings.turnLimit !== null && s.turn >= s.settings.turnLimit) finish("turnLimit");
-  else if (s.turn >= rules.game.maxTurnsHard) finish("turnCap");
+  else if (cap !== null && s.turn >= cap) finish("turnCap");
 
   // ----- The card decks, while the game goes on: missions checked, Spoils (a set turned in for anyone at the hand
   // limit, then cards earned), then everyone's Fate draw for the coming turn -----
@@ -1010,4 +1005,32 @@ export function resolveTurn(ctx: GameContext, state: GameState, orders: OrdersBy
   spyReports(ctx, s);
   updateIntel(ctx, s);
   return { state: s, events: T.events };
+}
+
+/** Who wins a game that ends now for this reason: the last House standing, else the highest score (a tie is a draw). */
+function decide(ctx: GameContext, s: GameState, reason: NonNullable<GameState["endReason"]>): { winner: PlayerId | "draw"; scores: Record<PlayerId, number> } {
+  const stillIn = s.players.filter((p) => p.eliminatedTurn === null).map((p) => p.id);
+  const scores = Object.fromEntries(s.players.map((p) => [p.id, scoreFor(ctx, s, p.id)]));
+  if (reason === "lastStanding") return { winner: stillIn[0] ?? "draw", scores };
+  const ranked = [...stillIn].sort((a, b) => scores[b]! - scores[a]!);
+  return { winner: ranked.length && (ranked.length === 1 || scores[ranked[0]!]! > scores[ranked[1]!]!) ? ranked[0]! : "draw", scores };
+}
+
+/**
+ * Everyone still playing agreed to end the game here, on points: it's over as the board stands, ranked as the turn cap
+ * ranks. The turn being planned is never played, so `turn` goes back to the last one that was (as in every other
+ * ending, where `turn` is the last turn played). A game already over is returned as it is.
+ */
+export function endByAgreement(ctx: GameContext, state: GameState): GameState {
+  if (state.winner) return state;
+  const s = structuredClone(state);
+  s.winner = decide(ctx, s, "agreed").winner;
+  s.endReason = "agreed";
+  s.turn = Math.max(1, s.turn - 1);
+  return s;
+}
+
+/** The hard cap set (or lifted) while a game goes on: the online room's safety net once only bots are left. */
+export function withTurnCap(state: GameState, turnCap: number | null): GameState {
+  return { ...state, settings: { ...state.settings, turnCap } };
 }

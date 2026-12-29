@@ -67,6 +67,8 @@ interface Job {
    * says `--worker`, so every run played standard fog: session 30's "blackout, game for game the same" was that.)
    */
   fog: string;
+  /** The loop's F1: another hard cap than the rules' 60 (`--cap 200`; `none` for no cap at all). */
+  cap?: number | null;
   /** Session 32: try other explore settings (`--explore '{"weight":2}'`), merged into the content's for this run. */
   explore?: Record<string, number>;
 }
@@ -103,7 +105,8 @@ interface Result {
 
 const fogArg = opt("fog", "on");
 const exploreArg = opt("explore", "") ? { explore: JSON.parse(opt("explore", "")) as Record<string, number> } : {};
-const settingsOf = (fog: string): Partial<GameSettings> => ({ luck: defaultRules.combat.luck, mode: "classic", fog: fog === "blackout" ? "blackout" : fog !== "off", fallen: true, spoils: true, fate: true, diplomacy: true, spies: true }) as Partial<GameSettings>;
+const capArg = opt("cap", "") ? { cap: opt("cap", "") === "none" ? null : Number(opt("cap", "")) } : {};
+const settingsOf = ({ fog, cap }: Pick<Job, "fog" | "cap">): Partial<GameSettings> => ({ ...(cap !== undefined ? { turnCap: cap } : {}), luck: defaultRules.combat.luck, mode: "classic", fog: fog === "blackout" ? "blackout" : fog !== "off", fallen: true, spoils: true, fate: true, diplomacy: true, spies: true }) as Partial<GameSettings>;
 
 async function play(job: Job): Promise<Result> {
   const t0 = Date.now();
@@ -114,9 +117,9 @@ async function play(job: Job): Promise<Result> {
     const dealt = dealPersonalities(job.seed, seats);
     const bots = seats.map((s) => makeMarshalBot(dealt[s]!));
     const ctx = { map, rules: defaultRules };
-    const g = runGame(ctx, job.seed, job.players, settingsOf(job.fog), false, bots);
+    const g = runGame(ctx, job.seed, job.players, settingsOf(job), false, bots);
     // Where each seat started (the same deal runGame made), and the winner's spot by exposure.
-    const start = createGame(ctx, { gameId: `sim-${job.seed}`, seed: job.seed, players: seats.map((_, i) => ({ id: `p${i + 1}`, name: `Bot ${i + 1}` })), settings: settingsOf(job.fog), startBonus: true, layouts: LAYOUT_VERSION });
+    const start = createGame(ctx, { gameId: `sim-${job.seed}`, seed: job.seed, players: seats.map((_, i) => ({ id: `p${i + 1}`, name: `Bot ${i + 1}` })), settings: settingsOf(job), startBonus: true, layouts: LAYOUT_VERSION });
     const layout = layoutFor(map, job.players, LAYOUT_VERSION);
     let spot: Pick<Result, "spotRank" | "harder" | "harderSpots" | "extra" | "market" | "culture"> = {};
     if (layout && g.winnerSeat !== null) {
@@ -230,7 +233,7 @@ if (args[0] === "--digest") {
   const jobs: Job[] = [];
   for (const [id, m] of Object.entries(maps)) {
     const p = players <= m.maxPlayers && players >= m.minPlayers ? players : m.recommendedPlayers.min;
-    for (let i = 0; i < games; i++) jobs.push({ map: id, players: p, game: i, seed: `${seedPrefix}-${id}-${p}p-${i}`, fog: fogArg, ...exploreArg });
+    for (let i = 0; i < games; i++) jobs.push({ map: id, players: p, game: i, seed: `${seedPrefix}-${id}-${p}p-${i}`, fog: fogArg, ...capArg, ...exploreArg });
   }
   const rs = await runAll(jobs);
   const lines = rs.map((r) => `${r.map} ${r.seed} ${r.winnerSeat} ${r.turns} ${r.endReason}`);
@@ -250,7 +253,7 @@ if (args[0] === "--digest") {
   const band = opt("band", "");
   const version = opt("version", ""), grade = opt("grade", ""), startArg = opt("income", "");
   const tried = { ...(version ? { version: Number(version) } : {}), ...(grade ? { grade: { k: 3, least: 1, cap: 6, from: "safest", ...JSON.parse(grade) } as RandomGrade } : {}), ...(startArg ? { start: { spots: "aboveMiddle", market: true, culture: 0, ...JSON.parse(startArg) } as RandomStart } : {}) };
-  const jobs: Job[] = Array.from({ length: Number(n) }, (_, i) => ({ map: `random:${size}-${shapeOf(i)}-${seedWords(start + i)}`, players, game: i, seed: `${seedPrefix}-${size}-${shape}-${i}`, fog: fogArg, ...exploreArg, ...(band ? { band: Number(band) } : {}), ...tried }));
+  const jobs: Job[] = Array.from({ length: Number(n) }, (_, i) => ({ map: `random:${size}-${shapeOf(i)}-${seedWords(start + i)}`, players, game: i, seed: `${seedPrefix}-${size}-${shape}-${i}`, fog: fogArg, ...capArg, ...exploreArg, ...(band ? { band: Number(band) } : {}), ...tried }));
   const rs = await runAll(jobs);
   const r = report(`${n} random maps, ${size} territories, ${shape}`, players, rs);
   if (shape === "all")
@@ -263,7 +266,7 @@ if (args[0] === "--digest") {
   const [map, p] = args[0]!.split(":") as [string, string];
   const players = Number(p);
   const games = Number(args[1] ?? 100);
-  const jobs: Job[] = Array.from({ length: games }, (_, i) => ({ map, players, game: i, seed: `${seedPrefix}-${map}-${players}p-${i}`, fog: fogArg, ...exploreArg }));
+  const jobs: Job[] = Array.from({ length: games }, (_, i) => ({ map, players, game: i, seed: `${seedPrefix}-${map}-${players}p-${i}`, fog: fogArg, ...capArg, ...exploreArg }));
   const rs = await runAll(jobs);
   const r = report(map, players, rs);
   if (json) writeFileSync(json, JSON.stringify({ summary: r, games: rs }, null, 1));

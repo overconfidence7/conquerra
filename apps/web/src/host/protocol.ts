@@ -177,6 +177,17 @@ export interface PauseView {
   news?: { kind: "asked" | "started" | "ready" } | { kind: "failed"; why: "no" | "time"; who: PlayerId[] } | { kind: "ended"; early: boolean };
 }
 
+/**
+ * The loop's F1: an ask to end an online game on points, as everyone at the table is told it: who asked, who has agreed,
+ * who still has to answer, and when it lapses (the room's clock). `asked`: you've asked this turn. `news`: what just
+ * happened.
+ */
+export interface EndView {
+  vote?: { by: PlayerId; endsAt: number; yes: PlayerId[]; waiting: PlayerId[] };
+  asked?: true;
+  news?: { kind: "asked" } | { kind: "ended" } | { kind: "failed"; why: "no" | "time"; who: PlayerId[] };
+}
+
 /** Session 28: a person's note with an offer, at most this many characters (their own words: the game never rewrites them). */
 export const NOTE_MAX = 120;
 
@@ -408,6 +419,8 @@ export type RoomRequest =
   | { id: number; type: "chat"; act: ChatAct }
   /** Session 28: pause by vote: ask, agree or not, and say you're ready to go on. */
   | { id: number; type: "pause"; act: "ask" | "yes" | "no" | "ready" }
+  /** The loop's F1: end the game here, on points: ask, agree or not. */
+  | { id: number; type: "end"; act: "ask" | "yes" | "no" }
   | { id: number; type: "table"; act: TableAct }
   /** Session 27: leave the game for good: a Marshal plays the seat from now on (you can still watch). */
   | { id: number; type: "resign" }
@@ -474,6 +487,8 @@ export interface RoomStart extends Omit<HostStart, "map"> {
   chat?: ChatSync;
   /** Session 28: a pause vote or a pause going on (and your pauses left). */
   pause?: PauseView;
+  /** The loop's F1: a vote to end the game going on, or you've asked this turn. */
+  end?: EndView;
   mapId: string;
   mapVersion: number | null;
   /** Session 33b: a random map's try that passed, so the page makes the map in one try instead of all of them. */
@@ -495,6 +510,8 @@ export type RoomMessage = { now: number } & (
   | { id: number; ok: true; chat: ChatSync }
   /** Session 28: a pause vote or pause changed (a push, or the answer to asking): the table's view of it, and your clock. */
   | { id: number; ok: true; pause: PauseView; clock: TurnClock | null }
+  /** The loop's F1: a vote to end the game changed (a push, or the answer to asking). */
+  | { id: number; ok: true; end: EndView }
 );
 
 /** The game list (the lobby's "Your online games"), from the database. */

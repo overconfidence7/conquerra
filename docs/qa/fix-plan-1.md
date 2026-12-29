@@ -23,7 +23,7 @@ exists in the launch plan. Two cloud sessions do the code work; neither needs Na
 | QA1-24 | missing deal terms void everyone's turn | QA-1a part 1 | terms checked when offered; a throwing seat loses only its own orders, and is told | `d05fd70` |
 | QA1-01 | NaN gold, purse or troops from an order | QA-1a part 1 | A1 and C2 pass and live in the main suite; the three standard-fog checks unchanged | `d05fd70` |
 | QA1-02 | the repository is public | **Nate: stays public**; QA-1c part 1 takes his email and the account details out of the docs | no personal address or account id in tracked docs (`wrangler.jsonc` keeps the id) | `e8b2f32` (the Windows user name left: QA2-08) |
-| QA1-03 | big tables hit the 60-turn cap | **Nate: no hard limit online**; QA-1c part 2 (end by agreement, a safety cap once only bots are left) | room tests of the vote; single player and standard fog unchanged; game lengths with no cap measured | not built (QA-1c stopped): QA2-01, QA-2a |
+| QA1-03 | big tables hit the 60-turn cap | **Nate: no hard limit online**; QA-1c part 2 (end by agreement, a safety cap once only bots are left) | room tests of the vote; single player and standard fog unchanged; game lengths with no cap measured | built Dec 29 (loop F1) |
 | QA1-04 | launch list untouched since Oct 26 | sessions 36 and 37 (as planned) | — | |
 | QA1-05 | lookalike names and chat | QA-1a part 2 | C4 passes; a test with each trick character | `a3a2f51` |
 | QA1-06 | no nesting limit on orders | QA-1a part 1 | a 6-deep chain is dropped; the page's deepest preset still works | `d05fd70` |
@@ -50,7 +50,7 @@ exists in the launch plan. Two cloud sessions do the code work; neither needs Na
 | G4 | admin view of reports | after 37 | — | |
 | G5 | D1 backups never tried | a runbook line now (QA-1a part 4 writes it), a test restore at 36 | — | `4873096` (the runbook line; the test restore waits for 36) |
 | G6 | saves only on the device | after 37 | — | |
-| G7 | the turn cap isn't told to players | with QA1-03 | — | |
+| G7 | the turn cap isn't told to players | with QA1-03 | — | built Dec 29 (loop F1) |
 | G8 | no support line | 37's front page | — | |
 
 ## Nate's answers (Dec 15)

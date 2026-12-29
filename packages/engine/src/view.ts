@@ -1,5 +1,6 @@
 import type { BuildingType } from "@conquerra/content";
 import type { LastSeen } from "./intel";
+import { scoreFor } from "./economy";
 import { indexMap } from "./mapIndex";
 import { coveredBorders, isParty, passageFor } from "./diplomacy";
 import type { Bond, Deal, DealKind, DealRecord, DealTerms, GameContext, GameSettings, GameState, PlayerId, PlayerState, SpyStatus, TerritoryDetail, TerritoryId, WorldEventKind } from "./types";
@@ -82,6 +83,9 @@ export interface PlayerView {
    */
   history?: GameState["history"];
   stats?: GameState["stats"];
+  /** Why the game ended, once it's over; and, if it ended on points, each surviving House's score. */
+  endReason?: NonNullable<GameState["endReason"]>;
+  scores?: Record<PlayerId, number>;
 }
 
 /**
@@ -191,6 +195,13 @@ export function trueDetail(state: GameState, id: TerritoryId): TerritoryDetail {
   };
 }
 
+/** How a finished game ended, and the scores it was decided by when it wasn't the last House standing. */
+function endOf(ctx: GameContext, state: GameState): Pick<PlayerView, "endReason" | "scores"> {
+  if (!state.endReason) return {};
+  if (state.endReason === "lastStanding") return { endReason: state.endReason };
+  return { endReason: state.endReason, scores: Object.fromEntries(state.players.filter((p) => p.eliminatedTurn === null).map((p) => [p.id, scoreFor(ctx, state, p.id)])) };
+}
+
 /** The only thing a client is ever sent: the game as this player is allowed to see it. */
 export function viewFor(ctx: GameContext, state: GameState, player: PlayerId): PlayerView {
   const idx = indexMap(ctx.map);
@@ -251,7 +262,7 @@ export function viewFor(ctx: GameContext, state: GameState, player: PlayerId): P
     spies: (state.spies ?? []).filter((x) => x.owner === player).map((x) => ({ id: x.id, at: x.at, target: x.target, recalled: x.recalled, status: x.status })),
     // (The Fallen's political map shows no troops, so no garrisons either.)
     ...walls(political ? [] : wallViews(ctx, state, (t) => !state.settings.fog || vision.has(t))),
-    ...(state.winner ? { history: JSON.parse(JSON.stringify(state.history ?? [])) as GameState["history"], stats: JSON.parse(JSON.stringify(state.stats ?? {})) as GameState["stats"] } : {}),
+    ...(state.winner ? { history: JSON.parse(JSON.stringify(state.history ?? [])) as GameState["history"], stats: JSON.parse(JSON.stringify(state.stats ?? {})) as GameState["stats"], ...endOf(ctx, state) } : {}),
   };
 }
 

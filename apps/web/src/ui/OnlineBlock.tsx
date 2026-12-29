@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { openOnline, refreshOnline, resignFromList, setOnlineLobby, startOnline } from "../host/onlineActions";
 import { NameField } from "./NameField";
-import type { OnlineGameInfo } from "../host/protocol";
+import { defaultRules } from "@conquerra/content";
+import type { LobbySettings, OnlineGameInfo } from "../host/protocol";
 import { ONLINE_TIMER_CHOICES, timerLabel } from "../logic/timer";
 import { useGame } from "../store";
 import "./online.css";
@@ -21,6 +22,12 @@ export function timeLeft(deadline: number | null, now: number): string {
   const m = Math.ceil(s / 60);
   return m < 60 ? `${m} min left` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""} left`;
 }
+
+/** How an online game ends (the loop's F1, Nate's call of Dec 15), by the lobby's mode. */
+export const onlineEnds = (mode: LobbySettings["mode"]) =>
+  mode === "conquest"
+    ? `A Conquest game ends after ${defaultRules.game.conquestTurnLimitDefault} turns on points, or sooner when one House is left or everyone still playing agrees to end it.`
+    : "Online games have no turn limit. A game ends when one House is left, or when everyone still playing agrees to end it on points.";
 
 /** Finished: the game is over, or your seat left it (you resigned, or a Marshal took it after missed turns). */
 export const finished = (g: OnlineGameInfo) => g.status === "over" || !!g.left;
@@ -159,6 +166,7 @@ export default function OnlineBlock() {
             : "Miss a turn without giving orders and your House holds still that turn."}{" "}
           A turn ends early once you've locked in.
         </span>
+        <span className="muted small">{onlineEnds(lobby.mode)}</span>
         <button
           className="wide"
           disabled={busy || off || !mapReady}

@@ -1,6 +1,6 @@
 export * from "./types";
 export { createGame, dealSeats, layoutFor, type NewGameOptions } from "./setup";
-export { resolveTurn, type TurnObserver } from "./resolve";
+export { endByAgreement, resolveTurn, withTurnCap, type TurnObserver } from "./resolve";
 export { viewFor, trueDetail, copyDetail, seesPolitically, dealView, wallViews, type WallView, type PlayerView, type TerritoryView, type TerritoryDetail, type DealView, type SpyView } from "./view";
 export { spreadTroops, buildingSpot, type SpreadLand } from "./spoils";
 export { emptyStats, landHeld } from "./history";
@@ -57,6 +57,7 @@ export { explainFizzle, explainHold, describeFizzledOrder, fizzleIsQuiet, type P
 export {
   incomeFor,
   upkeepFor,
+  hardCap,
   scoreFor,
   investCost,
   cultureProtection,
@@ -81,6 +82,7 @@ export {
   STATE_MIGRATIONS,
   STATE_VERSION,
   type ReadSave,
+  type GameHistory,
   type SaveFile,
   type SavedGameV1,
   type SaveSummary,

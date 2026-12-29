@@ -2,7 +2,7 @@ import { sha256 } from "@noble/hashes/sha256";
 import { bytesToHex, utf8ToBytes } from "@noble/hashes/utils";
 import { defaultRules, type Rules } from "@conquerra/content";
 import { dealLeaderNames, trimBudgets } from "./leaders";
-import { resolveTurn } from "./resolve";
+import { endByAgreement, resolveTurn, withTurnCap } from "./resolve";
 import { seedRng } from "./rng";
 import { emptyStats, landHeld } from "./history";
 import { createGame, type NewGameOptions } from "./setup";
@@ -40,6 +40,17 @@ export interface SaveSummary {
   fallen: boolean;
 }
 
+/** A game from the start: how it was set up, the rules it was played with, and every turn's orders. */
+export interface GameHistory {
+  setup: NewGameOptions;
+  rules: Rules;
+  turns: OrdersByPlayer[];
+  /** Online: only bots were left as this turn's planning began, so the hard cap came back (`withTurnCap`). */
+  capped?: { turn: number; cap: number };
+  /** Online: everyone still playing agreed to end it on points after the last of `turns` (`endByAgreement`). */
+  agreed?: true;
+}
+
 export interface SaveFile {
   format: typeof SAVE_FORMAT;
   version: typeof SAVE_VERSION;
@@ -56,7 +67,7 @@ export interface SaveFile {
   /** What the host keeps between turns (bot level, the timer, what each seat watched last turn). Up to the host. */
   host?: Record<string, unknown>;
   /** The game from the start, for `pnpm sim --replay`. Missing once a game has carried on under changed rules. */
-  history?: { setup: NewGameOptions; rules: Rules; turns: OrdersByPlayer[] };
+  history?: GameHistory;
   /** Free notes for a bug report: the app version, the bot level, ... */
   notes?: Record<string, string>;
 }
@@ -286,16 +297,19 @@ export function readSave(raw: unknown): ReadSave {
  */
 export function replaySavedGame(
   ctx: GameContext,
-  game: { setup: NewGameOptions; turns: OrdersByPlayer[] },
+  game: Pick<GameHistory, "setup" | "turns" | "capped" | "agreed">,
   fingerprint: string,
   onTurn?: (r: TurnResult, before: GameState) => void,
 ): { state: GameState; matches: boolean } {
   let s = createGame(ctx, game.setup);
   for (const orders of game.turns) {
     if (s.winner) break;
+    if (game.capped?.turn === s.turn) s = withTurnCap(s, game.capped.cap);
     const r = resolveTurn(ctx, s, orders);
     onTurn?.(r, s);
     s = r.state;
   }
+  if (game.capped?.turn === s.turn && !s.winner) s = withTurnCap(s, game.capped.cap);
+  if (game.agreed) s = endByAgreement(ctx, s);
   return { state: s, matches: stateFingerprint(s) === fingerprint };
 }

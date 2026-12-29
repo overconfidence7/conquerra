@@ -1,6 +1,6 @@
 import type { Rules, SpecialistType } from "@conquerra/content";
 import { indexMap } from "./mapIndex";
-import type { GameContext, GameState, PlayerId, Spy, TerritoryId } from "./types";
+import type { GameContext, GameSettings, GameState, PlayerId, Spy, TerritoryId } from "./types";
 
 export interface IncomeBreakdown {
   territories: number;
@@ -123,6 +123,11 @@ export function incomeFor(ctx: GameContext, state: GameState, player: PlayerId):
     specialistUpkeep,
     net: territories + culture + buildings + capital + provinces - upkeep - specialistUpkeep,
   };
+}
+
+/** The last turn this game can run to before it ends on score, or null for no cap (see `GameSettings.turnCap`). */
+export function hardCap(rules: Pick<Rules, "game">, settings: Pick<GameSettings, "turnCap">): number | null {
+  return settings.turnCap === undefined ? rules.game.maxTurnsHard : settings.turnCap;
 }
 
 /** Score used for conquest mode and turn-cap endings: land first, then provinces, a little for gold. */

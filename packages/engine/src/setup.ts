@@ -121,7 +121,10 @@ export function createGame(ctx: GameContext, opts: NewGameOptions): GameState {
     fate: opts.settings?.fate ?? true,
     diplomacy: opts.settings?.diplomacy ?? true,
     spies: opts.settings?.spies ?? true,
+    // (Only when it was chosen: a game that never set it follows the rules' own cap.)
+    ...(opts.settings?.turnCap !== undefined ? { turnCap: opts.settings.turnCap } : {}),
   };
+  if (typeof settings.turnCap === "number" && !(Number.isInteger(settings.turnCap) && settings.turnCap >= 1)) throw new Error("turnCap must be a whole number of turns, at least 1, or null for none");
   if (settings.turnLimit !== null && !(Number.isInteger(settings.turnLimit) && settings.turnLimit >= 1))
     throw new Error("turnLimit must be a whole number of turns, at least 1");
   if (settings.luck < 0 || settings.luck > 1) throw new Error("luck must be between 0 and 1");

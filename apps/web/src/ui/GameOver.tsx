@@ -1,6 +1,7 @@
 import { screenLine } from "@conquerra/content/lines";
 import type { PlayerView } from "@conquerra/engine";
 import { awardsFor, type Award } from "../logic/awards";
+import { endingLine } from "../logic/ending";
 import { houseOf } from "../map/houses";
 import { PowerGraph } from "./PowerGraph";
 import { personaLine, portraitOf } from "./PlayersPanel";
@@ -94,6 +95,7 @@ export function GameOver() {
   const winnerSeat = winner && winner !== "draw" ? seats?.[winner] : undefined;
   const winnerName = winner === "draw" ? null : view.players.find((p) => p.id === winner)?.name;
   const youWon = winner === view.me.id;
+  const ending = endingLine(view);
   const outBy = me.eliminatedBy ? view.players.find((p) => p.id === me.eliminatedBy)?.name : null;
   return (
     <div className={`over ${keyArt ? "with-art" : ""} ${view.winner === view.me.id ? "won" : "lost"}`} style={keyArt ? ({ "--key-art": `url("${keyArt}")` } as React.CSSProperties) : undefined}>
@@ -116,6 +118,8 @@ export function GameOver() {
           {me.eliminatedTurn !== null && ` You were knocked out on turn ${me.eliminatedTurn}${outBy ? ` by ${outBy}` : ""}.`}
           {fastForwarded > 0 && ` The bots fought on for ${fastForwarded} more turn${fastForwarded === 1 ? "" : "s"}.`}
         </p>
+        {/* It ended on points: why, and the scores it went by. */}
+        {ending && <p className="small">{ending}</p>}
         <button className="primary big" onClick={playAgain}>
           Play again
         </button>

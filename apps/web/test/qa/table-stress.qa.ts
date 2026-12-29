@@ -57,7 +57,8 @@ describe("S1. the deadline race", () => {
       const key = `${step.offset >= 0 ? "+" : ""}${step.offset} ms${step.offset === 0 ? (step.alarmFirst ? " (alarm first)" : " (message first)") : ""}`;
       const how = answer && "ok" in answer ? (answer.ok ? "ok" : `refused: ${(answer as { error?: string }).error}`) : "no answer";
       (outcomes[key] ??= {})[how] = (outcomes[key]![how] ?? 0) + 1;
-      if (t.room.table!.over) console.log(`[S1] the game ended as turn ${turn} resolved: ${t.room.table!.fullState.endReason} (an online table still has the 60-turn cap: QA-1c part 2 isn't built)`);
+      // (Since the loop's F1 an online table has no turn cap: the race runs its turns unless a House wins.)
+      if (t.room.table!.over) problems.push(...(t.room.table!.fullState.endReason === "lastStanding" ? [] : [`turn ${turn}: the game ended early: ${t.room.table!.fullState.endReason}`]));
       else if (after !== turn + 1) problems.push(`${key}: turn ${turn} -> ${after} (Nate's lock-in ${JSON.stringify(nateAns).slice(0, 160)}; Kit's ${JSON.stringify(answer).slice(0, 160)}; waiting on ${JSON.stringify(t.room.table!.waitingOn)}; paused ${t.room.table!.isPausedOnline})`);
       if (updates > 2) problems.push(`${key}: Kit got ${updates} updates for one turn`);
       done++;

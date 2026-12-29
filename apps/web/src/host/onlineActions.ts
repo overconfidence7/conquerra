@@ -5,6 +5,7 @@ import type { HostStart, OnlineGameInfo, TableAct, TableView } from "./protocol"
 import { applyTalks } from "../logic/peopleDeals";
 import { applyChat, chatGame, resetChat } from "../ui/chat/chatStore";
 import { pauseLine, usePause } from "../ui/pause/pause";
+import { endVoteLine, useEndVote } from "../ui/pause/endVote";
 
 /**
  * The page's online actions (session 26): the lobby's Online block and a "?game=" link call these. They live apart
@@ -142,6 +143,14 @@ function openWith(begin: (host: RemoteHost) => Promise<HostStart>): Promise<bool
     const line = pauseLine(p, useGame.getState().view);
     usePause.setState({ view: p });
     if (clock !== undefined) useGame.setState({ clock });
+    if (line) host.say(line);
+  });
+  // The loop's F1: a vote to end the game on points: its card follows the room, and what came of it is said to everyone.
+  useEndVote.setState({ view: null, asking: false, act: (a) => host.endAct(a).catch((e: Error) => host.say(e.message, false)) });
+  host.onEnd((e) => {
+    if (tableHost !== host) return;
+    const line = endVoteLine(e, useGame.getState().view);
+    useEndVote.setState({ view: e });
     if (line) host.say(line);
   });
   // Session 28: offers between people as they change: the deal card and the map follow, and the news is said quietly.

@@ -1,5 +1,5 @@
 import type { MarshalJudgement, Personality, SpecialistType } from "@conquerra/content";
-import { expectBattle, fewestToTake, investCost, isRecruitSiteIn, leaderAt, passageFor, type GameContext, type Order, type PlayerId, type PlayerView, type ReplayEvent, type TerritoryId } from "@conquerra/engine";
+import { expectBattle, fewestToTake, hardCap, investCost, isRecruitSiteIn, leaderAt, passageFor, type GameContext, type Order, type PlayerId, type PlayerView, type ReplayEvent, type TerritoryId } from "@conquerra/engine";
 import { BREAKTHROUGH_MARGIN, chainOn, readBoard, type Board, type CaptainOptions } from "../board";
 import { captainSpoils, missionPull, missionSpend, spoilsOrder } from "../cards";
 import { respectDeals, withoutDeals } from "../diplomacy";
@@ -384,7 +384,7 @@ function planMoves(
     const RP = typeof J.realmPlan === "object" ? J.realmPlan : null;
     const S = marshalData.leaders.steward;
     const cfg = RP && S.plan ? { ...S, plan: { ...S.plan, rush: RP.rush, steady: RP.steady } } : S;
-    for (const o of planSteward(b, cfg, { kind: "realm" }, budget, id, taken, rules.game.maxTurnsHard, asked, null, B.walls, plan)) {
+    for (const o of planSteward(b, cfg, { kind: "realm" }, budget, id, taken, hardCap(rules, view.settings) ?? Infinity, asked, null, B.walls, plan)) {
       spend(o);
       gold -= o.kind === "build" ? rules.buildings[o.building].cost : o.kind === "invest" ? (investCost(rules, seen(o.territory)!.culture) ?? 0) : 0;
       if (o.kind === "recruit" && typeof o.count === "number") gold -= o.count * troopCost;

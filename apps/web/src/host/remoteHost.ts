@@ -1,7 +1,7 @@
 import type { MapDef } from "@conquerra/content";
 import type { Order, PlayerView } from "@conquerra/engine";
 import { chronicleOf } from "../logic/chronicleKeep";
-import type { ChatAct, ChatSync, PauseView, GameHost, HostStart, HostUpdate, LeaderOrders, LobbySettings, NewOnlineGame, PeopleOffer, ProposeAnswer, RoomBody, RoomMessage, RoomRequest, RoomStart, TableAct, TableView, TurnReport } from "./protocol";
+import type { ChatAct, ChatSync, PauseView, EndView, GameHost, HostStart, HostUpdate, LeaderOrders, LobbySettings, NewOnlineGame, PeopleOffer, ProposeAnswer, RoomBody, RoomMessage, RoomRequest, RoomStart, TableAct, TableView, TurnReport } from "./protocol";
 
 /**
  * The online host (session 26): the same `GameHost` the page uses for single player, but the game runs in its room
@@ -84,6 +84,9 @@ export interface RemoteHost extends GameHost {
   onPause(listener: (pause: PauseView, clock: HostUpdate["clock"] | undefined) => void): void;
   /** Session 28: ask for a pause, answer the vote, or say you're ready. */
   pauseAct(act: "ask" | "yes" | "no" | "ready"): Promise<void>;
+  /** The loop's F1: the vote to end the game on points as it changes (times on this device's clock), and your part in it. */
+  onEnd(listener: (end: EndView) => void): void;
+  endAct(act: "ask" | "yes" | "no"): Promise<void>;
 }
 
 export function createRemoteHost(opts: RemoteHostOptions = {}): RemoteHost {
@@ -114,6 +117,12 @@ export function createRemoteHost(opts: RemoteHostOptions = {}): RemoteHost {
     const c = clock === undefined ? undefined : clock && { ...clock, endsAt: clock.endsAt + shift };
     pausers.forEach((f) => f(local, c));
   };
+  /** The loop's F1: a vote to end the game, likewise. */
+  const enders: ((end: EndView) => void)[] = [];
+  const gotEnd = (e: EndView, roomNow: number) => {
+    const local: EndView = e.vote ? { ...e, vote: { ...e.vote, endsAt: e.vote.endsAt - roomNow + Date.now() } } : e;
+    enders.forEach((f) => f(local));
+  };
   let chatLast = 0;
   const gotChat = (sync: ChatSync) => {
     for (const l of sync.lines) chatLast = Math.max(chatLast, l.id);
@@ -127,6 +136,12 @@ export function createRemoteHost(opts: RemoteHostOptions = {}): RemoteHost {
   let nextId = 1;
   /** The turn the page has (a reconnect that finds a later one delivers it). */
   let knownTurn = 0;
+  /** The page knows the game is over (a reconnect that finds it over delivers that: the turn number may not have moved). */
+  let knownOver = false;
+  const know = (u: Pick<HostUpdate, "view">) => {
+    knownTurn = Math.max(knownTurn, u.view.turn);
+    knownOver ||= u.view.winner !== null;
+  };
   let map: MapDef | null = null;
   /** The first "where are we", which opens the game. */
   let opening: { resolve: (s: HostStart) => void; reject: (e: Error) => void } | null = null;
@@ -201,27 +216,31 @@ export function createRemoteHost(opts: RemoteHostOptions = {}): RemoteHost {
     if (s.chat) gotChat(s.chat);
     // (No pause going on: the page's pause card goes, if it had one.)
     gotPause(s.pause ?? { left: 3 }, undefined, roomNow);
+    gotEnd(s.end ?? {}, roomNow);
     if (opening) {
       const o = opening;
       opening = null;
       try {
         const start = await startFrom(s, roomNow);
         knownTurn = start.view.turn;
+        knownOver = start.view.winner !== null;
         o.resolve(start);
       } catch (e) {
         o.reject(e instanceof Error ? e : new Error(String(e)));
       }
-    } else if (s.view.turn > knownTurn) {
+    } else if (s.view.turn > knownTurn || (s.view.winner !== null && !knownOver)) {
       // (The turns it missed join the Chronicle: the room sent them, or the reports arrive as updates.)
       keepChronicle(s);
       // Turns went by while we were away: the last one arrives as if it had just resolved (its replay plays from
       // where you last saw the board).
-      knownTurn = s.view.turn;
+      // (A game ended by agreement brings no new turn: the last one, already watched, doesn't play again.)
+      const replay = s.replay && s.replay.report.turn >= knownTurn ? s.replay : undefined;
+      know(s);
       const u: HostUpdate = onOurClock(
         {
           playerId: s.playerId,
           view: s.view,
-          report: s.replay?.report ?? null,
+          report: replay?.report ?? null,
           fastForwarded: s.fastForwarded,
           clock: s.clock,
           generalOrders: s.generalOrders,
@@ -230,7 +249,7 @@ export function createRemoteHost(opts: RemoteHostOptions = {}): RemoteHost {
           ...(s.seats ? { seats: s.seats } : {}),
           ...(s.fair ? { fair: s.fair } : {}),
           ...(s.people ? { people: s.people } : {}),
-          ...(s.replay ? { before: s.replay.before } : {}),
+          ...(replay ? { before: replay.before } : {}),
           ...(s.leadersBack ? { leadersBack: s.leadersBack } : {}),
           ...(s.leftSeats ? { leftSeats: s.leftSeats } : {}),
           ...(s.talks ? { talks: s.talks } : {}),
@@ -278,7 +297,7 @@ export function createRemoteHost(opts: RemoteHostOptions = {}): RemoteHost {
     if ("pushed" in m) {
       const u = onOurClock(m.pushed, m.now);
       addToChronicle(u);
-      knownTurn = Math.max(knownTurn, u.view.turn);
+      know(u);
       autoLock.forEach((f) => f(u));
       return;
     }
@@ -293,6 +312,16 @@ export function createRemoteHost(opts: RemoteHostOptions = {}): RemoteHost {
     // Session 28: pause by vote (a push, or the answer to asking).
     if ("pause" in m) {
       gotPause(m.pause, m.clock, m.now);
+      const w = pending.get(m.id);
+      if (w) {
+        pending.delete(m.id);
+        w.resolve(undefined);
+      }
+      return;
+    }
+    // The loop's F1: a vote to end the game (likewise).
+    if ("end" in m) {
+      gotEnd(m.end, m.now);
       const w = pending.get(m.id);
       if (w) {
         pending.delete(m.id);
@@ -330,7 +359,7 @@ export function createRemoteHost(opts: RemoteHostOptions = {}): RemoteHost {
     if ("update" in m) {
       const u = onOurClock(m.update, m.now);
       addToChronicle(u);
-      knownTurn = Math.max(knownTurn, u.view.turn);
+      know(u);
       p.resolve(u);
     } else if ("table" in m) {
       tables.forEach((f) => f(m.table));
@@ -405,6 +434,8 @@ export function createRemoteHost(opts: RemoteHostOptions = {}): RemoteHost {
     chatAct: (act) => ask<ChatSync>({ type: "chat", act }),
     onPause: (f) => void pausers.push(f),
     pauseAct: (act) => ask<void>({ type: "pause", act }),
+    onEnd: (f) => void enders.push(f),
+    endAct: (act) => ask<void>({ type: "end", act }),
     tableAct: (act) => ask<TableView>({ type: "table", act }),
     resign: () => ask<HostUpdate>({ type: "resign" }),
     turnReplay: (turn) => ask<{ before: PlayerView; report: TurnReport }>({ type: "turnReplay", turn }),

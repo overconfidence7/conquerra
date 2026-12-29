@@ -35,8 +35,8 @@ interface PauseState {
 
 export const usePause = create<PauseState>(() => ({ view: null, asking: false, act: null }));
 
-const nameIn = (view: PlayerView | null, id: PlayerId) => (view?.me.id === id ? "you" : (view?.players.find((p) => p.id === id)?.name ?? id));
-const list = (names: string[]) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : (names[0] ?? ""));
+export const nameIn = (view: PlayerView | null, id: PlayerId) => (view?.me.id === id ? "you" : (view?.players.find((p) => p.id === id)?.name ?? id));
+export const list = (names: string[]) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : (names[0] ?? ""));
 
 /** The room's pause news, as a line for this page (or null: the cards say it). */
 export function pauseLine(p: PauseView, view: PlayerView | null): string | null {
@@ -55,7 +55,7 @@ export function pauseLine(p: PauseView, view: PlayerView | null): string | null 
 }
 
 /** "12:40": what's left of a pause or a vote, ticking. */
-function useLeft(endsAt: number | undefined) {
+export function useLeft(endsAt: number | undefined) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     if (endsAt === undefined) return;

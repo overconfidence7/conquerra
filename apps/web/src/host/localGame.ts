@@ -39,6 +39,9 @@ import {
   replayFor,
   resolveTurn,
   viewFor,
+  endByAgreement,
+  withTurnCap,
+  type GameHistory,
   type GameContext,
   type GameState,
   type Budget,
@@ -210,7 +213,7 @@ export interface LocalHostData {
    * the fields above instead, so its saves are as they were), and the room's clock.
    */
   people?: Record<PlayerId, PersonData>;
-  online?: { deadline: number | null; opensAt: number | null; pause?: PauseState };
+  online?: { deadline: number | null; opensAt: number | null; pause?: PauseState; end?: EndState };
 }
 
 /** The bots' diplomacy for one turn: their propose/answer orders, and the offers they made to people. */
@@ -245,10 +248,37 @@ export type PauseNews = { kind: "asked" | "started" | "ready" } | { kind: "faile
 export const PAUSE_TEXT = {
   notNow: "A pause can be asked for during the planning window only.",
   busy: "A pause is already being asked for, or is on.",
+  voting: "The table is voting on whether to end the game. Ask when that's done.",
   used: `You've used your ${PAUSES_EACH} pauses this game.`,
   noVote: "There's no pause to answer.",
   notPaused: "The game isn't paused.",
 } as const;
+
+/**
+ * The loop's F1 (Nate, Dec 15): online games have no turn limit. They end when one House is left, or when everyone still
+ * playing agrees to end it on points. The ask works as the pause's: a minute to answer, one at a time, and one ask a
+ * person a turn. `asked`: who has asked this turn.
+ */
+export const END_VOTE_MS = PAUSE_VOTE_MS;
+export interface EndState {
+  vote?: { by: PlayerId; endsAt: number; yes: PlayerId[] };
+  asked: PlayerId[];
+}
+
+/** What happened to an ask to end the game (the room tells the table). `time`: silence, or the turn moved on first. */
+export type EndNews = { kind: "asked" } | { kind: "ended" } | { kind: "failed"; why: "no" | "time"; who: PlayerId[] };
+
+/** Why the game can't be ended on points right now (the voice guide applies). */
+export const END_TEXT = {
+  notNow: "You can ask to end the game during the planning window only.",
+  tooSoon: "Everyone starts level, so there's nothing to score yet. You can ask from turn 2.",
+  busy: "The table is already voting, or paused. Ask when that's done.",
+  asked: "You've already asked this turn. You can ask again next turn.",
+  noVote: "There's no vote to answer.",
+} as const;
+
+/** Online: with only bots left, the game still ends: at most this many turns more. */
+export const BOTS_ONLY_TURNS = 60;
 
 /**
  * QA session 1a (QA1-23): told to a person whose orders made the turn fail to play (the room found whose by trying each
@@ -393,7 +423,7 @@ export class LocalGame {
   private readonly botLevel: BotChoice;
   private readonly showPersonalities: boolean;
   /** How the game was set up, the rules and every turn's orders, so `pnpm sim --replay` can play a save back. */
-  private history: { setup: NewGameOptions; rules: typeof defaultRules; turns: OrdersByPlayer[] } | null;
+  private history: GameHistory | null;
   private readonly autosave?: (save: SaveFile) => void;
   /** What each seat watched in the last replay (from its own seat): the bots', and the people's for their generals. */
   private lastTurn = new Map<string, ReplayEvent[]>();
@@ -403,6 +433,10 @@ export class LocalGame {
   private ranNow: PlayerId[] = [];
   /** Online (session 28): a pause vote, a pause, and who has used how many. */
   private pauseState: PauseState = { used: {} };
+  /** Online: an ask to end the game on points, and who has asked this turn. */
+  private endState: EndState = { asked: [] };
+  /** Online: votes the turn's end cut short (the room tells the table, so no card stays up), taken once. */
+  private cutShort: { pause: boolean; end: EndNews | null } = { pause: false, end: null };
   /** Session 29: your council asks questions (online; single player once it has the council chat). */
   council: boolean;
 
@@ -506,6 +540,8 @@ export class LocalGame {
           turnTimerSeconds: settings.turnSeconds ?? defaultRules.game.turnTimerSecondsMax,
           fate: settings.fate ?? true,
           diplomacy: settings.diplomacy ?? true,
+          // Online there's no turn limit (Nate, Dec 15). Single player says nothing, so it keeps the rules' own.
+          ...(table ? { turnCap: null } : {}),
         },
         // A harder capital spot starts with extra troops (session 23), and goes to a bot before a person (session 25;
         // always since 25b, no lobby row). The setup keeps the rule, so a save replays as it was played.
@@ -528,6 +564,7 @@ export class LocalGame {
       this.deadline = host.online.deadline;
       this.opensAt = host.online.opensAt;
       if (host.online.pause) this.pauseState = host.online.pause;
+      if (host.online.end) this.endState = host.online.end;
     }
     // Continue puts back the orders each person had queued on this turn (and, online, whether they'd locked in).
     for (const person of this.people.values()) {
@@ -612,6 +649,7 @@ export class LocalGame {
    * the longest replay at the table plus 10 s), and save the game (Continue, or the room's storage, picks it up).
    */
   private startClock(replayMs: number, autosave = true) {
+    this.capBots();
     // The bots talk first (offers between them answered at once; offers to people wait for them), then each person's
     // generals plan.
     if (this.talk.turn !== this.state.turn) this.botTalks();
@@ -635,6 +673,18 @@ export class LocalGame {
     // (Single player's autosave goes when the game ends; an online room keeps its game to the end, session 27: a room
     // that wakes after a deploy must find the game over, not the turn before it.)
     if (autosave && !this.trying && (!this.state.winner || this.online)) this.autosave?.(this.snapshot());
+  }
+
+  /**
+   * Online, the room's safety net: nobody at the table is still playing, so nobody can agree to end it: the hard cap
+   * comes back, and the bots play on for `BOTS_ONLY_TURNS` turns at most. (A game made before online games lost their
+   * cap has its own still.)
+   */
+  private capBots() {
+    if (!this.online || this.state.winner || this.state.settings.turnCap !== null || this.living.length) return;
+    const capped = { turn: this.state.turn, cap: this.state.turn + BOTS_ONLY_TURNS };
+    this.state = withTurnCap(this.state, capped.cap);
+    if (this.history) this.history = { ...this.history, capped };
   }
 
   /** The current turn's clock, for the page's countdown (with the time left while paused). */
@@ -1155,8 +1205,11 @@ export class LocalGame {
       talkChanged: new Set(this.talkChanged),
       ranNow: [...this.ranNow],
       pauseState: this.pauseState,
+      endState: this.endState,
+      cutShort: this.cutShort,
       cloudLifted: this.cloudLifted,
-      history: this.history?.turns.length ?? 0,
+      history: this.history,
+      turns: this.history?.turns.length ?? 0,
       clock: { deadline: this.deadline, opensAt: this.opensAt, pausedLeft: this.pausedLeft },
       leftNow: this.leftNow.length,
       people: [...this.people.values()].map((p) => ({ p, copy: { ...p }, chronicle: p.chronicle.length })),
@@ -1173,7 +1226,10 @@ export class LocalGame {
     this.ranNow = cp.ranNow;
     this.pauseState = cp.pauseState;
     this.cloudLifted = cp.cloudLifted;
-    if (this.history) this.history.turns.length = cp.history;
+    this.endState = cp.endState;
+    this.cutShort = cp.cutShort;
+    this.history = cp.history;
+    if (this.history) this.history.turns.length = cp.turns;
     ({ deadline: this.deadline, opensAt: this.opensAt, pausedLeft: this.pausedLeft } = cp.clock);
     this.leftNow.length = cp.leftNow;
     for (const { p, copy, chronicle } of cp.people) {
@@ -1250,8 +1306,11 @@ export class LocalGame {
       longest = Math.max(longest, buildTimeline(report.events).total);
     }
     this.ranNow = [];
-    // (A vote or pause belongs to the planning window that just ended.)
+    // (A vote or pause belongs to the planning window that just ended. One still open didn't pass.)
+    const v = this.endState.vote;
+    this.cutShort = { pause: this.cutShort.pause || !!this.pauseState.vote, end: v ? { kind: "failed", why: "time", who: this.living.filter((id) => !v.yes.includes(id)) } : this.cutShort.end };
     this.pauseState = { used: this.pauseState.used };
+    this.endState = { asked: [] };
     beforeNextTurn?.();
     this.startClock(longest);
     return reports;
@@ -1373,7 +1432,8 @@ export class LocalGame {
   get alarmAt(): number | null {
     if (this.state.winner) return null;
     if (this.pauseState.paused) return this.pauseState.paused.endsAt;
-    const v = this.pauseState.vote?.endsAt ?? null;
+    // (One vote at a time: a pause's, or one to end the game.)
+    const v = this.pauseState.vote?.endsAt ?? this.endState.vote?.endsAt ?? null;
     if (v !== null && this.deadline !== null) return Math.min(v, this.deadline);
     return v ?? this.deadline;
   }
@@ -1396,6 +1456,7 @@ export class LocalGame {
     if (!this.living.includes(by)) return { error: PAUSE_TEXT.notNow };
     if (!this.planning()) return { error: PAUSE_TEXT.notNow };
     if (this.pauseState.vote || this.pauseState.paused) return { error: PAUSE_TEXT.busy };
+    if (this.endState.vote) return { error: PAUSE_TEXT.voting };
     if ((this.pauseState.used[by] ?? 0) >= PAUSES_EACH) return { error: PAUSE_TEXT.used };
     this.pauseState.vote = { by, endsAt: this.now() + PAUSE_VOTE_MS, yes: [by] };
     // Bots agree at once; with nobody else to ask, it starts now.
@@ -1467,6 +1528,68 @@ export class LocalGame {
     return null;
   }
 
+  // ---------- The loop's F1: ending an online game by agreement ----------
+
+  get endInfo(): Readonly<EndState> {
+    return this.endState;
+  }
+
+  /** Votes a turn's end cut short, once: was a pause's open, and what became of one to end the game. */
+  takeCutShort(): { pause: boolean; end: EndNews | null } {
+    const out = this.cutShort;
+    this.cutShort = { pause: false, end: null };
+    return out;
+  }
+
+  /** Someone still playing asks to end the game here, on points. Alone with bots, it ends at once (bots don't vote). */
+  askEnd(by: PlayerId): { error: string } | { news: EndNews } {
+    if (!this.living.includes(by) || !this.planning()) return { error: END_TEXT.notNow };
+    if (this.state.turn < 2) return { error: END_TEXT.tooSoon };
+    if (this.pauseState.vote || this.pauseState.paused || this.endState.vote) return { error: END_TEXT.busy };
+    if (this.endState.asked.includes(by)) return { error: END_TEXT.asked };
+    // (The vote is over when the turn is, if that's sooner than its minute.)
+    this.endState = { asked: [...this.endState.asked, by], vote: { by, endsAt: Math.min(this.now() + END_VOTE_MS, this.deadline ?? Infinity), yes: [by] } };
+    return { news: this.settleEnd() ?? { kind: "asked" } };
+  }
+
+  /** A person answers. One No and the game goes on; everyone still playing yes, and it's over. */
+  answerEnd(by: PlayerId, yes: boolean): { error: string } | { news: EndNews | null } {
+    const v = this.endState.vote;
+    if (!v || !this.living.includes(by)) return { error: END_TEXT.noVote };
+    // (A minute that ran out before its alarm came: silence already answered.)
+    if (this.now() >= v.endsAt) return { news: this.tickEnd() };
+    if (!yes) {
+      this.endState = { asked: this.endState.asked };
+      return { news: { kind: "failed", why: "no", who: [by] } };
+    }
+    if (!v.yes.includes(by)) this.endState = { ...this.endState, vote: { ...v, yes: [...v.yes, by] } };
+    return { news: this.settleEnd() };
+  }
+
+  /** The room woke, or someone left: does an open vote end the game now, or is its minute up? What happened, or null. */
+  tickEnd(): EndNews | null {
+    const v = this.endState.vote;
+    if (!v) return null;
+    if (this.now() < v.endsAt) return this.settleEnd();
+    this.endState = { asked: this.endState.asked };
+    return { kind: "failed", why: "time", who: this.living.filter((id) => !v.yes.includes(id)) };
+  }
+
+  /** Everyone still playing has agreed: the game is over here, on score, and saved so. */
+  private settleEnd(): EndNews | null {
+    const v = this.endState.vote;
+    const living = this.living;
+    if (!v || !living.length || !living.every((id) => v.yes.includes(id))) return null;
+    this.state = endByAgreement(this.ctx, this.state);
+    if (this.history) this.history = { ...this.history, agreed: true };
+    this.endState = { asked: [] };
+    this.deadline = this.opensAt = null;
+    // (The turn being planned is never played: its orders and locks go.)
+    for (const p of this.people.values()) Object.assign(p, { saved: [], savedPaused: [], touched: false, locked: false });
+    this.autosave?.(this.snapshot());
+    return { kind: "ended" };
+  }
+
   /**
    * Time's up? Then lock in your saved orders, exactly as if you had pressed Lock in, and return the result for
    * the page. Otherwise null.
@@ -1510,6 +1633,8 @@ export class LocalGame {
     let s = createGame(this.ctx, this.history.setup);
     for (const orders of this.history.turns) {
       if (s.winner) break;
+      const capped = this.history.capped;
+      if (capped?.turn === s.turn) s = withTurnCap(s, capped.cap);
       const r = resolveTurn(this.ctx, s, orders);
       if (s.turn === turn) return { before: viewFor(this.ctx, s, id), report: { turn, events: replayFor(this.ctx, s, r, id) } };
       s = r.state;
@@ -1591,7 +1716,7 @@ export class LocalGame {
       const people: Record<PlayerId, PersonData> = {};
       for (const p of this.people.values())
         people[p.id] = { queued: queuedOf(p), chronicle: p.chronicle, leaderMemory: p.leaderMemory, voiceMemory: p.voiceMemory, touched: p.touched, locked: p.locked, leadersRun: p.leadersRun, ...(p.last ? { last: p.last } : {}), ...(p.own ? { own: p.own } : {}), ...(p.missed ? { missed: p.missed } : {}), ...(p.left ? { left: p.left } : {}) };
-      host = { ...base, talk: this.talk, people, online: { deadline: this.deadline, opensAt: this.opensAt, ...(this.pauseState.vote || this.pauseState.paused || Object.keys(this.pauseState.used).length ? { pause: this.pauseState } : {}) } };
+      host = { ...base, talk: this.talk, people, online: { deadline: this.deadline, opensAt: this.opensAt, ...(this.pauseState.vote || this.pauseState.paused || Object.keys(this.pauseState.used).length ? { pause: this.pauseState } : {}), ...(this.endState.vote || this.endState.asked.length ? { end: this.endState } : {}) } };
     } else {
       const you = this.person(HUMAN_ID);
       host = { ...base, queued: queuedOf(you), talk: this.talk, chronicle: you.chronicle, leaderMemory: you.leaderMemory, voiceMemory: you.voiceMemory, ...(you.last ? { last: you.last } : {}) };
@@ -1609,7 +1734,7 @@ export class LocalGame {
     return (this.botLevel === "recruit" ? recruitBot : captainBot).plan(this.ctx, viewFor(this.ctx, this.state, id));
   }
 
-  /** Knocked out: the bots play on to the end (the engine's turn cap guarantees one). */
+  /** Knocked out: the bots play on to the end (single player's turn cap guarantees one). */
   finish(): HostUpdate {
     if (!this.isOut(HUMAN_ID) && !this.state.winner) throw new RoomRefusal("You're still in the game");
     let report: HostUpdate["report"] = null;

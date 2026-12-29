@@ -5,6 +5,7 @@ import {
   isMilitaryCommand,
   isRecruitSiteIn,
   leaderAt,
+  hardCap,
   leaderKey,
   type GameContext,
   type Instruction,
@@ -273,7 +274,7 @@ export function planLeaders(req: LeadersRequest): LeadersPlan {
       if (!isMilitaryCommand(command!)) {
         const spare = { left: 0 };
         const spend = (board: Board, purse: number, out: { left: number }, places: Set<TerritoryId>, newId: () => string) =>
-          planSteward(board, marshalData.leaders.steward, command as StewardCommand, purse, newId, places, ctx.rules.game.maxTurnsHard, asked, l.personality ?? null, req.walls, { planned: req.planned ?? true, leaderAt: leaderAt(view.me, { kind: "leader", of: view.me.id }), out });
+          planSteward(board, marshalData.leaders.steward, command as StewardCommand, purse, newId, places, hardCap(ctx.rules, view.settings) ?? Infinity, asked, l.personality ?? null, req.walls, { planned: req.planned ?? true, leaderAt: leaderAt(view.me, { kind: "leader", of: view.me.id }), out });
         const bought = spend(b, purseOf(l), spare, taken, () => `${prefix}x${n++}`);
         mine = own(bought);
         // Nothing worth building (session 23, Nate): what's over two turns of its budget goes back to you, unless it's

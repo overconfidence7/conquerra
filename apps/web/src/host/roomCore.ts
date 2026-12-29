@@ -4,7 +4,7 @@ import { PEOPLE_HOUSES } from "../map/houses";
 
 /** Session 34: the most people at one table (up to 20 seats; the rest are bots). */
 export const MAX_PEOPLE = 10;
-import { HELD_GROUND_TEXT, LocalGame, ORDERS_UNREADABLE, PAUSES_EACH, PEOPLE_DEAL_TEXT, type PauseNews, type PersonSeat, type SeatLeft } from "./localGame";
+import { HELD_GROUND_TEXT, LocalGame, ORDERS_UNREADABLE, PAUSES_EACH, PEOPLE_DEAL_TEXT, type EndNews, type PauseNews, type PersonSeat, type SeatLeft } from "./localGame";
 import { cleanName } from "./names";
 import { RoomRefusal, UNEXPECTED_TEXT } from "./refusal";
 import { TABLE_TEXT } from "./roomText";
@@ -12,7 +12,7 @@ import { SAFETY_LIMITS, SAFETY_TEXT } from "./safetyText";
 import { CHAT_TEXT, ChatRoom, type ChatBotSeat, type ChatSeat } from "./chatRoom";
 import { ASK_TEXT, botReply, groupAnswer, offerAnswered, sayOptions, tableTalk, youAndBot } from "./botChat";
 import { lines } from "@conquerra/content/lines";
-import { REPORT_REASONS, type ChatAct, type ChatSync, type ChatView, type HostUpdate, type OfferEnd, type LobbySettings, type PauseView, type ReportReason, type RoomMessage, type RoomRequest, type RoomStart, type TableAct, type TableView } from "./protocol";
+import { REPORT_REASONS, type ChatAct, type ChatSync, type ChatView, type EndView, type HostUpdate, type OfferEnd, type LobbySettings, type PauseView, type ReportReason, type RoomMessage, type RoomRequest, type RoomStart, type TableAct, type TableView } from "./protocol";
 
 /**
  * Everything an online game's room does (session 26), in one place and with no Cloudflare in it: the game (the same
@@ -923,6 +923,8 @@ export class RoomCore {
       ...(this.chatFor(seat, chatHave) ?? {}),
       // Session 28: a pause vote or a pause going on, and your pauses left.
       ...(g.pauseInfo.vote || g.pauseInfo.paused || g.pauseInfo.used[seat] ? { pause: this.pauseView(seat) } : {}),
+      // (And a vote to end the game, or that you've asked for one this turn.)
+      ...(!g.over && (g.endInfo.vote || g.endInfo.asked.includes(seat)) ? { end: this.endView(seat) } : {}),
     };
   }
 
@@ -1018,6 +1020,13 @@ export class RoomCore {
           this.tellPause(done.news, seat);
           return;
         }
+        case "end": {
+          const done = req.act === "ask" ? g.askEnd(seat) : req.act === "yes" || req.act === "no" ? g.answerEnd(seat, req.act === "yes") : { error: "That can't be done with a vote." };
+          if ("error" in done) throw new RoomRefusal(done.error);
+          this.reply(seat, { id: req.id, ok: true, end: this.endView(seat, done.news) });
+          this.tellEnd(done.news, seat);
+          return;
+        }
         case "propose": {
           // Session 28: to a person, the room relays it (they answer in their own time); to a bot, it answers at once.
           const to = req.offer && typeof req.offer === "object" ? req.offer.to : undefined;
@@ -1077,7 +1086,23 @@ export class RoomCore {
       } catch (again) {
         this.io.log(`game ${this.meta?.gameId ?? "?"}: and the game list couldn't be told: ${again instanceof Error ? again.message : String(again)}`);
       }
-      if (this.game && !this.game.over) this.io.wakeAt(this.now() + ALARM_RETRY_MS);
+      if (this.game) {
+        if (!this.game.over) this.io.wakeAt(this.now() + ALARM_RETRY_MS);
+      } else if (await this.hasGame()) {
+        // (QA2-09: it failed before the game was loaded, so nothing above set the clock: the table would wait for
+        // someone to open the game. It tries again in a minute instead.)
+        this.io.log("the game couldn't be loaded: the alarm tries again in a minute");
+        this.io.wakeAt(this.now() + ALARM_RETRY_MS);
+      }
+    }
+  }
+
+  /** Does this room keep a game? (A storage that can't say is taken as yes: the retry costs nothing, a lost clock does.) */
+  private async hasGame(): Promise<boolean> {
+    try {
+      return !!(await this.store.get("meta"));
+    } catch {
+      return true;
     }
   }
 
@@ -1093,6 +1118,10 @@ export class RoomCore {
       this.saveNow();
       this.tellPause(news);
     }
+    // (Or a vote to end the game: its minute is up. It could also end here, the last one it waited on having left.)
+    const end = g.tickEnd();
+    if (end) this.tellEnd(end);
+    if (g.over) return;
     const resolved = this.timed(() => g.expireTable());
     if (resolved) this.deliver(resolved, new Map());
     // (Session 29: or the window opened: "your turn" for anyone not here, then the alarm for the deadline.)
@@ -1133,6 +1162,10 @@ export class RoomCore {
     for (const seat of this.g.takeHeldGround()) this.reply(seat, { id: 0, ok: true, notice: HELD_GROUND_TEXT });
     if (this.game?.over) this.io.log(`game ${this.meta!.gameId}: over on turn ${this.game.turn}, seed revealed`);
     this.announceLeft();
+    // A vote still open when the turn resolved didn't pass: its card goes, and the table is told.
+    const cut = this.g.takeCutShort();
+    if (cut.pause) this.tellPause(null);
+    if (cut.end && !this.g.over) this.tellEnd(cut.end);
     this.afterChange();
     // Session 29: the bots have their say about the turn (each reader their own lines), once it's sent.
     this.writing = this.writing.then(() => this.botsTalk()).catch((e) => this.io.log(`bots' chat failed: ${e instanceof Error ? e.message : String(e)}`));
@@ -1203,6 +1236,40 @@ export class RoomCore {
     this.afterChange();
   }
 
+  /** The loop's F1: a vote to end the game as one seat is told it (the same for everyone, but for whether they've asked). */
+  private endView(seat: PlayerId, news?: EndNews | null): EndView {
+    const g = this.g;
+    const { vote, asked } = g.endInfo;
+    const playing = g.playingIds.filter((id) => !g.isOut(id));
+    return {
+      ...(vote ? { vote: { by: vote.by, endsAt: vote.endsAt, yes: [...vote.yes], waiting: playing.filter((id) => !vote.yes.includes(id)) } } : {}),
+      ...(asked.includes(seat) ? { asked: true as const } : {}),
+      ...(news ? { news } : {}),
+    };
+  }
+
+  /**
+   * Everyone at the table (but `except`, who got an answer) hears what happened to the vote. If it ended the game, every
+   * page gets the finished game too: pushed, since nobody asked for a turn, then to whoever's lock-in still waited.
+   */
+  private tellEnd(news: EndNews | null, except?: PlayerId) {
+    const g = this.g;
+    if (news) this.io.log(`game ${this.meta!.gameId}: the vote to end it: ${news.kind}${"why" in news ? ` (${news.why})` : ""}`);
+    for (const seat of g.peopleIds) if (seat !== except) this.reply(seat, { id: 0, ok: true, end: this.endView(seat, news) });
+    if (g.over) {
+      const waiting = new Map(this.pending);
+      this.pending.clear();
+      for (const seat of g.peopleIds) {
+        const update = this.withFair(g.update(null, 0, seat));
+        this.reply(seat, { id: 0, ok: true, pushed: update });
+        const id = waiting.get(seat);
+        if (id !== undefined) this.reply(seat, { id, ok: true, update });
+      }
+      this.io.log(`game ${this.meta!.gameId}: over by agreement after turn ${g.turn}, seed revealed`);
+    } else this.saveNow();
+    this.afterChange();
+  }
+
   /** Who has locked in this turn, to everyone at the table (session 27). */
   private tellReady() {
     const ready = this.g.readyIds;
@@ -1244,6 +1311,10 @@ export class RoomCore {
     // Session 28: a vote or a pause that waited on them moves on.
     const settled = resolved ? null : g.tickPause();
     if (settled) this.tellPause(settled);
+    // (Or a vote to end the game.)
+    const ended = resolved ? null : g.tickEnd();
+    if (ended) this.tellEnd(ended);
+    else if (!resolved && g.endInfo.vote) this.tellEnd(null);
     if (resolved) this.deliver(resolved, id ? new Map([[seat, id]]) : new Map());
     else {
       this.saveNow();
