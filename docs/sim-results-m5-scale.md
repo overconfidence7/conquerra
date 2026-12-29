@@ -191,3 +191,16 @@ With 34 games a rank's share carries about 3.7 points of noise (one win is 2.9 p
 **The seat rule** (`dealSeats`, the engine): after the seeded shuffle, a person on a strong spot swaps with the first bot not on one; then, as before, a person on a weak spot (a start bonus, or a random map's `harder`) swaps with the first bot on an unmarked spot. A spot both strong and weak counts as strong. With no bots, or no strong marks, the deal is exactly session 25's (a test). Every marked table keeps at least one unmarked spot, so one person with bots always gets an unmarked spot; with more people than unmarked spots, the strong spots still go to bots first. Nothing in the game says so.
 
 **Found, for the orchestrator:** three strong spots carry a head start (Rootholm 12's Brightfield, +3 with a market and culture; Rootholm 20's Brightfield, +6; Krakenmere 13's Rookton, +6): the graded head start of session 34's big tables, which 34b kept where its own bonus wasn't 5 points fairer. With the rule they go to bots, so no person gets both; taking the head start off them is a balance call (34b found the same on Krakenmere 12 and fixed that one).
+
+## How long games run with no turn limit (Dec 29, the loop's F1)
+
+All Marshals, 20 seats, blackout fog, a cap of 200 (`s30-sims.ts ... --fog blackout --cap 200 --seed f1`).
+
+| Table | Games | Average | Median | Shortest to longest | Past turn 60 | Past turn 100 | Never ended by 200 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Rootholm | 20 | 70.8 | 67 | 40 to 152 | 12 | 2 | 0 |
+| A random 400 (inland sea) | 9 | 75.1 | 68 | 55 to 130 | 7 | 1 | 0 |
+
+- **None stalled:** every game ended with one House standing. Round 2's games with the cap at 300 said the same (Rootholm 20: 67.8 turns on average, the longest 124).
+- **The random 400 is 9 games, not the 20 planned:** making a fair 400 for 20 seats takes minutes a map, and one seed in ten made none.
+- **For tables with people:** these are bots only, and Nate's own games run much shorter. A 20-seat table can pass turn 100 now and then, which is what the vote to end on points is for.

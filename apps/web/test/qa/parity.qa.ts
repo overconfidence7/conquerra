@@ -14,7 +14,8 @@ import { hostSeat, NATE, testRoom } from "../roomHelpers";
 
 /** The state with what differs on purpose put the same way on both sides. */
 function norm(s: GameState, personId: string): string {
-  const txt = JSON.stringify({ ...s, gameId: "g", settings: { ...s.settings, turnTimerSeconds: 0 } }).split(`"${personId}"`).join('"P"');
+  // (An online table has no turn cap since the loop's F1; everything else is the same.)
+  const txt = JSON.stringify({ ...s, gameId: "g", settings: { ...s.settings, turnTimerSeconds: 0, turnCap: undefined } }).split(`"${personId}"`).join('"P"');
   const o = JSON.parse(txt) as GameState;
   for (const p of o.players) if (p.id === "P") (p as { name: string }).name = "person";
   return JSON.stringify(o);

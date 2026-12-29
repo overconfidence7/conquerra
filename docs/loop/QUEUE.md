@@ -13,6 +13,10 @@ a session), L (more than one: split it). Take from the top. Ids never get reused
   the most common kind. (a) **Recommended:** a "colour-blind friendly" switch in Settings that draws each House's pattern
   on its land and moves the closest colours apart, so the normal look stays as Nate chose it; (b) faint patterns for
   everyone; (c) leave it.
+- **P2. Ending a long-turn game by agreement** (seen building F1; S). The vote to end an online game on points lasts a
+  minute, like the pause's. On 1, 8 and 24 hour turns people are rarely there in the same minute, and those games no
+  longer stop at turn 60. (a) **Recommended:** on turns of an hour or more the vote stays open until the turn's clock runs
+  out, and the "your turn" notice mentions it; (b) leave it at a minute, and friends agree a time in chat.
 
 ## Approved
 *Nate said yes. FEATURE sessions take these in order.*
@@ -22,8 +26,6 @@ a session), L (more than one: split it). Take from the top. Ids never get reused
 ## Fixes ready
 *No approval needed. FIX sessions take these in order; FEATURE sessions too when "Approved" is empty.*
 
-- **F1. Online games stop at turn 60, though Nate said no limit** (high; QA2-01, QA2-09; M). No cap online, a vote to end on
-  points, a room alarm that always retries. `docs/prompts/qa-session-2a.md`
 - **F2. The game's memory grows every turn, and the first visit downloads 12.5 MB** (high; QA2-02, QA2-01, 07, 11; M).
   `docs/prompts/qa-session-2b.md`
 - **F3. Two-player games are often decided by the starting spot** (high; QA2-03, QA1-12; M).
@@ -34,7 +36,7 @@ a session), L (more than one: split it). Take from the top. Ids never get reused
   service worker to take over (`controllerchange`) before it reloads. It was session 36's Step 0.
 - **F6. The Continue line says "saved oct 19"** (low; S). Capital letter on the month.
 
-F1 to F4 follow the recommended options in `docs/qa/fix-plan-2.md` (Nate's decisions 2, 3 and 5), as that plan says to when
+F1 (done) to F4 follow the recommended options in `docs/qa/fix-plan-2.md` (Nate's decisions 2, 3 and 5), as that plan says to when
 he hasn't chosen otherwise.
 
 ## Turned down
@@ -42,3 +44,6 @@ he hasn't chosen otherwise.
 
 ## Done
 *Newest first: id, what, commit. REVIEW trims this.*
+
+- **F1. Online games have no turn limit; the table can agree to end on points; the room's alarm always retries** (Dec 29,
+  `5dfd575`, `d76ec56`)

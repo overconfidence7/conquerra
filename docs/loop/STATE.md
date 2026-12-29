@@ -2,14 +2,14 @@
 
 *Read first, updated at every checkpoint. How it works: `README.md`.*
 
-- **Status:** running
+- **Status:** idle
 - **Cycle:** 1
-- **Step:** FIX (the loop starts here: QA round 2 already did cycle 1's testing on Dec 17, and its fixes were never built)
-- **Item:** F1 in `QUEUE.md`
-- **Sessions started on this step:** 1
-- **Last checkpoint:** Dec 29, 12:14 UTC: F1 built, looked at in the browser, reviewed by a fresh agent and its findings fixed; the standard-fog checks identical
-- **Next action:** F1: write the game lengths into `docs/sim-results-m5-scale.md`, run the QA suite, then the finish (PROGRESS, queue, this file)
-- **Next step after this one:** FIX again with F2 (once only, see below), then PLAYTEST
+- **Step:** FIX (the second of cycle 1's two)
+- **Item:** F2 in `QUEUE.md`
+- **Sessions started on this step:** 0 (this FIX is the second and last of cycle 1)
+- **Last checkpoint:** Dec 29, 12:36 UTC: F1 finished
+- **Next action:** start F2 from its first part (`docs/prompts/qa-session-2b.md`: find what keeps growing in the page's memory)
+- **Next step after this one:** PLAYTEST (theme 1)
 
 **The first lap is different.** Two high findings from round 2 hurt every long game, so cycle 1 has two FIX sessions (F1, then
 F2) before its first PLAYTEST. Then FEATURE, then cycle 2 begins at TEST (QA round 3). Delete this paragraph when cycle 2
@@ -24,4 +24,5 @@ starts.
 
 | Date | Cycle | Step | Result | Last commit |
 | --- | --- | --- | --- | --- |
+| Dec 29 | 1 | FIX | F1 done: no turn limit online, ending on points by vote, the alarm retry. P2 added for Nate | `d76ec56` and the docs after it |
 | Dec 28 | 1 | (set up) | The loop written and scheduled | this one |

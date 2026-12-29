@@ -1958,3 +1958,13 @@ Nate asked whether the orchestrator had tried the list itself. The mechanical it
 - A run that's skipped or cut off picks up where it stopped: the bookmark (`docs/loop/STATE.md`) only moves when a step is finished.
 - **It starts with what round 2 left:** the four fix sessions written on Dec 17 were never booked. The first two (no turn limit online; the growing memory and the big first download) go first, then the first playtest and Nate's first list.
 - **Not live yet:** nothing since Oct 26 has been deployed, so the QA fixes wait for a deploy from Nate's computer.
+
+### Dec 29: the loop's first fix (F1): online games have no turn limit
+- **What a player notices:** an online game no longer stops at turn 60. It ends when one House is left, or when everyone still playing agrees to end it on points: **Settings, End on points**. Everyone gets a card, a minute to answer, and hears who said what. One "Play on", or silence, and the game goes on. The end screen of any game decided on points now says why and shows the scores. The lobby's Online block says how a game ends.
+- **Behind it:** once only bots are left they play 60 turns more at most. Conquest keeps its 20 turns, and games already under way keep their old limit. Single player is unchanged.
+- **Also fixed:** a page that was offline when the game ended now finds out when it reconnects; a pause vote's card no longer stays up after the turn moves on; a room that fails to wake up tries again in a minute (QA2-09).
+- **Checked:** standard fog is identical (the digest `dc8962d4f8ba3bc6`, the Captain fingerprint `232617a30b1f8b47`, the seeded sim but for its timings); 157 test files, 1,615 tests; the start-up download is the same size; the vote played through on the real server software at phone and desktop size; a fresh agent reviewed it and its findings were fixed. With no limit, 29 bot games at 20 seats all ended by themselves, on average around turn 70, the longest at 152.
+- **Things to test (after the next deploy):** play an online game with a friend to turn 2 or later, then one of you picks Settings, End on points. Try "Play on" once, then agree.
+- **No new database migration. Nothing deployed.**
+- **Waiting for Nate:** on 1, 8 and 24 hour turns a one-minute vote is too short for people who aren't there at the same time (P2 in the queue).
+- **Next:** F2, the memory that grows every turn and the 12.5 MB first download.
