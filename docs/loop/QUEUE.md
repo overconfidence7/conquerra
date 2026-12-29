@@ -9,19 +9,21 @@ a session), L (more than one: split it). Take from the top. Ids never get reused
 ## Waiting for Nate
 *Ideas and decisions he hasn't answered. The playtest sends these. Not to be built.*
 
-- **P1. Colour-blind players can't tell some Houses apart** (QA2-04; S to M). Azure and Purpure look nearly the same to
-  the most common kind. (a) **Recommended:** a "colour-blind friendly" switch in Settings that draws each House's pattern
-  on its land and moves the closest colours apart, so the normal look stays as Nate chose it; (b) faint patterns for
-  everyone; (c) leave it.
-- **P2. Ending a long-turn game by agreement** (seen building F1; S). The vote to end an online game on points lasts a
-  minute, like the pause's. On 1, 8 and 24 hour turns people are rarely there in the same minute, and those games no
-  longer stop at turn 60. (a) **Recommended:** on turns of an hour or more the vote stays open until the turn's clock runs
-  out, and the "your turn" notice mentions it; (b) leave it at a minute, and friends agree a time in chat.
+(none right now)
 
 ## Approved
 *Nate said yes. FEATURE sessions take these in order.*
 
-(none yet)
+- **P2. Ending a long-turn game by agreement** (seen building F1; S). The vote to end an online game on points lasts a
+  minute, like the pause's. On 1, 8 and 24 hour turns people are rarely there in the same minute, and those games no
+  longer stop at turn 60. (a) **Recommended:** on turns of an hour or more the vote stays open until the turn's clock runs
+  out, and the "your turn" notice mentions it; (b) leave it at a minute, and friends agree a time in chat.
+  **Nate, Dec 29: yes, option (a).**
+- **P1. Colour-blind players can't tell some Houses apart** (QA2-04; S to M). Azure and Purpure look nearly the same to
+  the most common kind. (a) **Recommended:** a "colour-blind friendly" switch in Settings that draws each House's pattern
+  on its land and moves the closest colours apart, so the normal look stays as Nate chose it; (b) faint patterns for
+  everyone; (c) leave it.
+  **Nate, Dec 29: yes, option (a).**
 
 ## Fixes ready
 *No approval needed. FIX sessions take these in order; FEATURE sessions too when "Approved" is empty.*
