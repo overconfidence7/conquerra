@@ -2,12 +2,12 @@
 
 *Read first, updated at every checkpoint. How it works: `README.md`.*
 
-- **Status:** idle
+- **Status:** running
 - **Cycle:** 1
 - **Step:** FIX (the loop starts here: QA round 2 already did cycle 1's testing on Dec 17, and its fixes were never built)
 - **Item:** F1 in `QUEUE.md`
-- **Sessions started on this step:** 0
-- **Last checkpoint:** none
+- **Sessions started on this step:** 1
+- **Last checkpoint:** Dec 29, 11:39 UTC: session started, nothing built yet
 - **Next action:** start F1 from its first part
 - **Next step after this one:** FIX again with F2 (once only, see below), then PLAYTEST
 
