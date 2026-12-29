@@ -114,7 +114,7 @@ export function GameOver() {
         </div>
         {winnerSeat && <p className="persona-line">{personaLine(winnerSeat)}</p>}
         <p>
-          {screenLine(youWon ? "overWon" : winner === "draw" ? "overDraw" : "overLost", `${view.gameId}|over`, { n: view.turn, winner: winnerName ?? "" })}
+          {screenLine(youWon ? "overWon" : winner === "draw" ? "overDraw" : "overLost", `${view.gameId}|over`, { n: view.turn, winner: winnerName ?? "" }).replace(/^1 turns /, "1 turn ")}
           {me.eliminatedTurn !== null && ` You were knocked out on turn ${me.eliminatedTurn}${outBy ? ` by ${outBy}` : ""}.`}
           {fastForwarded > 0 && ` The bots fought on for ${fastForwarded} more turn${fastForwarded === 1 ? "" : "s"}.`}
         </p>

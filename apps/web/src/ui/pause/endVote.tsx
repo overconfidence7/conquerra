@@ -59,10 +59,12 @@ export function EndCard({ top }: { top: number }) {
     void act(a).finally(() => setBusy(false));
   };
   const style = { position: "absolute" as const, zIndex: 41, left: 8, right: 8, top, maxWidth: 520, margin: "0 auto" };
+  // (Two lines of text over the buttons, not beside them: a notice is a row by default.)
+  const tall = { ...style, flexDirection: "column" as const, alignItems: "stretch", gap: 6 };
   if (e?.vote) {
     if (e.vote.waiting.includes(me))
       return (
-        <Frame className="slim notice pause-card" style={style} role="alertdialog" label="A vote to end the game">
+        <Frame className="slim notice pause-card" style={tall} role="alertdialog" label="A vote to end the game">
           <p className="small">{END_UI.asks(capital(nameIn(view, e.vote.by)))}</p>
           <p className="small muted">{END_UI.score}</p>
           <div className="dialog-actions">
@@ -89,7 +91,7 @@ export function EndCard({ top }: { top: number }) {
   if (!asking) return null;
   const alone = !(people ?? []).some((id) => id !== me && view.players.find((p) => p.id === id)?.eliminatedTurn === null);
   return (
-    <Frame className="slim notice pause-card" style={style} role="dialog" label="End the game on points">
+    <Frame className="slim notice pause-card" style={tall} role="dialog" label="End the game on points">
       <p className="small">{e?.asked ? END_UI.asked : alone ? END_UI.askAlone : END_UI.ask}</p>
       {!e?.asked && <p className="small muted">{END_UI.score}</p>}
       <div className="dialog-actions">

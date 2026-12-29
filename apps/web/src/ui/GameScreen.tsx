@@ -198,7 +198,7 @@ function Settings({ phone, online, tactical, onTactical, onFit, onReport, onSave
       {/* Online (the loop's F1): there's no turn limit, so the table can agree to end it. */}
       {onAskEnd && (
         <button className="menu-item" onClick={onAskEnd}>
-          End the game on points <span className="muted">everyone has to agree</span>
+          End on points <span className="muted">all must agree</span>
         </button>
       )}
       {online && <FairLine />}
