@@ -18,7 +18,8 @@ starts.
 - **Next QA round:** 3 (`docs/qa/round-3-plan.md`)
 - **Next playtest theme:** 1 (the list is in `sessions/playtest.md`)
 - **Next REVIEW:** before cycle 5's TEST
-- **Live build:** the preview is from Oct 25 or 26. None of the QA fixes since Dec 15 are on it.
+- **Live build:** Nate deployed `d3f58c3` on Dec 29 (the tag `live`): everything up to Dec 28, so QA sessions 1a and 1b's fixes are on
+  it. F1 (Dec 29) isn't yet.
 
 ## Log (newest first; keep 20, REVIEW trims the rest)
 
