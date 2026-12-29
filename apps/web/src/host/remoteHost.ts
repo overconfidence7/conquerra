@@ -1,7 +1,7 @@
 import type { MapDef } from "@conquerra/content";
 import type { Order, PlayerView } from "@conquerra/engine";
 import { chronicleOf } from "../logic/chronicleKeep";
-import type { ChatAct, ChatSync, PauseView, EndView, GameHost, HostStart, HostUpdate, LeaderOrders, LobbySettings, NewOnlineGame, PeopleOffer, ProposeAnswer, RoomBody, RoomMessage, RoomRequest, RoomStart, TableAct, TableView, TurnReport } from "./protocol";
+import type { ChatAct, ChatSync, PauseView, EndAct, EndView, GameHost, HostStart, HostUpdate, LeaderOrders, LobbySettings, NewOnlineGame, PeopleOffer, ProposeAnswer, RoomBody, RoomMessage, RoomRequest, RoomStart, TableAct, TableView, TurnReport } from "./protocol";
 
 /**
  * The online host (session 26): the same `GameHost` the page uses for single player, but the game runs in its room
@@ -86,7 +86,7 @@ export interface RemoteHost extends GameHost {
   pauseAct(act: "ask" | "yes" | "no" | "ready"): Promise<void>;
   /** The loop's F1: the vote to end the game on points as it changes (times on this device's clock), and your part in it. */
   onEnd(listener: (end: EndView) => void): void;
-  endAct(act: "ask" | "yes" | "no"): Promise<void>;
+  endAct(act: EndAct): Promise<void>;
 }
 
 export function createRemoteHost(opts: RemoteHostOptions = {}): RemoteHost {

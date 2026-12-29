@@ -182,6 +182,11 @@ export interface PauseView {
  * who still has to answer, and when it lapses (the room's clock). `asked`: you've asked this turn. `news`: what just
  * happened.
  */
+export type EndAct =
+  /** `turn`: the one your page is on. `alone`: it knows you're the only person still playing (it ends at once). */
+  | { do: "ask"; turn: number; alone?: true }
+  /** The vote you were shown: who asked, and on which turn. */
+  | { do: "yes" | "no"; turn: number; by: PlayerId };
 export interface EndView {
   vote?: { by: PlayerId; endsAt: number; yes: PlayerId[]; waiting: PlayerId[] };
   asked?: true;
@@ -420,7 +425,7 @@ export type RoomRequest =
   /** Session 28: pause by vote: ask, agree or not, and say you're ready to go on. */
   | { id: number; type: "pause"; act: "ask" | "yes" | "no" | "ready" }
   /** The loop's F1: end the game here, on points: ask, agree or not. */
-  | { id: number; type: "end"; act: "ask" | "yes" | "no" }
+  | { id: number; type: "end"; act: EndAct }
   | { id: number; type: "table"; act: TableAct }
   /** Session 27: leave the game for good: a Marshal plays the seat from now on (you can still watch). */
   | { id: number; type: "resign" }

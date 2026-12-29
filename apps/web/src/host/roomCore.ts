@@ -1021,10 +1021,12 @@ export class RoomCore {
           return;
         }
         case "end": {
-          const done = req.act === "ask" ? g.askEnd(seat) : req.act === "yes" || req.act === "no" ? g.answerEnd(seat, req.act === "yes") : { error: "That can't be done with a vote." };
+          const a = req.act;
+          const done = a?.do === "ask" ? g.askEnd(seat, a.turn, a.alone === true) : a?.do === "yes" || a?.do === "no" ? g.answerEnd(seat, a.do === "yes", a) : { error: "That can't be done with a vote." };
           if ("error" in done) throw new RoomRefusal(done.error);
           this.reply(seat, { id: req.id, ok: true, end: this.endView(seat, done.news) });
           this.tellEnd(done.news, seat);
+          this.goOn();
           return;
         }
         case "propose": {
@@ -1122,6 +1124,7 @@ export class RoomCore {
     const end = g.tickEnd();
     if (end) this.tellEnd(end);
     if (g.over) return;
+    if (end && this.goOn()) return;
     const resolved = this.timed(() => g.expireTable());
     if (resolved) this.deliver(resolved, new Map());
     // (Session 29: or the window opened: "your turn" for anyone not here, then the alarm for the deadline.)
@@ -1162,10 +1165,8 @@ export class RoomCore {
     for (const seat of this.g.takeHeldGround()) this.reply(seat, { id: 0, ok: true, notice: HELD_GROUND_TEXT });
     if (this.game?.over) this.io.log(`game ${this.meta!.gameId}: over on turn ${this.game.turn}, seed revealed`);
     this.announceLeft();
-    // A vote still open when the turn resolved didn't pass: its card goes, and the table is told.
-    const cut = this.g.takeCutShort();
-    if (cut.pause) this.tellPause(null);
-    if (cut.end && !this.g.over) this.tellEnd(cut.end);
+    // A pause vote still open when the turn resolved didn't pass: its card goes.
+    if (this.g.takeCutShort()) this.tellPause(null);
     this.afterChange();
     // Session 29: the bots have their say about the turn (each reader their own lines), once it's sent.
     this.writing = this.writing.then(() => this.botsTalk()).catch((e) => this.io.log(`bots' chat failed: ${e instanceof Error ? e.message : String(e)}`));
@@ -1268,6 +1269,13 @@ export class RoomCore {
       this.io.log(`game ${this.meta!.gameId}: over by agreement after turn ${g.turn}, seed revealed`);
     } else this.saveNow();
     this.afterChange();
+  }
+
+  /** A vote that held up a turn everyone had locked in for didn't end the game: the turn resolves. Did it? */
+  private goOn(): boolean {
+    const resolved = this.timed(() => this.g.resolveHeld());
+    if (resolved) this.deliver(resolved, new Map());
+    return !!resolved;
   }
 
   /** Who has locked in this turn, to everyone at the table (session 27). */

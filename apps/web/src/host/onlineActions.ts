@@ -142,6 +142,7 @@ function openWith(begin: (host: RemoteHost) => Promise<HostStart>): Promise<bool
     if (tableHost !== host) return;
     const line = pauseLine(p, useGame.getState().view);
     usePause.setState({ view: p });
+    if (p.vote || p.paused) useEndVote.setState({ asking: false });
     if (clock !== undefined) useGame.setState({ clock });
     if (line) host.say(line);
   });
@@ -150,7 +151,9 @@ function openWith(begin: (host: RemoteHost) => Promise<HostStart>): Promise<bool
   host.onEnd((e) => {
     if (tableHost !== host) return;
     const line = endVoteLine(e, useGame.getState().view);
-    useEndVote.setState({ view: e });
+    // (A vote to answer never opens under a card of your own.)
+    useEndVote.setState({ view: e, ...(e.vote ? { asking: false } : {}) });
+    if (e.vote) usePause.setState({ asking: false });
     if (line) host.say(line);
   });
   // Session 28: offers between people as they change: the deal card and the map follow, and the news is said quietly.

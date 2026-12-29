@@ -31,7 +31,7 @@ async function table(people: 1 | 2 | 3 = 2, opts: { store?: ReturnType<typeof me
   };
   if (opts.turn !== 1) await lockAll();
   t.clear();
-  return { ...t, g, lockAll, end: (seat: string, act: "ask" | "yes" | "no") => t.ask(seat, { type: "end", act }) };
+  return { ...t, g, lockAll, end: (seat: string, act: "ask" | "yes" | "no", at: { turn?: number; by?: string; alone?: true } = {}) => t.ask(seat, { type: "end", act: act === "ask" ? { do: act, turn: at.turn ?? g.turn, ...(people === 1 || at.alone ? { alone: true } : {}) } : { do: act, turn: at.turn ?? g.turn, by: at.by ?? g.endInfo.vote?.by ?? "p1" } }) };
 }
 
 describe("no turn limit online", () => {
@@ -192,18 +192,24 @@ describe("ending by agreement", () => {
     expect(errorOf(await t.end("p2", "ask"))).toBe(END_TEXT.busy);
   });
 
-  it("a turn that ends first cuts the vote short (a pause's too), and every card goes", async () => {
+  it("a turn everyone has locked in for waits for the vote, then resolves (or the game ends); the vote never outlasts the clock", async () => {
     const t = await table();
+    await t.ask("p2", { type: "lockIn", orders: [], turn: 2 });
+    await t.end("p1", "ask");
+    await t.ask("p1", { type: "lockIn", orders: [], turn: 2 });
+    expect(t.g.turn).toBe(2);
+    await t.end("p2", "no");
+    expect(t.g.turn).toBe(3);
+    // Both waiting lock-ins got their answer: the turn, with its report.
+    for (const who of [NATE, KIT]) expect(t.inbox(who.user).filter((m) => "update" in m && m.update.report?.turn === 2)).toHaveLength(1);
+    // Silence: it resolves when the minute is up.
+    t.advance(t.g.windowOpensAt! - t.now());
     await t.end("p1", "ask");
     await t.lockAll();
     expect(t.g.turn).toBe(3);
-    expect(endsOf(t.inbox(KIT.user)).at(-1)).toEqual({ news: { kind: "failed", why: "time", who: ["p2"] } });
-    await t.ask("p1", { type: "pause", act: "ask" });
-    t.clear();
-    await t.lockAll();
-    const pauses = t.inbox(KIT.user).flatMap((m) => ("pause" in m ? [m.pause] : []));
-    expect(pauses).toHaveLength(1);
-    expect(pauses[0]!.vote).toBeUndefined();
+    t.advance(END_VOTE_MS);
+    await t.tick();
+    expect(t.g.turn).toBe(4);
     // Asked with 20 s left on the clock, the vote has those 20 s, not a minute.
     const due = t.g.nextDeadline!;
     t.advance(due - 20_000 - t.now());
@@ -215,6 +221,46 @@ describe("ending by agreement", () => {
     expect(t.g.endInfo).toEqual({ asked: [] });
   });
 
+  it("someone resigning completes the vote even when everyone else has locked in", async () => {
+    const t = await table();
+    await t.end("p1", "ask");
+    await t.ask("p1", { type: "lockIn", orders: [], turn: 2 });
+    await t.ask("p2", { type: "resign" });
+    expect(t.g.fullState).toMatchObject({ endReason: "agreed", turn: 1 });
+  });
+
+  it("a late answer or ask (a page back from a lost connection) never counts in another vote or turn", async () => {
+    const t = await table();
+    await t.end("p1", "ask");
+    await t.end("p2", "no");
+    await t.lockAll();
+    await t.end("p1", "ask");
+    expect(errorOf(await t.end("p2", "yes", { turn: 2, by: "p1" }))).toBe(END_TEXT.noVote);
+    expect(errorOf(await t.end("p2", "yes", { by: "p2" }))).toBe(END_TEXT.noVote);
+    expect(errorOf(await t.ask("p2", { type: "end", act: "yes" as never }))).toBeTruthy();
+    expect(t.g.over).toBe(false);
+    await t.end("p2", "no");
+    expect(errorOf(await t.end("p2", "ask", { turn: 2 }))).toBe(END_TEXT.movedOn);
+    // Kit left while Nate's question to the table was on its way: it doesn't end the game by itself.
+    const n = await table();
+    await n.ask("p2", { type: "resign" });
+    expect(errorOf(await n.end("p1", "ask"))).toBe(END_TEXT.alone);
+    expect(n.g.over).toBe(false);
+    await n.end("p1", "ask", { alone: true });
+    expect(n.g.over).toBe(true);
+  });
+
+  it("a pause vote still open when the turn resolves: its card goes", async () => {
+    const t = await table();
+    await t.ask("p1", { type: "pause", act: "ask" });
+    t.clear();
+    await t.lockAll();
+    expect(t.g.turn).toBe(3);
+    const pauses = t.inbox(KIT.user).flatMap((m) => ("pause" in m ? [m.pause] : []));
+    expect(pauses).toHaveLength(1);
+    expect(pauses[0]!.vote).toBeUndefined();
+  });
+
   it("the vote survives the room sleeping: it wakes with the vote open, its alarm set, and it can still pass", async () => {
     const store = memoryRoomStore();
     const t = await table(2, { store });
@@ -224,7 +270,7 @@ describe("ending by agreement", () => {
     const back = await woke.hello("p2");
     expect(back.end).toMatchObject({ vote: { by: "p1", waiting: ["p2"] } });
     expect(woke.alarm()).toBe(t.now() + END_VOTE_MS);
-    await woke.ask("p2", { type: "end", act: "yes" });
+    await woke.ask("p2", { type: "end", act: { do: "yes", turn: 2, by: "p1" } });
     expect(woke.room.table!.fullState.endReason).toBe("agreed");
   });
 });

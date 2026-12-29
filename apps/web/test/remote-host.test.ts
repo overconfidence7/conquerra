@@ -134,7 +134,7 @@ describe("the online host on the page (session 26)", () => {
     const g = h.room.table!;
     h.advance(g.windowOpensAt! - h.roomNow());
     h.socket()!.drop();
-    expect(g.askEnd("p1")).toEqual({ news: { kind: "ended" } });
+    expect(g.askEnd("p1", 2, true)).toEqual({ news: { kind: "ended" } });
     await wait();
     expect(h.pushed).toHaveLength(1);
     expect(h.pushed[0]!.view).toMatchObject({ endReason: "agreed", turn: 1 });

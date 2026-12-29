@@ -31,7 +31,12 @@ const MAX_MESSAGE = 256 * 1024;
  */
 let roomCode: Promise<{ RoomCore: typeof RoomCore; roomMaps: (store: RoomStore) => (id: string, version?: number | null) => Promise<MapDef> }> | null = null;
 const loadRoomCode = () =>
-  (roomCode ??= Promise.all([import("../src/host/roomCore"), import("./slimMaps")]).then(([core, slim]) => ({ RoomCore: core.RoomCore, roomMaps: slim.roomMaps })));
+  (roomCode ??= Promise.all([import("../src/host/roomCore"), import("./slimMaps")]).then(([core, slim]) => ({ RoomCore: core.RoomCore, roomMaps: slim.roomMaps }))
+    // (QA2-09: a load that failed is forgotten, so the next message or alarm tries again.)
+    .catch((e: unknown) => {
+      roomCode = null;
+      throw e;
+    }));
 
 /** The room's storage: values as JSON text, a big one in pieces. */
 function storeOver(storage: DurableObjectStorage): RoomStore {
@@ -71,7 +76,18 @@ export class GameRoom extends DurableObject<Env> {
 
   /** The game, made the first time this room is asked anything. */
   private room(): Promise<RoomCore> {
-    return (this.made ??= loadRoomCode().then(({ RoomCore, roomMaps }) => (this.core = this.makeCore(RoomCore, roomMaps))));
+    return (this.made ??= loadRoomCode().then(({ RoomCore, roomMaps }) => (this.core = this.makeCore(RoomCore, roomMaps)))
+      .catch((e: unknown) => {
+        this.made = null;
+        throw e;
+      }));
+  }
+
+  /** The database's copies are written one after another: a table's "playing" never lands on top of the game's "over". */
+  private lastMirror: Promise<void> = Promise.resolve();
+  private mirrored(write: () => Promise<void>) {
+    this.lastMirror = this.lastMirror.then(write);
+    this.ctx.waitUntil(this.lastMirror);
   }
 
   private makeCore(Core: typeof RoomCore, roomMaps: (store: RoomStore) => (id: string, version?: number | null) => Promise<MapDef>): RoomCore {
@@ -82,12 +98,12 @@ export class GameRoom extends DurableObject<Env> {
       sendUser: (user, msg) => this.sendTo((a) => a.user === user, msg),
       users: () => [...new Set(this.sockets().flatMap(([, a]) => (a.user ? [a.user] : [])))],
       // The database's copy, for the lobby's lists (./mirror.ts).
-      tableChanged: (m) => ctx.waitUntil(mirrorTable(env.DB, m)),
+      tableChanged: (m) => this.mirrored(() => mirrorTable(env.DB, m)),
       wakeAt: (at) => {
         if (at === null) void ctx.storage.deleteAlarm();
         else void ctx.storage.setAlarm(at);
       },
-      listed: (info) => ctx.waitUntil(mirrorGame(env.DB, info)),
+      listed: (info) => this.mirrored(() => mirrorGame(env.DB, info)),
       log: (line) => console.log(line),
       // Session 29: "your turn", in the background (./notify.ts).
       notify: (n) => this.later(notifyTurn(n, {
@@ -227,7 +243,15 @@ export class GameRoom extends DurableObject<Env> {
 
   /** The turn's clock ran out (whether anyone is connected or not). */
   async alarm() {
-    const core = await this.room();
+    let core: RoomCore;
+    try {
+      core = await this.room();
+    } catch (e) {
+      // (The room's code didn't load: the core can't set the clock again, so it's done here.)
+      console.log(`the alarm couldn't load the room, trying again in a minute: ${e instanceof Error ? e.message : String(e)}`);
+      await this.ctx.storage.setAlarm(Date.now() + 60_000);
+      return;
+    }
     await core.alarm();
     await core.flush();
     await this.drain();

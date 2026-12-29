@@ -265,7 +265,7 @@ export interface EndState {
   asked: PlayerId[];
 }
 
-/** What happened to an ask to end the game (the room tells the table). `time`: silence, or the turn moved on first. */
+/** What happened to an ask to end the game (the room tells the table). `time`: silence until its minute (or the turn's clock) ran out. */
 export type EndNews = { kind: "asked" } | { kind: "ended" } | { kind: "failed"; why: "no" | "time"; who: PlayerId[] };
 
 /** Why the game can't be ended on points right now (the voice guide applies). */
@@ -274,7 +274,9 @@ export const END_TEXT = {
   tooSoon: "Everyone starts level, so there's nothing to score yet. You can ask from turn 2.",
   busy: "The table is already voting, or paused. Ask when that's done.",
   asked: "You've already asked this turn. You can ask again next turn.",
-  noVote: "There's no vote to answer.",
+  noVote: "That vote is over.",
+  movedOn: "The turn has moved on. Ask again if you still want to end it.",
+  alone: "You're the only person still playing now. Ask again to end it at once.",
 } as const;
 
 /** Online: with only bots left, the game still ends: at most this many turns more. */
@@ -435,8 +437,8 @@ export class LocalGame {
   private pauseState: PauseState = { used: {} };
   /** Online: an ask to end the game on points, and who has asked this turn. */
   private endState: EndState = { asked: [] };
-  /** Online: votes the turn's end cut short (the room tells the table, so no card stays up), taken once. */
-  private cutShort: { pause: boolean; end: EndNews | null } = { pause: false, end: null };
+  /** Online: the turn resolved with a pause vote still open (the room tells the table, so no card stays up), taken once. */
+  private cutShort = false;
   /** Session 29: your council asks questions (online; single player once it has the council chat). */
   council: boolean;
 
@@ -869,9 +871,9 @@ export class LocalGame {
    */
   resign(id: PlayerId): Map<PlayerId, HostUpdate> | null {
     if (!this.handOver(id, "resigned")) return null;
-    // (Nobody left playing, or everyone still playing has locked in: nothing to wait for.)
-    if (this.living.every((x) => this.person(x).locked)) return this.resolveTable(false);
-    return null;
+    // (Nobody left playing, or everyone still playing has locked in: nothing to wait for. A vote to end the game that
+    // waited on them comes first: the room settles it next.)
+    return this.allIn() ? this.resolveTable(false) : null;
   }
 
   /**
@@ -1306,9 +1308,9 @@ export class LocalGame {
       longest = Math.max(longest, buildTimeline(report.events).total);
     }
     this.ranNow = [];
-    // (A vote or pause belongs to the planning window that just ended. One still open didn't pass.)
-    const v = this.endState.vote;
-    this.cutShort = { pause: this.cutShort.pause || !!this.pauseState.vote, end: v ? { kind: "failed", why: "time", who: this.living.filter((id) => !v.yes.includes(id)) } : this.cutShort.end };
+    // (A vote or pause belongs to the planning window that just ended. A pause's still open didn't pass; the turn
+    // waits for one to end the game: `allIn`.)
+    this.cutShort ||= !!this.pauseState.vote;
     this.pauseState = { used: this.pauseState.used };
     this.endState = { asked: [] };
     beforeNextTurn?.();
@@ -1344,8 +1346,7 @@ export class LocalGame {
     p.locked = true;
     // (Offers still waiting on their answer lapse now: they can't answer once locked in.)
     this.lapseFor(id);
-    if (this.living.some((x) => !this.person(x).locked)) return null;
-    return this.resolveTable(false);
+    return this.allIn() ? this.resolveTable(false) : null;
   }
 
   /** Online: who the table is still waiting on this turn (people still in the game who haven't locked in). */
@@ -1534,28 +1535,52 @@ export class LocalGame {
     return this.endState;
   }
 
-  /** Votes a turn's end cut short, once: was a pause's open, and what became of one to end the game. */
-  takeCutShort(): { pause: boolean; end: EndNews | null } {
+  /** Did the last turn resolve with a pause vote open? (Once.) */
+  takeCutShort(): boolean {
     const out = this.cutShort;
-    this.cutShort = { pause: false, end: null };
+    this.cutShort = false;
     return out;
   }
 
-  /** Someone still playing asks to end the game here, on points. Alone with bots, it ends at once (bots don't vote). */
-  askEnd(by: PlayerId): { error: string } | { news: EndNews } {
+  /**
+   * Nothing to wait for this turn: everyone still playing has locked in, and no vote to end the game is open (the turn
+   * waits for it, a minute at most: locking in right after asking must not throw the question away).
+   */
+  private allIn(): boolean {
+    const v = this.endState.vote;
+    const living = this.living;
+    return living.every((id) => this.person(id).locked) && !(living.length && v && this.now() < v.endsAt);
+  }
+
+  /** A vote that held the turn is over and the game goes on: the turn resolves now if everyone had locked in. */
+  resolveHeld(): Map<PlayerId, HostUpdate> | null {
+    return !this.state.winner && this.living.length && this.allIn() ? this.resolveTable(false) : null;
+  }
+
+  /**
+   * Someone still playing asks to end the game here, on points, in the turn their page was on. Alone with bots, it ends
+   * at once (bots don't vote), but only if their page knew they were alone (`alone`): someone may have just left.
+   */
+  askEnd(by: PlayerId, turn: number, alone = false): { error: string } | { news: EndNews } {
+    if (turn !== this.state.turn) return { error: END_TEXT.movedOn };
     if (!this.living.includes(by) || !this.planning()) return { error: END_TEXT.notNow };
     if (this.state.turn < 2) return { error: END_TEXT.tooSoon };
     if (this.pauseState.vote || this.pauseState.paused || this.endState.vote) return { error: END_TEXT.busy };
     if (this.endState.asked.includes(by)) return { error: END_TEXT.asked };
+    if (!alone && this.living.length === 1) return { error: END_TEXT.alone };
     // (The vote is over when the turn is, if that's sooner than its minute.)
     this.endState = { asked: [...this.endState.asked, by], vote: { by, endsAt: Math.min(this.now() + END_VOTE_MS, this.deadline ?? Infinity), yes: [by] } };
     return { news: this.settleEnd() ?? { kind: "asked" } };
   }
 
-  /** A person answers. One No and the game goes on; everyone still playing yes, and it's over. */
-  answerEnd(by: PlayerId, yes: boolean): { error: string } | { news: EndNews | null } {
+  /**
+   * A person answers the vote they were shown: `vote`, whose and on which turn (one each a turn, so that names it). An
+   * answer that arrives late (a page back from a lost connection sends again) never counts in another vote. One No and
+   * the game goes on; everyone still playing yes, and it's over.
+   */
+  answerEnd(by: PlayerId, yes: boolean, vote: { turn: number; by: PlayerId }): { error: string } | { news: EndNews | null } {
     const v = this.endState.vote;
-    if (!v || !this.living.includes(by)) return { error: END_TEXT.noVote };
+    if (!v || v.by !== vote.by || vote.turn !== this.state.turn || !this.living.includes(by)) return { error: END_TEXT.noVote };
     // (A minute that ran out before its alarm came: silence already answered.)
     if (this.now() >= v.endsAt) return { news: this.tickEnd() };
     if (!yes) {

@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { create } from "zustand";
 import type { PlayerView } from "@conquerra/engine";
-import type { EndView } from "../../host/protocol";
+import type { EndAct, EndView } from "../../host/protocol";
 import { useGame } from "../../store";
 import { Frame } from "../Frame";
 import { list, nameIn, useLeft } from "./pause";
@@ -20,6 +20,7 @@ export const END_UI = {
   asked: "You've asked this turn. You can ask again next turn.",
   asks: (who: string) => `${who} asks to end the game here, on points. If everyone agrees, it's over.`,
   waiting: (yes: string, waiting: string) => `The vote to end the game: ${yes} agreed. Waiting for ${waiting}.`,
+  agreed: (who: string) => `${who} agreed too.`,
   no: (who: string) => `${who} voted to play on, so the game goes on.`,
   youNo: "You voted to play on, so the game goes on.",
   noAnswer: (who: string) => `${who} didn't answer the vote in time, so the game goes on.`,
@@ -30,7 +31,7 @@ interface EndVoteState {
   view: EndView | null;
   /** The confirm card before asking (Settings). */
   asking: boolean;
-  act: ((a: "ask" | "yes" | "no") => Promise<void>) | null;
+  act: ((a: EndAct) => Promise<void>) | null;
 }
 
 export const useEndVote = create<EndVoteState>(() => ({ view: null, asking: false, act: null }));
@@ -52,9 +53,12 @@ export function EndCard({ top }: { top: number }) {
   const people = useGame((s) => s.people);
   const [busy, setBusy] = useState(false);
   const left = useLeft(e?.vote?.endsAt);
+  // (Your own question is for the turn you opened it in.)
+  const turn = view?.turn;
+  useEffect(() => useEndVote.setState({ asking: false }), [turn]);
   if (!view || !act || view.winner) return null;
   const me = view.me.id;
-  const run = (a: "ask" | "yes" | "no") => {
+  const run = (a: EndAct) => {
     setBusy(true);
     void act(a).finally(() => setBusy(false));
   };
@@ -62,16 +66,19 @@ export function EndCard({ top }: { top: number }) {
   // (Two lines of text over the buttons, not beside them: a notice is a row by default.)
   const tall = { ...style, flexDirection: "column" as const, alignItems: "stretch", gap: 6 };
   if (e?.vote) {
+    const { by, yes } = e.vote;
+    const agreed = yes.filter((id) => id !== by);
     if (e.vote.waiting.includes(me))
       return (
         <Frame className="slim notice pause-card" style={tall} role="alertdialog" label="A vote to end the game">
           <p className="small">{END_UI.asks(capital(nameIn(view, e.vote.by)))}</p>
+          {agreed.length > 0 && <p className="small">{END_UI.agreed(capital(list(agreed.map((id) => nameIn(view, id)))))}</p>}
           <p className="small muted">{END_UI.score}</p>
           <div className="dialog-actions">
-            <button disabled={busy} onClick={() => run("yes")}>
+            <button disabled={busy} onClick={() => run({ do: "yes", turn: view.turn, by })}>
               End it on points
             </button>
-            <button disabled={busy} onClick={() => run("no")}>
+            <button disabled={busy} onClick={() => run({ do: "no", turn: view.turn, by })}>
               Play on
             </button>
             <span className="muted small">{left}</span>
@@ -95,7 +102,7 @@ export function EndCard({ top }: { top: number }) {
       <p className="small">{e?.asked ? END_UI.asked : alone ? END_UI.askAlone : END_UI.ask}</p>
       {!e?.asked && <p className="small muted">{END_UI.score}</p>}
       <div className="dialog-actions">
-        <button disabled={busy || !!e?.asked} onClick={() => (useEndVote.setState({ asking: false }), run("ask"))}>
+        <button disabled={busy || !!e?.asked} onClick={() => (useEndVote.setState({ asking: false }), run({ do: "ask", turn: view.turn, ...(alone ? { alone: true as const } : {}) }))}>
           {alone ? "End it on points" : "Ask the table"}
         </button>
         <button onClick={() => useEndVote.setState({ asking: false })}>Play on</button>

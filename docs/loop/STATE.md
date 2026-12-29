@@ -7,8 +7,8 @@
 - **Step:** FIX (the loop starts here: QA round 2 already did cycle 1's testing on Dec 17, and its fixes were never built)
 - **Item:** F1 in `QUEUE.md`
 - **Sessions started on this step:** 1
-- **Last checkpoint:** Dec 29, 11:54 UTC: F1 built and green (engine cap setting, the vote, its cards, the end screen, the alarm retry, docs)
-- **Next action:** F1: look at the cards in headless Chrome at 412 and 1440, the three standard-fog checks, game lengths with no cap into `docs/sim-results-m5-scale.md`, a fresh agent's review, then the finish
+- **Last checkpoint:** Dec 29, 12:14 UTC: F1 built, looked at in the browser, reviewed by a fresh agent and its findings fixed; the standard-fog checks identical
+- **Next action:** F1: write the game lengths into `docs/sim-results-m5-scale.md`, run the QA suite, then the finish (PROGRESS, queue, this file)
 - **Next step after this one:** FIX again with F2 (once only, see below), then PLAYTEST
 
 **The first lap is different.** Two high findings from round 2 hurt every long game, so cycle 1 has two FIX sessions (F1, then
