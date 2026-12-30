@@ -2,12 +2,12 @@
 
 *Read first, updated at every checkpoint. How it works: `README.md`.*
 
-- **Status:** idle
+- **Status:** running (Dec 30, 11:40 UTC)
 - **Cycle:** 1
 - **Step:** FIX (the second of cycle 1's two)
 - **Item:** F2 in `QUEUE.md`
-- **Sessions started on this step:** 0 (this FIX is the second and last of cycle 1)
-- **Last checkpoint:** Dec 29, 12:36 UTC: F1 finished
+- **Sessions started on this step:** 1 (this FIX is the second and last of cycle 1)
+- **Last checkpoint:** Dec 30, 11:40 UTC: F2 started, nothing built yet
 - **Next action:** start F2 from its first part (`docs/prompts/qa-session-2b.md`: find what keeps growing in the page's memory)
 - **Next step after this one:** PLAYTEST (theme 1)
 
