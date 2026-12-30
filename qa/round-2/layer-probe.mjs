@@ -90,7 +90,11 @@ async function playTurn() {
 }
 await measure("start");
 for (let i = 0; i < TURNS; i++) {
-  const over = await page.evaluate(() => !!window.__conquerraStore.getState().view.winner);
+  // Over, or knocked out (then there's nothing to lock in, and the whole map shows).
+  const over = await page.evaluate(() => {
+    const { view } = window.__conquerraStore.getState();
+    return !!view.winner || view.players.find((p) => p.id === view.me.id)?.eliminatedTurn != null;
+  });
   if (over) break;
   const t0 = Date.now();
   const t = await playTurn();

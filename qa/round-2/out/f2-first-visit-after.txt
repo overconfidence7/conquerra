@@ -1,7 +1,7 @@
 30 s in the lobby: 221 requests, 3.24 MB over the wire (code and data 0.90, letters 0.20, icons 0.07, pictures 2.07)
   kept: {"workbox-precache-v2":107}
-Embervale: the map is drawn in 4.3 s with 86 painted pictures
-a game on Embervale, 20 s in: 174 requests, 4.95 MB over the wire (code and data 0.21, sound 1.22, pictures 0.43, bigger pictures 3.09)
-  kept: {"workbox-precache-v2":107,"maps":2,"sound":3,"art":169}
-offline, after a reload, Embervale: the map is drawn in 4.2 s with 86 painted pictures
+Embervale: the map is drawn in 4.4 s with 86 painted pictures
+a game on Embervale, 20 s in: 173 requests, 4.85 MB over the wire (code and data 0.10, sound 1.22, pictures 0.43, bigger pictures 3.09)
+  kept: {"workbox-precache-v2":107,"maps":1,"sound":3,"art":169}
+offline, after a reload, Embervale: the map is drawn in 3.9 s with 86 painted pictures
 offline, after a reload, Wyrmland (never played): it does NOT start; the page says "e page. Once you've played a map, it works offline too. Start a new game ▸ Learn 7 short lessons, about 5 minutes each ▸ Online can't reach the server right now"
