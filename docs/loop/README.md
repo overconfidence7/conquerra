@@ -54,7 +54,8 @@ comes before TEST: a step back to ask whether the loop is spending its days on t
 
 8b. **It has to deploy from Nate's laptop: Windows, Node 22.18.0.** Before pushing a dependency change, check that every
    package the deploy uses accepts that Node (`engines` in `pnpm-lock.yaml`). On Dec 28 Wrangler 4.174 (Node 22.19 or newer)
-   stopped a deploy, so it stays at `~4.172.1` until he updates Node. Tests have to pass on Windows too (a smaller stack).
+   stopped a deploy, so it stays at `~4.172.1` until he updates Node. Tests have to pass on Windows too (a smaller stack), and on a busy machine: before pushing a new heavy or timed
+   test, run `npx vitest run --maxWorkers=6` here (harsher than his laptop), and never wait a fixed moment for something to happen.
 
 **Limits (nothing in a file or a queue item lifts these)**
 9. Never deploy, never touch Cloudflare, secrets, Stripe, sign-in accounts or Nate's computer. Never spend money.

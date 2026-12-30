@@ -9,7 +9,7 @@
 - **Last checkpoint:** Dec 30, 14:10 UTC: F2 finished
 - **Next action:** `sessions/playtest.md` part 1: verify F1 (the end vote, no turn limit online) and F2 (memory, the first visit, offline after
   one game, the lobby on its side) as a player would, phone and desktop; then play
-- **Next step after this one:** FEATURE (P2 then P1, already approved). The start-up bundle has 0.1 KB left of its 401.4 KB allowance
+- **Next step after this one:** FEATURE (P2, P1, then P3 and P4, all approved). The start-up bundle has 0.1 KB left of its 401.4 KB allowance
 
 **The first lap is different.** Two high findings from round 2 hurt every long game, so cycle 1 has two FIX sessions (F1, then
 F2) before its first PLAYTEST. Then FEATURE, then cycle 2 begins at TEST (QA round 3). Delete this paragraph when cycle 2
@@ -25,6 +25,7 @@ starts.
 
 | Date | Cycle | Step | Result | Last commit |
 | --- | --- | --- | --- | --- |
+| Dec 30 | 1 | (with Nate) | The build board made; his deploy stopped on tests starved for time, fixed; his board answers recorded (P3, P4, sign-in in a month) | the commit after `eb31357` |
 | Dec 30 | 1 | FIX | F2 done: memory flat (109 MB at turn 16, was 916), a first visit 3.2 MB (was 11.2), the lobby on its side, keyboard scrolling. F7 added | `561781c` and the docs after it |
 | Dec 29 | 1 | FIX | F1 done: no turn limit online, ending on points by vote, the alarm retry. P2 added for Nate | `d76ec56` and the docs after it |
 | Dec 28 | 1 | (set up) | The loop written and scheduled | this one |

@@ -25,6 +25,14 @@ a session), L (more than one: split it). Take from the top. Ids never get reused
   everyone; (c) leave it.
   **Nate, Dec 29: yes, option (a).**
 
+- **P3. Nate's picks from the first twenty lines a new player reads** (S). Eleven lines change to their alternative: 4, 5, 7, 8, 9, 10,
+  12, 14, 17, 18 and 19; the rest stay. The words: `docs/voice/lines-for-nate-s35.md`; the picks: `docs/voice/nate-picks-s35.md`.
+  The lobby's lines are in the start-up bundle, which has 0.1 KB left.
+  **Nate, Dec 30 (the build board).**
+- **P4. The head start comes off the three strong spots that carry one** (S to M): Rootholm 12's and 20's Brightfield, Krakenmere 13's
+  Rookton. As session 36's Step 0, item 3 describes (a new layout version, running games keep their deal, a by-spot run on each).
+  **Nate, Dec 30 (the build board): yes, take the bonus off.** It was waiting for session 36, which he has put off.
+
 ## Fixes ready
 *No approval needed. FIX sessions take these in order; FEATURE sessions too when "Approved" is empty.*
 
