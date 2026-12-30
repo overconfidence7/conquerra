@@ -1,5 +1,6 @@
 import type { Line } from "@conquerra/content";
 import { Container, Graphics } from "pixi.js";
+import { destroyDeep } from "./destroy";
 import { hexNum, type House } from "../../map/houses";
 import { dashes } from "../../map/shapes";
 
@@ -61,7 +62,7 @@ export class RealmLayer {
     // A capture changes two realms; the others keep their masks (every territory's outline, slow to rebuild) and bands.
     const keep = new Map(this.realms.map((r) => [r.key, r]));
     const wanted = new Set(input.map((r) => r.key));
-    for (const r of this.realms) if (!wanted.has(r.key)) r.root.destroy({ children: true });
+    for (const r of this.realms) if (!wanted.has(r.key)) destroyDeep(r.root);
     this.realms = input.map((r) => {
       const old = keep.get(r.key);
       if (old) return { ...old, house: r.house, outlines: r.outlines };
@@ -136,6 +137,6 @@ export class RealmLayer {
   }
 
   destroy() {
-    this.root.destroy({ children: true });
+    destroyDeep(this.root);
   }
 }

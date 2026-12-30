@@ -1,6 +1,7 @@
 import type { MapDef } from "@conquerra/content";
 import type { PlayerView } from "@conquerra/engine";
 import { Container, Sprite, Texture } from "pixi.js";
+import { destroyDeep } from "./destroy";
 import type { Camera, Viewport } from "../../map/camera";
 import { houseOf } from "../../map/houses";
 import { rand } from "../../replay/fx/random";
@@ -242,8 +243,8 @@ export class LivingLayer {
   }
 
   destroy() {
-    this.root.destroy({ children: true });
-    this.cloudsTop.destroy({ children: true });
+    destroyDeep(this.root);
+    destroyDeep(this.cloudsTop);
   }
 }
 

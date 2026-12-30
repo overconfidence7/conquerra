@@ -1,6 +1,7 @@
 import type { MapDef } from "@conquerra/content";
 import type { PlayerView } from "@conquerra/engine";
 import { Container, Graphics, NineSliceSprite, Sprite, Text, type TextStyleOptions } from "pixi.js";
+import { destroyDeep } from "./destroy";
 import { toScreen, type Camera } from "../../map/camera";
 import { labelCurve, quadPoint } from "../../map/shapes";
 import { hexNum, houseOf } from "../../map/houses";
@@ -131,7 +132,7 @@ export class MarkerLayer {
     this.scene = scene;
     this.key = key;
     if (all) {
-      for (const m of this.markers.values()) m.root.destroy({ children: true });
+      for (const m of this.markers.values()) destroyDeep(m.root);
       this.markers.clear();
       this.built.clear();
       this.plaqueKey = null;
@@ -149,7 +150,7 @@ export class MarkerLayer {
         continue;
       }
       if (was) {
-        was.root.destroy({ children: true });
+        destroyDeep(was.root);
         this.markers.delete(t.id);
         this.built.delete(t.id);
       }
@@ -174,7 +175,7 @@ export class MarkerLayer {
     const plaqueKey = this.map.territories.map((t) => (isUnknown(view0, t.id) ? 2 : view0.territories[t.id]?.detail === "full" && (view0.territories[t.id] as { owner?: string | null }).owner === view0.me.id ? 1 : 0)).join("");
     if (plaqueKey === this.plaqueKey) return;
     this.plaqueKey = plaqueKey;
-    for (const pl of this.plaques.values()) (pl.root.destroy({ children: true }), pl.name.root.destroy({ children: true }));
+    for (const pl of this.plaques.values()) (destroyDeep(pl.root), destroyDeep(pl.name.root));
     this.plaques.clear();
     const view = scene.view;
     for (const label of this.map.geometry!.provinceLabels) {
@@ -387,7 +388,7 @@ export class MarkerLayer {
    * an attack should land an army, and the odds badge on the drafted attack's target ("≈" when it's an estimate).
    */
   private buildBadges(scene: MapScene) {
-    for (const c of this.badges.removeChildren()) c.destroy({ children: true });
+    for (const c of this.badges.removeChildren()) destroyDeep(c);
     const text = (s: string, size: number, fill: number) => {
       const t = new Text({ text: s, style: { fontFamily: "Manrope, sans-serif", fontWeight: "800", fontSize: size, fill }, resolution: this.resolution });
       t.anchor.set(0.5);
@@ -561,6 +562,6 @@ export class MarkerLayer {
   }
 
   destroy() {
-    this.root.destroy({ children: true });
+    destroyDeep(this.root);
   }
 }

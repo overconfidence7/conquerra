@@ -1,5 +1,6 @@
 import { ASSETS } from "@conquerra/art";
 import { Container, Particle, ParticleContainer, Rectangle, Texture, TextureSource } from "pixi.js";
+import { destroyDeep } from "./destroy";
 import type { ArtBook } from "../../art/book";
 import { toScreen, type Camera } from "../../map/camera";
 import type { ParticleState } from "../../replay/fx/particles";
@@ -194,7 +195,7 @@ export class FxLayer {
   }
 
   destroy() {
-    this.root.destroy({ children: true });
+    destroyDeep(this.root);
     for (const t of this.frames.values()) t.destroy(false);
   }
 }

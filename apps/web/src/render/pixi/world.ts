@@ -1,6 +1,7 @@
 import type { Line, MapDef, MapGeometry } from "@conquerra/content";
 import { TERRAIN_TEXTURES, WATER_TEXTURES } from "@conquerra/art";
 import { Container, Graphics, Matrix, Mesh, MeshGeometry, RenderTexture, Shader, Sprite, Texture, TilingSprite, UniformGroup, type Renderer } from "pixi.js";
+import { destroyDeep } from "./destroy";
 import type { ArtBook } from "../../art/book";
 import { canvas } from "../../art/paint";
 import type { Camera, Viewport } from "../../map/camera";
@@ -825,7 +826,7 @@ export class WorldLayer {
     this.ownerBlurTex.destroy(true);
     this.auxTex.destroy(true);
     for (const d of this.disposables) d.destroy();
-    this.bakeScene.destroy({ children: true });
-    this.view.destroy({ children: true });
+    destroyDeep(this.bakeScene);
+    destroyDeep(this.view);
   }
 }

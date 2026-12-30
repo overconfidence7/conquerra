@@ -1,6 +1,7 @@
 import type { MapDef } from "@conquerra/content";
 import type { PlayerView, ReplayEvent } from "@conquerra/engine";
 import { Container, Graphics, Sprite, Text, type Texture } from "pixi.js";
+import { destroyDeep } from "./destroy";
 import { toScreen, type Camera } from "../../map/camera";
 import { hexNum, houseOf } from "../../map/houses";
 import { isUnknown } from "../../map/status";
@@ -581,8 +582,8 @@ export class ReplayLayer {
   }
 
   destroy() {
-    this.root.destroy({ children: true });
-    this.show.destroy({ children: true });
+    destroyDeep(this.root);
+    destroyDeep(this.show);
   }
 }
 

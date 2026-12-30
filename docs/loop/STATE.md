@@ -7,8 +7,9 @@
 - **Step:** FIX (the second of cycle 1's two)
 - **Item:** F2 in `QUEUE.md`
 - **Sessions started on this step:** 1 (this FIX is the second and last of cycle 1)
-- **Last checkpoint:** Dec 30, 11:40 UTC: F2 started, nothing built yet
-- **Next action:** start F2 from its first part (`docs/prompts/qa-session-2b.md`: find what keeps growing in the page's memory)
+- **Last checkpoint:** Dec 30, 12:00 UTC: F2 part 1 (memory) done: 80 MB at turn 20, flat from turn 5. The layer was the Houses' borders
+  (`realms.ts`): each capture retraced them and the old ones' drawing data stayed. Proof: `node qa/round-2/layer-probe.mjs 20 marshal skip`
+- **Next action:** F2 part 2 (the lighter first visit: `apps/web/vite.config.ts`), then part 3 (the lobby on its side, the report by keyboard)
 - **Next step after this one:** PLAYTEST (theme 1)
 
 **The first lap is different.** Two high findings from round 2 hurt every long game, so cycle 1 has two FIX sessions (F1, then

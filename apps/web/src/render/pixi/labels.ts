@@ -1,5 +1,6 @@
 import type { MapDef } from "@conquerra/content";
 import { Container, Sprite, Texture } from "pixi.js";
+import { destroyDeep } from "./destroy";
 import { canvas } from "../../art/paint";
 
 /**
@@ -61,7 +62,7 @@ export function buildLabels(map: MapDef): MapLabels {
     },
     destroy() {
       for (const t of textures) t.destroy(true);
-      places.destroy({ children: true });
+      destroyDeep(places);
     },
   };
 }

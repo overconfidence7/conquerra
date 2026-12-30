@@ -1,5 +1,6 @@
 import type { Line, MapDef } from "@conquerra/content";
 import { ColorMatrixFilter, Container, Graphics, Sprite, Texture } from "pixi.js";
+import { destroyDeep } from "./destroy";
 import { canvas } from "../../art/paint";
 import { FIGURE_SPRITES } from "@conquerra/art";
 import { solid } from "./solid";
@@ -384,7 +385,7 @@ export class InfoLayer {
         .join("|");
     if (key === this.siteKey) return;
     this.siteKey = key;
-    for (const c of [...this.sites.removeChildren(), ...this.figures.removeChildren()]) c.destroy({ children: true });
+    for (const c of [...this.sites.removeChildren(), ...this.figures.removeChildren()]) destroyDeep(c);
     this.siteViews = [];
     const g = this.map.geometry!;
     const { view } = this.scene!;
@@ -779,7 +780,7 @@ export class InfoLayer {
 
   destroy() {
     this.labels.destroy();
-    for (const c of [this.tactical, this.lines, this.gates, this.glow, this.links, this.sites, this.figures, this.arrows, this.names]) c.destroy({ children: true });
+    for (const c of [this.tactical, this.lines, this.gates, this.glow, this.links, this.sites, this.figures, this.arrows, this.names]) destroyDeep(c);
     this.shadowTex?.destroy(true);
     this.realmLayer.destroy();
   }
