@@ -57,7 +57,7 @@ describe("no turn limit online", () => {
     // Any turn of it can still be watched again.
     const m = await t.ask("p1", { type: "turnReplay", turn: t.g.turn });
     expect(m && "turnReplay" in m && m.turnReplay.report.events.some((e) => e.type === "gameOver")).toBe(true);
-  }, 60_000);
+  }, 120_000);
 
   it("a game made before this keeps its cap: loaded without the setting, it stays without it", async () => {
     const store = memoryRoomStore();

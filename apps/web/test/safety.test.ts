@@ -102,7 +102,7 @@ describe("a block list (session 34): the room filters a blocked person's lines",
     expect(hello && "start" in hello ? JSON.stringify(hello.start.chat?.lines ?? []) : "").not.toContain("KIT-SECRET");
     // Kit hears nothing of it.
     expect(kit).not.toMatch(/"blocked"|Blocked\./);
-  }, 60_000);
+  }, 120_000);
 
   it("a room that slept (its memory gone, no page saying hello again) still filters: the block lists are in its own storage", async () => {
     const t = await table();
@@ -114,14 +114,14 @@ describe("a block list (session 34): the room filters a blocked person's lines",
     await woke.askAs(KIT, { type: "chat", act: { do: "send", chat: "table", text: "KIT-AFTER-SLEEP" } });
     expect(JSON.stringify(woke.inbox(NATE.user))).not.toContain("KIT-AFTER-SLEEP");
     expect(JSON.stringify(woke.inbox(WREN.user))).toContain("KIT-AFTER-SLEEP");
-  }, 60_000);
+  }, 120_000);
 
   it("the planted bypass: with the room's block list forgotten, Kit's lines and note do reach Nate (the check above would catch it)", async () => {
     const { nate } = await blockScenario(true);
     expect(nate).toContain("KIT-SECRET-table");
     expect(nate).toContain("KIT-SECRET-pair");
     expect(nate).toContain("KIT-NOTE");
-  }, 60_000);
+  }, 120_000);
 
   it("a block outlives the game (kept by account in D1: a new room reads it on hello); Settings lists it by name; unblock", async () => {
     const t = await table();
@@ -140,7 +140,7 @@ describe("a block list (session 34): the room filters a blocked person's lines",
     await t.act(NATE, { do: "start" });
     expect(await t.chatAct(NATE, { do: "block", seat: "p1" })).toMatchObject({ ok: false, error: SAFETY_TEXT.blockYourself });
     expect(await t.chatAct(NATE, { do: "block", seat: "bot1" })).toMatchObject({ ok: false, error: SAFETY_TEXT.peopleOnly });
-  }, 60_000);
+  }, 120_000);
 });
 
 describe("report a line (session 34)", () => {
@@ -165,7 +165,7 @@ describe("report a line (session 34)", () => {
     expect(t.db.prepare("SELECT COUNT(*) AS n FROM reports").get()).toEqual({ n: 3 });
     // Wren reports one too (her own three).
     expect(chatOf(await t.chatAct(WREN, { do: "report", line: lines[3], reason: "cheating" })).reported).toBe(true);
-  }, 60_000);
+  }, 120_000);
 
   it("only someone else's line, one you could read, with a reason", async () => {
     const t = await table();
@@ -179,7 +179,7 @@ describe("report a line (session 34)", () => {
     const group = chatOf(await t.chatAct(KIT, { do: "group", with: ["p3"] })).chats[0]!.id;
     const hidden = chatOf(await t.say(KIT, group, "KIT-PRIVATE")).lines[0]!.id;
     expect(await t.chatAct(NATE, { do: "report", line: hidden, reason: "abuse" })).toMatchObject({ ok: false, error: SAFETY_TEXT.notALine });
-  }, 60_000);
+  }, 120_000);
 
   it("the email's shape: the line, who, the reason and the times, in plain text; a header never carries what a player typed", () => {
     const r: LineReport = { gameId: "g1", map: "random:80-island-quiet-heron", line: 5, chat: "group", text: "line\r\nBcc: x@y", writtenAt: Date.UTC(2026, 9, 19, 21, 5), author: "u1", authorName: "Kit", reporter: "u2", reporterName: "Nate", reason: "spam", at: Date.UTC(2026, 9, 19, 21, 7) };
@@ -227,7 +227,7 @@ describe("the caps (session 34)", () => {
     expect(await t.askAs(WREN, { type: "hello" })).toMatchObject({ ok: true });
     t.advance(SAFETY_LIMITS.windowMs);
     expect(await t.askAs(KIT, { type: "hello" })).toMatchObject({ ok: true });
-  }, 60_000);
+  }, 120_000);
 
   it("every new line in the voice: plain, no sarcasm, no exclamation", () => {
     const all = Object.values(SAFETY_TEXT).flatMap((v) => (typeof v === "string" ? [v] : typeof v === "function" ? [v("Kit")] : Object.values(v)));

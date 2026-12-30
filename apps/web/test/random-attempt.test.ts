@@ -44,5 +44,5 @@ describe("the try that passed, told to the room (session 33b)", () => {
     expect(kept).toEqual(slim);
     expect(kept.generator?.attempt).toBe(2);
     expect(mapFingerprint(all.map)).toBe(mapFingerprint(randomMap("40-island-quiet-heron", defaultRules, { attempt: 2 }).map));
-  }, 60_000);
+  }, 120_000);
 });

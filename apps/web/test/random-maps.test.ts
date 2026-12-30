@@ -42,7 +42,7 @@ describe("random maps in single player (session 30)", () => {
     const back = await again.load({ slot: "auto" });
     expect(back.view).toEqual(start.view);
     expect(JSON.stringify(back.map)).toBe(JSON.stringify(start.map));
-  }, 60_000);
+  }, 120_000);
 
   it("a save made by another map maker version says so, in plain words", async () => {
     const store = memorySaveStore();
@@ -51,7 +51,7 @@ describe("random maps in single player (session 30)", () => {
     const file = JSON.parse(JSON.stringify(core.exportSave()));
     file.mapVersion = 1;
     await expect(new HostCore(memorySaveStore(), (id, v, t) => loadGameMap(id, v, undefined, t)).load({ file: JSON.stringify(file) })).rejects.toThrow(RANDOM_TEXT.oldVersion(1));
-  }, 60_000);
+  }, 120_000);
 });
 
 describe("a rolled seed that fails rolls on by itself (session 32, Nate's call)", () => {

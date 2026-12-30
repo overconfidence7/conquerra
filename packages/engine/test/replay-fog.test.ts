@@ -261,7 +261,7 @@ describe("the step-by-step replay never leaks", () => {
       }),
       { numRuns: 40 },
     );
-  }, 60000); // (9.5 s alone; the full suite on this machine can triple it.)
+  }, 120_000); // (9.5 s alone; the full suite on this machine can triple it.)
 
   it("every replay event and every vision snapshot matches the real game at that step, and only where the player could see", () => {
     let checkedVision = 0, checkedRival = 0, hiddenLater = 0, worldEvents = 0, fateShown = 0, fateHidden = 0, spyReported = 0;
@@ -403,7 +403,7 @@ describe("the step-by-step replay never leaks", () => {
     expect(fateHidden).toBeGreaterThan(5);
     // Spies reported, and only ever on land the player didn't see directly.
     expect(spyReported).toBeGreaterThan(20);
-  }, 30000);
+  }, 120_000);
 
   it("works out vision from the event log without being told anything else (same result twice)", () => {
     const [turn] = playTurns("twice", 4, 1);

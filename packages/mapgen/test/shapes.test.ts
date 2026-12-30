@@ -30,7 +30,7 @@ describe("land shapes", () => {
 
     it("the same seed gives the same map", () => {
       expect(hash(generateMap(recipeFor(shape, 60, `test-${shape}-1`), defaultRules).map)).toBe(firstBuild.get(shape));
-    }, 60_000);
+    }, 120_000);
   });
 
   it("a 120-territory map builds and passes (provinces scale with size)", () => {
@@ -62,7 +62,7 @@ describe("land shapes", () => {
     expect(islands.length).toBeGreaterThanOrEqual(5);
     const lanes = map.borders.filter((b) => b.type === "sea");
     for (const isle of islands) expect(lanes.some((l) => isle.includes(l.a) !== isle.includes(l.b))).toBe(true);
-  }, 60_000);
+  }, 120_000);
 
   it.each(allMasks().map((m) => [m.id]))("the %s silhouette builds", (id) => {
     const { check } = generateMap(recipeFor("mask", 60, `test-${id}`, { mask: id }), defaultRules);

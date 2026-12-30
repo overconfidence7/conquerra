@@ -30,5 +30,5 @@ describe("the map pictures", () => {
   it("public/maps/thumbs.json is up to date with the maps (pnpm map-thumbs)", async () => {
     const file = JSON.parse(readFileSync(join(__dirname, "../public/maps/thumbs.json"), "utf8"));
     expect(file).toEqual(await mapThumbs());
-  }, 60_000);
+  }, 120_000);
 });

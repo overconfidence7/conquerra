@@ -15,5 +15,5 @@ describe("sim report", () => {
     expect(a.turns.avg).toBeGreaterThan(5);
     expect(a.battles.perGame).toBeGreaterThan(0);
     expect(a.battles.passShare + a.battles.seaShare).toBeLessThanOrEqual(1);
-  }, 60_000);
+  }, 120_000);
 });

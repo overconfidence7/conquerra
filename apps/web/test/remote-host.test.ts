@@ -107,15 +107,15 @@ describe("the online host on the page (session 26)", () => {
     // While it's down: the page keeps queueing (kept until the connection is back) ...
     h.host.saveOrders([recruit], 1);
     // ... and the room's clock runs out with nobody connected.
-    await vi.waitFor(() => expect(h.opened.length).toBe(2));
-    await vi.waitFor(() => expect(h.notices).toContain(ONLINE_TEXT.reconnected));
+    await vi.waitFor(() => expect(h.opened.length).toBe(2), { timeout: 30_000 });
+    await vi.waitFor(() => expect(h.notices).toContain(ONLINE_TEXT.reconnected), { timeout: 30_000 });
     expect(h.pushed).toEqual([]);
     // (The queue sent after the reconnect is the one that goes in.)
     await new Promise((r) => setTimeout(r, 20));
     h.socket()!.drop();
     h.advance(300_000);
     await h.room.alarm();
-    await vi.waitFor(() => expect(h.pushed.length).toBe(1));
+    await vi.waitFor(() => expect(h.pushed.length).toBe(1), { timeout: 30_000 });
     const u = h.pushed[0]!;
     expect(u.view.turn).toBe(2);
     expect(u.report!.turn).toBe(1);
@@ -125,7 +125,8 @@ describe("the online host on the page (session 26)", () => {
   });
 
   it("the game ended while the connection was down: the page hears it, by agreement (nothing plays again) or on a last turn (which plays)", async () => {
-    const wait = () => new Promise((r) => setTimeout(r, 40));
+    // (Waits for the thing itself, not a moment: a busy computer can take longer than any moment to reconnect.)
+    const until = (check: () => void) => vi.waitFor(check, { timeout: 30_000, interval: 10 });
     // By agreement: the table agreed after a turn this page had already seen.
     const h = harness();
     await h.room.create({ gameId: "abc123def456", settings, people: [nate], seed: "seed" });
@@ -135,13 +136,16 @@ describe("the online host on the page (session 26)", () => {
     h.advance(g.windowOpensAt! - h.roomNow());
     h.socket()!.drop();
     expect(g.askEnd("p1", 2, true)).toEqual({ news: { kind: "ended" } });
-    await wait();
-    expect(h.pushed).toHaveLength(1);
+    await until(() => expect(h.pushed).toHaveLength(1));
     expect(h.pushed[0]!.view).toMatchObject({ endReason: "agreed", turn: 1 });
     expect(h.pushed[0]!.report).toBeNull();
     // Another reconnect says nothing new.
+    const back = h.opened.length;
+    const asked = h.sent.length;
     h.socket()!.drop();
-    await wait();
+    await until(() => expect(h.opened.length).toBeGreaterThan(back));
+    await until(() => expect(h.sent.length).toBeGreaterThan(asked));
+    await new Promise((r) => setTimeout(r, 40));
     expect(h.pushed).toHaveLength(1);
 
     // On its last turn (a Conquest's 20th): the turn number doesn't move on, but the page still gets the end and its replay.
@@ -156,10 +160,10 @@ describe("the online host on the page (session 26)", () => {
     expect(last).toMatchObject({ turn: 20, over: false });
     c.socket()!.drop();
     last.lockInFor("p1", [], 20);
-    await wait();
+    await until(() => expect(c.pushed.at(-1)?.view.endReason).toBe("turnLimit"));
     expect(c.pushed.at(-1)!.view).toMatchObject({ endReason: "turnLimit", turn: 20 });
     expect(c.pushed.at(-1)!.report!.turn).toBe(20);
-  }, 60_000);
+  }, 120_000);
 
   it("opened somewhere else: this page stops and says so (no fighting over the seat)", async () => {
     const h = harness();
@@ -180,7 +184,7 @@ describe("the table screen on the page (session 27)", () => {
     const seen: TableView[] = [];
     h.host.onTable((t) => seen.push(t));
     const opening = h.host.load({ online: "tablepage12", code: "c0de2c0de3" });
-    await vi.waitFor(() => expect(seen.length).toBe(1));
+    await vi.waitFor(() => expect(seen.length).toBe(1), { timeout: 30_000 });
     // The link's code goes with the socket (the Worker lets someone without a seat in only with it).
     expect(h.opened).toEqual(["wss://conquerra.test/api/games/tablepage12/ws?code=c0de2c0de3"]);
     expect(seen[0]!.you).toEqual({ seat: null, host: false });

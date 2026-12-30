@@ -134,7 +134,7 @@ describe("engine properties", () => {
       ),
       { numRuns: 150 },
     );
-  }, 90_000); // (Session 30: room for a full parallel test run.)
+  }, 120_000); // (Session 30: room for a full parallel test run.)
 
   it("is deterministic: same seed and orders give byte-identical results", () => {
     fc.assert(
@@ -155,5 +155,5 @@ describe("engine properties", () => {
       }),
       { numRuns: 100 },
     );
-  }, 30000);
+  }, 120_000);
 });

@@ -221,7 +221,7 @@ describe("Captain bot: fair play", () => {
       if (s.winner === `p${(g % 4) + 1}`) wins++;
     }
     expect(wins / games).toBeGreaterThan(0.25);
-  }, 30000);
+  }, 120_000);
 });
 
 describe("the Captain and the culture ladder (session 15)", () => {

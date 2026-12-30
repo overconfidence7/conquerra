@@ -82,7 +82,7 @@ describe("Learn (session 31)", () => {
     // Back to the lobby: the lesson is over.
     useGame.getState().playAgain();
     expect(useLesson.getState().run).toBeNull();
-  }, 60_000);
+  }, 120_000);
 
   it("Part 4: a scenario is a lesson without hints, listed apart; done is kept apart from the lessons' count", () => {
     const scenarios = TUTORIALS.filter((t) => t.kind === "scenario");

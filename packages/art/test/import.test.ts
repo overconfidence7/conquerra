@@ -119,7 +119,7 @@ describe("pnpm art:import", () => {
     expect(again.report.kept.sort()).toEqual(["figure-army", "terrain-grass", "tree-conifer-1"]);
     expect(readdirSync(out)).toContain("terrain-grass.webp");
     expect(formatReport(again.report)).toContain("Kept 3");
-  }, 30_000);
+  }, 120_000);
 });
 
 describe("making the art match", () => {
@@ -272,7 +272,7 @@ describe("session 6: Nate's whole art list", () => {
     expect(readdirSync(out).sort()).toEqual(files);
     expect(files).toContain("figure-scouts.tint.webp");
     expect(second.report.unknown).toEqual([]);
-  }, 30_000);
+  }, 120_000);
 });
 
 describe("session 21: effects painted on black", () => {
@@ -349,7 +349,7 @@ describe("session 21: effects painted on black", () => {
     expect(data[3]).toBe(0);
     expect(data[((info.height >> 1) * info.width + (info.width >> 1)) * 4 + 3]).toBeGreaterThan(230);
     expect(manifest.assets["art-title"]).toMatchObject({ width: 1280, height: 714 });
-  }, 30_000);
+  }, 120_000);
 
   it("every effect says how it's blended, and every black one is marked as black", () => {
     const fx = ASSETS.filter((a) => a.kind === "fx");

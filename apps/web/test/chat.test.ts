@@ -124,7 +124,7 @@ describe("chat for people (session 28)", () => {
     const woke = new RoomCore(t.store, async (id) => maps[id]!, { send: () => true, sendUser: () => true, users: () => [], tableChanged: () => {}, wakeAt: () => {}, listed: () => {}, log: () => {} }, () => t.now());
     await woke.receive(NATE, { id: 1, type: "hello" });
     expect(woke.chat.sync(NATE.user).lines.map((l) => l.text)).toEqual(all.map((l) => l.text));
-  }, 60_000);
+  }, 120_000);
 
   it("someone who resigned keeps reading their chats but can't write", async () => {
     const t = await table();

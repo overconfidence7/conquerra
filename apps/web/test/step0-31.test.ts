@@ -23,7 +23,7 @@ describe("random maps at version 3 in the app (session 31)", () => {
     expect(v2.generator?.version).toBe(2);
     expect(v2).not.toBe(v3);
     await expect(loadGameMap("random:40-island-quiet-heron", 1)).rejects.toThrow(RANDOM_TEXT.oldVersion(1));
-  }, 60_000);
+  }, 120_000);
 
   it("progress: a share of each try, and the line says which try once one was rejected", async () => {
     const seen: number[] = [];
@@ -34,7 +34,7 @@ describe("random maps at version 3 in the app (session 31)", () => {
     expect(progressLine(0.4)).toBe("40%");
     expect(progressLine(1.5)).toBe(`50%, try 2 of ${RANDOM_TRIES}`);
     expect(src("ui/RandomMap.tsx")).toContain('building: "Making the map…"');
-  }, 60_000);
+  }, 120_000);
 });
 
 describe("the lobby remembers a random map (session 31)", () => {

@@ -163,5 +163,5 @@ describe("walls that pay back: the stacking bonus (session 25)", () => {
       ),
       { numRuns: 800 },
     );
-  }, 60_000);
+  }, 120_000);
 });

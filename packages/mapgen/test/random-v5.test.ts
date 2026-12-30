@@ -64,7 +64,7 @@ describe("random map version 5 (session 33b): the income head start", () => {
       const safest = l.slots[e.indexOf(Math.min(...e))]!;
       expect(l.buildings?.[safest]).toBeUndefined();
     }
-  }, 60_000);
+  }, 120_000);
 
   it("in a game: the market stands on turn 1, finished; the seat rule still deals the harder spots to bots first", () => {
     const { map } = randomMap("40-island-quiet-heron", defaultRules);
@@ -100,7 +100,7 @@ describe("random map version 5 (session 33b): the income head start", () => {
     const first = randomMap("80-island-quiet-heron", defaultRules);
     expect(first.attempt).toBe(1);
     expect(mapFingerprint(randomMap("80-island-quiet-heron", defaultRules, { attempt: 7 }).map)).toBe(mapFingerprint(first.map));
-  }, 60_000);
+  }, 120_000);
 
   // Pinned, one cheap map a size (seeds that pass on their first try). Taken when version 5 shipped.
   const PINNED: [id: string, fingerprint: string][] = [

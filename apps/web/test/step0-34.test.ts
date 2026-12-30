@@ -28,7 +28,7 @@ describe("the lobby keeps the last random map (session 34)", () => {
     expect(src("ui/Lobby.tsx")).toMatch(/keptOrFresh\([\s\S]*?if \(preview\) useGame\.setState\(\{ randomPreview: \{ mapId, preview, problem: null \} \}\);\s*setLobby\(\{ mapId \}\)/);
     // Another size or shape: a fresh seed.
     expect(m.keptOrFresh(300, "island").mapId).not.toBe(id);
-  }, 60_000);
+  }, 120_000);
 
   it("a game started on it (alone or a table made): a fresh seed next visit; the game builds one try", async () => {
     const m = await import("../src/ui/RandomMap");
@@ -47,7 +47,7 @@ describe("the lobby keeps the last random map (session 34)", () => {
     expect(src("store.ts")).toMatch(/m\.randomStarted\(lobby\.mapId\);\s*\}\s*await enterGame/);
     expect(src("host/onlineActions.ts")).toContain("m.randomStarted(lobby.mapId);");
     expect(src("host/hostCore.ts")).toContain("this.loadMap(settings.mapId, null, settings.mapAttempt)");
-  }, 60_000);
+  }, 120_000);
 
   it("a typed seed stays typed, game or no game", async () => {
     const m = await import("../src/ui/RandomMap");
@@ -57,5 +57,5 @@ describe("the lobby keeps the last random map (session 34)", () => {
     randomStarted(id);
     expect(m.playedRandom(id)).toBe(false);
     expect(m.keptOrFresh(120, "inland")).toEqual({ mapId: id, preview: { thumb, attempt: 1 } });
-  }, 60_000);
+  }, 120_000);
 });

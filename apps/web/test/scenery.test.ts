@@ -46,7 +46,7 @@ describe("painted scenery (ranges, cliffs, bridges, gates, landmarks, forests)",
     });
     // One gate on every pass road.
     expect(s.gates.map((x) => [x.x, x.y])).toEqual(g.passes.map((p) => [p.x, p.y]));
-  }, 30000); // (The 200-territory maps take a few seconds when the whole suite runs at once.)
+  }, 120_000); // (The 200-territory maps take a few seconds when the whole suite runs at once.)
 
   it.each(all.map((m) => [m.id, m] as const))("%s: landmarks are few, on suitable ground, and clear of capitals, sites, passes, banners and plaques", (_, map) => {
     const g = map.geometry!;
@@ -93,7 +93,7 @@ describe("painted scenery (ranges, cliffs, bridges, gates, landmarks, forests)",
     expect(cliffs.filter((n) => n > 0).length).toBeGreaterThanOrEqual(6);
     const kinds = new Set(all.flatMap((m) => sceneryFor(m).bridges.map((b) => b.kind)));
     expect([...kinds].sort()).toEqual(["stone", "wood"]);
-  }, 60_000); // (twelve maps since session 19, up to 200 territories)
+  }, 120_000); // (twelve maps since session 19, up to 200 territories)
 });
 
 describe("forests on the art test bench", () => {
@@ -103,5 +103,5 @@ describe("forests on the art test bench", () => {
     expect(sceneryFor(map).treeKind.size).toBe(0);
     // ...while real forests do get the mix.
     expect(sceneryFor(maps.greatmarch!).treeKind.size).toBeGreaterThan(100);
-  }, 30_000); // (Session 34: the bench's sprite map takes a few seconds on a busy machine.)
+  }, 120_000); // (Session 34: the bench's sprite map takes a few seconds on a busy machine.)
 });

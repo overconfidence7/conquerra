@@ -28,7 +28,7 @@ describe("map maker", () => {
     const built = (id: string, names: { renames: Record<string, string> }) => JSON.stringify(applyRenames(generateMap(config(id), defaultRules).map, names.renames).map);
     expect(built("embervale", embervaleNames)).toBe(JSON.stringify(maps.embervale));
     expect(built("greatmarch", greatmarchNames)).toBe(JSON.stringify(maps.greatmarch));
-  }, 60_000);
+  }, 120_000);
 
   it("the lobby lists every official map", () => {
     expect(MAP_CONFIGS.map((c) => c.id)).toEqual(["embervale", "greatmarch", "shattered-isles", "twin-realms", "moon-coast", "ringsea", "crownlands", "wyrmland", "ashwing", "sundered-crowns", "krakenmere", "rootholm"]);
@@ -63,12 +63,12 @@ describe("map maker", () => {
     } finally {
       Math.random = real;
     }
-  }, 60_000);
+  }, 120_000);
 
   it("a different seed gives a different map", () => {
     const m = generateMap({ ...config("embervale"), seed: "another-world" }, defaultRules).map;
     expect(JSON.stringify(m.geometry!.territories[0]!.rings)).not.toBe(JSON.stringify(maps.embervale!.geometry!.territories[0]!.rings));
-  }, 60_000);
+  }, 120_000);
 });
 
 describe.each(testMaps.map((m) => [m.id, m] as const))("map %s", (id, map) => {

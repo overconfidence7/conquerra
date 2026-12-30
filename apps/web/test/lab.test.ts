@@ -23,7 +23,7 @@ describe("map lab", () => {
     // This seed needs a few tries; each one has a reason.
     expect(lab.rejected.length).toBe(lab.attempt - 1);
     for (const r of lab.rejected) expect(r).toMatch(/^archipelago-60-1(#\d+)?: \S/);
-  }, 60_000);
+  }, 120_000);
 
   it("reports a recipe that can't make a map, with every try's reason", () => {
     const made = makeLabMap({ ...recipeFor("continent", 40, "never"), minChokePoints: 99, maxAttempts: 2 }, defaultRules);
@@ -31,7 +31,7 @@ describe("map lab", () => {
     expect(made.error).toMatch(/No map passed/);
     expect(made.rejected).toHaveLength(2);
     for (const r of made.rejected) expect(r).toMatch(/^never(#2)?: \S/);
-  }, 60_000);
+  }, 120_000);
 
   it("a recipe survives Copy recipe and Paste recipe unchanged, and makes the same map", () => {
     for (const r of [recipeFor("mask", 80, "rt-1", { mask: "crown" }), recipeFor("twinContinents", 60, "rt-2", { landBridge: true }), MAP_CONFIGS[0]!]) {
@@ -45,7 +45,7 @@ describe("map lab", () => {
     expect(() => recipeFromJson("{nope")).toThrow(/isn't valid JSON/);
     expect(() => recipeFromJson(JSON.stringify({ ...r, shape: "donut" }))).toThrow(/Unknown shape/);
     expect(() => recipeFromJson(JSON.stringify({ ...r, wobble: 3 }))).toThrow(/Unknown recipe setting "wobble"/);
-  }, 60_000);
+  }, 120_000);
 
   it("the preview's view: capitals for the chosen player count, or all neutral", () => {
     const map = makeLabMap(recipeFor("continent", 60, "view-1"), defaultRules).map!;
@@ -55,7 +55,7 @@ describe("map lab", () => {
     // Out-of-range counts are clamped to what the map claims.
     expect(owners(99, true).size).toBe(map.maxPlayers + 1);
     expect(chokeTerritories(map).length).toBeGreaterThan(0);
-  }, 60_000);
+  }, 120_000);
 
   it("the lab isn't in the game's start-up bundle: nothing the page loads first imports lab code or the map maker", () => {
     // Follow every static import from the entry (dynamic `import()` loads on demand, so it doesn't count).

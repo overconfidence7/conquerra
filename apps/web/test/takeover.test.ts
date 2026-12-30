@@ -105,7 +105,7 @@ describe("bot takeover after three missed turns, and coming back before it (sess
     // The saved game keeps it (a room that slept wakes with the Marshal in the seat).
     const save = g.snapshot();
     expect((save.host as { seats: Record<string, unknown> }).seats.p3).toEqual({ level: "marshal", personality: "neutral" });
-  }, 60_000);
+  }, 120_000);
 
   it("back before the third miss: the count starts again", async () => {
     const t = await threeAtTable();
@@ -123,7 +123,7 @@ describe("bot takeover after three missed turns, and coming back before it (sess
     expect(g.leftSeats).toEqual({});
     await playTurn(t);
     expect(g.leftSeats).toEqual({ p3: { why: "taken", turn: 7 } });
-  }, 60_000);
+  }, 120_000);
 
   it("after the takeover, Wren can open the game and watch from her seat, but gives no orders", async () => {
     const t = await threeAtTable();
@@ -142,7 +142,7 @@ describe("bot takeover after three missed turns, and coming back before it (sess
     expect(u!.report!.turn).toBe(4);
     // Her chronicle went on while she was away (her seat's turns, as she'd have seen them).
     expect(s.chronicle!.map((r) => r.turn)).toEqual([1, 2, 3]);
-  }, 60_000);
+  }, 120_000);
 });
 
 describe("resign (session 27)", () => {

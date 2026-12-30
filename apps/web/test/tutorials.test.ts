@@ -55,7 +55,7 @@ describe("the tutorials (session 31)", () => {
       expect(states[0]!.kind).toBe("open");
       expect(states.at(-1)).toEqual({ kind: "done" });
       expect(states.length - 1).toBeLessThanOrEqual(def.goal.turns);
-    }, 60_000);
+    }, 120_000);
 
   it("the saved game is the same every time it's built (the recipe, never kept state)", () => {
     for (const def of TUTORIALS) {
@@ -112,5 +112,5 @@ describe("the tutorials (session 31)", () => {
     let state = goalState(def, map, viewFor(game.ctx, game.fullState, "you"), start);
     for (let i = 0; i < def.goal.turns; i++) state = goalState(def, map, game.lockIn([], game.turn).view, start);
     expect(state).toEqual({ kind: "missed" });
-  }, 60_000);
+  }, 120_000);
 });

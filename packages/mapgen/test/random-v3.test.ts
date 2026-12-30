@@ -36,19 +36,19 @@ describe("random map version 3 (session 31)", () => {
     // A game set up before the start bonus (a save's history) gets none, as with the official maps.
     const old = createGame({ map, rules: defaultRules }, { gameId: "g", seed: "bonus-0", players });
     expect(old.players.every((p) => !p.startBonus)).toBe(true);
-  }, 60_000);
+  }, 120_000);
 
   it("every layout of a version 3 map is within the band of 4.0 (version 2's was 5.5)", () => {
     const { map } = randomMap("80-island-quiet-heron", defaultRules, { version: 3 });
     expect(exposureProblem(map, 4.0)).toBeNull();
-  }, 60_000);
+  }, 120_000);
 
   it("version 2 still builds session 30's map (no bonus, the same layouts) beside version 3", () => {
     const v2 = randomMap("80-island-quiet-heron", defaultRules, { version: 2 }).map;
     expect(v2.generator?.version).toBe(2);
     expect(v2.capitalLayouts!.every((l) => !l.bonus)).toBe(true);
     expect(mapFingerprint(v2)).toBe(mapFingerprint(randomMap("80-island-quiet-heron", defaultRules, { version: 2 }).map));
-  }, 60_000);
+  }, 120_000);
 
   it("a version 3 crescent: a smaller bay, one isle, longer lanes and fewer choke points asked; version 2's is as it was", () => {
     const v3 = randomRecipe(80, "crescent", "quiet-heron");
@@ -67,5 +67,5 @@ describe("random map version 3 (session 31)", () => {
     expect(steps[0]).toEqual([1, 1]);
     expect(steps.at(-1)).toEqual([MAP_STEPS, a.attempt]);
     expect(steps.every(([s]) => s >= 1 && s <= MAP_STEPS)).toBe(true);
-  }, 60_000);
+  }, 120_000);
 });

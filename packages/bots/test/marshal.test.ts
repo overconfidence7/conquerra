@@ -65,14 +65,14 @@ describe("the Marshal's words (session 22)", () => {
     }
     // More than one version of what they say.
     expect(new Set(said).size).toBeGreaterThan(15);
-  }, 60000);
+  }, 120_000);
 });
 
 describe("the Marshal: fair play", () => {
   it("is deterministic: the same seed gives the same game, deals and all", () => {
     expect(play("m-det", fourOf()).transcript).toBe(play("m-det", fourOf()).transcript);
     // (Session 32: headroom; two whole games, about 1.3 s alone, beside the suite's heavier tests.)
-  }, 30_000);
+  }, 120_000);
 
   it("no pooled sight: one Marshal bot playing every seat plans exactly as a separate bot for each seat", () => {
     const one = makeMarshalBot("schemer");

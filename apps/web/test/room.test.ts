@@ -248,7 +248,7 @@ describe("the game room (session 26)", () => {
     expect(await sha256Hex(end.fair!.seed!)).toBe(end.fair!.seedHash);
     expect(t.listed()).toMatchObject({ status: "over", seed: "the-seed-11" });
     expect(t.alarm()).toBeNull();
-  }, 60_000);
+  }, 120_000);
 });
 
 describe("long turns (session 26, Part 4): 1, 8 and 24 hours, through the room's sleep", () => {

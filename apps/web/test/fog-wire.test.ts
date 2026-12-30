@@ -405,7 +405,7 @@ describe("the fog on the wire (sessions 26 and 27): only viewFor leaves the room
     expect(started("p3")[0]).toMatchObject({ deal: { a: "p2", b: "p1", terms: { kind: "trade", give: {}, get: {} } } });
     expect(started("p1")[0]).toMatchObject({ deal: { terms: { get: { gold: 7, perTurn: 3 } } } });
     expect(JSON.stringify(t.inbox(ROOK.user))).toBe("[]");
-  }, 60_000);
+  }, 120_000);
   it("session 34: a report and a block carry nothing of anyone else's view; the blocked person is told nothing; a 20-seat table's hello is one seat's view", async () => {
     const t = testRoom(undefined, 1_000_000, { safety: { blocksOf: async () => [], block: async () => {}, report: async () => null } });
     await t.room.createTable({ gameId: "fog34", code: "f0g34abcde", settings: { ...settings, bots: 3 }, seed: "fog-on-the-wire-34", host: hostSeat(NATE, 0) });

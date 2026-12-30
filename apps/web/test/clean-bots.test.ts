@@ -17,7 +17,7 @@ const GAMES = 50;
 const MAX_TURNS = 30;
 
 describe("50 bot games' orders through the cleaner", () => {
-  it("not one is dropped or changed, of any kind", () => {
+  it("not one is dropped or changed, of any kind", async () => {
     const kinds = new Map<string, number>();
     const problems: string[] = [];
     let checked = 0;
@@ -28,6 +28,8 @@ describe("50 bot games' orders through the cleaner", () => {
       if (JSON.stringify(out) !== JSON.stringify(JSON.parse(JSON.stringify(o)))) problems.push(`${where}: ${JSON.stringify(o).slice(0, 300)} -> ${JSON.stringify(out)?.slice(0, 300)}`);
     };
     for (let i = 0; i < GAMES; i++) {
+      // (A breath between games: vitest gives up on a worker that says nothing for a minute.)
+      await new Promise((r) => setTimeout(r, 0));
       const mapId = MAPS[i % MAPS.length]!;
       const settings: LobbySettings = { mapId, bots: Math.min(5, maps[mapId]!.maxPlayers - 1), botLevel: LEVELS[Math.floor(i / MAPS.length) % LEVELS.length]!, luck: 0.3, fog: true, mode: "classic", turnSeconds: null, diplomacy: true, fate: true };
       const g = new LocalGame(maps[mapId]!, settings, `clean-${i}`, () => 0, { council: false });

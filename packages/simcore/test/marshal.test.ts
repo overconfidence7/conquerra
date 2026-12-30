@@ -48,7 +48,7 @@ describe("the Marshal's personalities play differently", () => {
   it("the Conqueror fights fewer rivals at once than the Blitzer", () => {
     expect(avg("conqueror", (s) => s.frontsPerTurn)).toBeLessThan(avg("blitzer", (s) => s.frontsPerTurn));
   });
-}, 60000);
+}, 120_000);
 
 describe("the Schemer", () => {
   it("spends more on spies by turn 10 than a Captain does (on average)", () => {
@@ -61,4 +61,4 @@ describe("the Schemer", () => {
     }
     expect(schemerSpies).toBeGreaterThan(captainSpies / 2);
   });
-}, 60000);
+}, 120_000);

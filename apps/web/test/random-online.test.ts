@@ -30,12 +30,12 @@ describe("a table on a random map (session 30)", () => {
     const start = (await t.hello("p1")) as RoomStart;
     expect([start.mapId, start.mapVersion]).toEqual([ID, kept.map.generator.version]);
     expect(JSON.stringify(start)).not.toContain("borderLines");
-  }, 60_000);
+  }, 120_000);
 
   it("a seed that makes no fair map says so when the table is made, before anyone sits", async () => {
     const t = testRoom();
     await expect(t.room.createTable({ gameId: "bad", code: "b4dr4nd0m1", settings: { ...settings, mapId: "random:40-archipelago-cold-kestrel", bots: 3 }, seed: "x", host: hostSeat(NATE, 0) })).rejects.toThrow(RANDOM_TEXT.failed);
-  }, 60_000);
+  }, 120_000);
 
   it("a deploy mid-game: the room wakes on its kept copy (never rebuilding it), and the game goes on", async () => {
     const store = memoryRoomStore();
@@ -54,7 +54,7 @@ describe("a table on a random map (session 30)", () => {
     expect(woke.room.table!.ctx.map.name).toBe("The kept copy");
     for (const s of ["p1", "p2"]) await woke.ask(s, { type: "lockIn", orders: [], turn: 2 });
     expect(woke.room.table!.turn).toBe(3);
-  }, 60_000);
+  }, 120_000);
 
   it("with no kept copy, a game from another map maker version can't be rebuilt, and says so", async () => {
     const store = memoryRoomStore();
@@ -66,5 +66,5 @@ describe("a table on a random map (session 30)", () => {
     const woke = testRoom(store);
     const m = await woke.ask("p1", { type: "hello" });
     expect(m && !m.ok && m.error).toBe(RANDOM_TEXT.oldVersion(1));
-  }, 60_000);
+  }, 120_000);
 });

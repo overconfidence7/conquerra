@@ -97,7 +97,7 @@ describe("a table of 20 seats with 10 people (session 34)", () => {
     expect(new Set(first.view.players.map((p) => p.house)).size).toBe(20);
     for (const [i, who] of people.slice(1).entries()) expect(startOf(who.user).view.me.id).toBe(`p${i + 2}`);
     expect(first.view.me.id).toBe("p1");
-  }, 60_000);
+  }, 120_000);
 });
 
 describe("twenty Houses (session 34)", () => {

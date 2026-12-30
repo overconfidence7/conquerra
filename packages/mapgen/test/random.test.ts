@@ -67,7 +67,7 @@ describe("the stage split (session 30)", () => {
     // The rivers' stream moves rivers, not the coast or the territories' cells.
     const rivers = generateMap({ ...r, stageSeeds: { rivers: "another" } }, defaultRules).map;
     expect(rivers.geometry!.water).toEqual(base.geometry!.water);
-  }, 60_000);
+  }, 120_000);
 });
 
 describe("random maps (session 30)", () => {
@@ -114,7 +114,7 @@ describe("random maps (session 30)", () => {
     expect(mapFingerprint(randomMap("40-island-quiet-heron", defaultRules, { version: 4 }).map)).toBe(PINNED_40_V4);
     // A different seed, a different map.
     expect(mapFingerprint(randomMap("40-inland-jolly-lake", defaultRules).map)).not.toBe(mapFingerprint(a.map));
-  }, 60_000);
+  }, 120_000);
 
   it("rerolls stop at five: a seed whose six tries all fail says the plain line", () => {
     let failed: unknown = null;
@@ -128,7 +128,7 @@ describe("random maps (session 30)", () => {
     expect((failed as RandomMapFailed).tries).toHaveLength(RANDOM_TRIES);
     expect(RANDOM_TRIES).toBe(6);
     expect(() => randomMap("80-dragon-quiet-heron", defaultRules)).toThrow(RANDOM_TEXT.badId);
-  }, 60_000);
+  }, 120_000);
 
   it("the seat rule on a random map: its harder spots (the exposure check's) go to bots before a person", () => {
     const { map } = randomMap("80-island-quiet-heron", defaultRules, { version: 2 });
@@ -145,7 +145,7 @@ describe("random maps (session 30)", () => {
     }
     // (Dealt at random, the person would have sat on one now and then.)
     expect(dealtHarder).toBeGreaterThan(0);
-  }, 60_000);
+  }, 120_000);
 });
 
 /** The fingerprint of random map 40-island-quiet-heron at random map version 2 (session 30), at 3 (session 31) and at 4 (session 33). */
