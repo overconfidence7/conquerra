@@ -43,6 +43,8 @@ async function readManifest(base: string): Promise<ArtManifest> {
 
 export class ArtBook {
   private cache = placeholderCache;
+  /** Pictures `ensure` is fetching now. */
+  private arriving = new Map<string, Promise<void>>();
   /** The bigger copies of the map art (session 16), once `loadHd` has brought them in. */
   private hdLoaded = new Map<string, Art["image"]>();
   private constructor(
@@ -94,18 +96,24 @@ export class ArtBook {
    */
   async ensure(names: readonly string[], base: string = import.meta.env.BASE_URL): Promise<boolean> {
     let added = false;
+    const one = async (name: string) => {
+      const e = this.manifest.assets[name];
+      if (!e || this.loaded.has(name)) return;
+      try {
+        const image = await loadImage(`${base}art/${e.file}`);
+        const tintMask = e.tintMask ? await loadImage(`${base}art/${e.tintMask}`) : undefined;
+        this.loaded.set(name, { image, ...(tintMask ? { tintMask } : {}), real: true });
+        added = true;
+      } catch (err) {
+        console.warn(`Art "${name}" failed to load`, err);
+      }
+    };
+    // (Ten House shields ask for the same picture at once: it's fetched once.)
     await Promise.all(
-      names.map(async (name) => {
-        const e = this.manifest.assets[name];
-        if (!e || this.loaded.has(name)) return;
-        try {
-          const image = await loadImage(`${base}art/${e.file}`);
-          const tintMask = e.tintMask ? await loadImage(`${base}art/${e.tintMask}`) : undefined;
-          this.loaded.set(name, { image, ...(tintMask ? { tintMask } : {}), real: true });
-          added = true;
-        } catch (err) {
-          console.warn(`Art "${name}" failed to load`, err);
-        }
+      names.map((name) => {
+        let p = this.arriving.get(name);
+        if (!p) this.arriving.set(name, (p = one(name).finally(() => this.arriving.delete(name))));
+        return p;
       }),
     );
     return added;

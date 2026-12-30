@@ -22,13 +22,11 @@ export function plainMapError(e: unknown): string {
 const built = new Map<string, Promise<MapDef>>();
 
 export async function loadGameMap(id: string, version?: number | null, onProgress?: (done: number) => void, attempt?: number | null): Promise<MapDef> {
-  if (!id.startsWith(RANDOM_PREFIX)) {
-    const { loadMap } = await import("@conquerra/content/loadMap");
-    return loadMap(id).catch((e: unknown) => {
-      throw new Error(plainMapError(e));
-    });
-  }
-  const gen = await import("@conquerra/mapgen");
+  const plain = (e: unknown): never => {
+    throw new Error(plainMapError(e));
+  };
+  if (!id.startsWith(RANDOM_PREFIX)) return import("@conquerra/content/loadMap").then((m) => m.loadMap(id)).catch(plain);
+  const gen = await import("@conquerra/mapgen").catch(plain);
   // Session 31: a random map is built at the version its game pinned (each version this build knows), else the newest.
   const v = version ?? gen.RANDOM_VERSION;
   if (!gen.isRandomVersion(v)) throw new Error(gen.RANDOM_TEXT.oldVersion(v));

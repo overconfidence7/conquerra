@@ -1,7 +1,7 @@
-import { Container, Graphics, Sprite, Texture, type GraphicsContext } from "pixi.js";
+import { BigPool, Container, Graphics, GraphicsContextRenderData, Sprite, Texture, type GraphicsContext } from "pixi.js";
 import { describe, expect, it } from "vitest";
 import { NEUTRAL_HOUSE } from "../src/map/houses";
-import { destroyDeep } from "../src/render/pixi/destroy";
+import { destroyDeep, KEEP_BUFFERS, letBigBuffersGo } from "../src/render/pixi/destroy";
 import { RealmLayer, type RealmInput } from "../src/render/pixi/realms";
 
 /** Every shape's drawing context in a container, however deep. */
@@ -23,6 +23,10 @@ describe("the map gives back the memory of what it takes down (QA2-02)", () => {
     destroyDeep(root);
     expect(held.every((c) => c.destroyed)).toBe(true);
     expect(texture.destroyed).toBeFalsy();
+    // Taking something down twice is harmless (a throw would stop the rest of the map's teardown).
+    const g = new Graphics();
+    destroyDeep(g);
+    expect(() => destroyDeep(g)).not.toThrow();
   });
 
   it("a capture frees the two Houses' old borders and masks, and keeps everyone else's", () => {
@@ -38,5 +42,24 @@ describe("the map gives back the memory of what it takes down (QA2-02)", () => {
     const now = contexts(layer.root);
     expect(now).toHaveLength(before.length);
     expect(now.some((c) => c.destroyed)).toBe(false);
+  });
+
+  it("the buffers of a big shape aren't handed on to small ones; small ones are reused", () => {
+    letBigBuffersGo();
+    letBigBuffersGo();
+    const pool = BigPool.getPool(GraphicsContextRenderData);
+    // (A stand-in: a real one needs a browser's canvas to make its shader.)
+    const data = (bytes: number) => {
+      const d = { letGo: false, batcher: { attributeBuffer: { size: bytes }, indexBuffer: { byteLength: 12 } }, init() {}, destroy: () => void (d.letGo = true) };
+      return d;
+    };
+    const small = data(1000), big = data(KEEP_BUFFERS);
+    const free = pool.totalFree;
+    pool.return(big as never);
+    expect(big.letGo).toBe(true);
+    expect(pool.totalFree).toBe(free);
+    pool.return(small as never);
+    expect(small.letGo).toBe(false);
+    expect(pool.get({ maxTextures: 16 })).toBe(small);
   });
 });

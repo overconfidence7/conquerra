@@ -25,6 +25,8 @@ async function running(): Promise<boolean> {
 }
 
 export async function keepForOffline(mapId: string) {
+  // (With the browser's data saver on, only what passed through anyway is kept.)
+  if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
   if (!import.meta.env.PROD || !(await running())) return;
   try {
     const maps = (await (await fetch("/map-files.json")).json()) as Record<string, string[]>;

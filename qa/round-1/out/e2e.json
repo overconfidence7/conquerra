@@ -1,8 +1,10 @@
 {
   "E1": [
-    "map ready on a phone in 9.4 s (headless, software GPU)",
-    "turn 2: nothing happened 120 s after locking in",
-    "turn 3: nothing happened 120 s after locking in",
-    "TRACK CRASHED: Attempted to use detached Frame '310AB622E6166103DC68462E7566DBCF'."
-  ]
+    "map ready on a phone in 9.5 s (headless, software GPU)",
+    "game ended on turn 18: winner null, knocked out true",
+    "last turn 18; turn round trips (lock to next turn, replay skipped) median 28366 ms, worst 30997 ms",
+    "JS heap after GC: t1:100MB t6:183MB t11:350MB t16:496MB",
+    "no console errors, warnings, failed requests or page errors"
+  ],
+  "E1errors": []
 }

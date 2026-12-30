@@ -27,6 +27,15 @@ describe("the first visit downloads only what it needs (QA2-01)", () => {
     expect(book.realNames).toEqual([]);
   });
 
+  it("ten shields asking for the same picture at once fetch it once", async () => {
+    const asked = serveArt();
+    vi.stubGlobal("createImageBitmap", async () => ({ width: 1, height: 1 }));
+    const book = await ArtBook.forMenus("/");
+    await Promise.all(Array.from({ length: 10 }, () => book.ensure(["shield-base"], "/")));
+    expect(asked.filter((u) => u === "/art/shield-base.webp")).toHaveLength(1);
+    expect(book.get("shield-base")?.tintMask).toBeTruthy();
+  });
+
   it("what the lobby fetches ahead for the map has no portraits, scenes, effects or bigger copies", async () => {
     const asked = serveArt();
     await (await ArtBook.forMenus("/")).fetchForMap("/");
@@ -57,6 +66,8 @@ describe("the first visit downloads only what it needs (QA2-01)", () => {
       "Failed to fetch dynamically imported module: https://x.test/assets/wyrmland-YihecCDp.js",
       "error loading dynamically imported module: https://x.test/assets/wyrmland-YihecCDp.js",
       "Importing a module script failed.",
+      "Load failed",
+      "NetworkError when attempting to fetch resource.",
     ])
       expect(plainMapError(new TypeError(said))).toBe(MAP_NOT_FETCHED);
     await expect(loadGameMap("no-such-map")).rejects.toThrow("Unknown map no-such-map");

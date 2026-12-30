@@ -1968,3 +1968,15 @@ Nate asked whether the orchestrator had tried the list itself. The mechanical it
 - **No new database migration. Nothing deployed.**
 - **Waiting for Nate:** on 1, 8 and 24 hour turns a one-minute vote is too short for people who aren't there at the same time (P2 in the queue).
 - **Next:** F2, the memory that grows every turn and the 12.5 MB first download.
+
+### Dec 30: the loop's second fix (F2): the memory, and a first visit a quarter of the size
+- **What a player notices:** a long game no longer gets heavier every turn, so a phone shouldn't slow down or close the tab. The first visit downloads **3.2 MB instead of 11.2** (counted at the server over 30 seconds in the lobby). A map plays offline once you've played it once on that device; if one can't be downloaded, the lobby says so in plain words.
+- **The memory (QA2-02):** the page now holds **77 to 81 MB from turn 5 to turn 20** (Wyrmland, 5 Marshals, the phone profile); round 2 measured 563 MB at turn 11 and 916 at turn 16. The layer that grew was the Houses' borders: every capture traces two Houses again, and the old borders' drawing data stayed behind. Everything the map takes down now gives its memory back at once. To see it: `node qa/round-2/layer-probe.mjs 20 marshal skip`.
+- **The first visit (QA2-01, Nate's call of Dec 15):** the game's code, its letters and the lobby's map pictures come first. The map's own pictures follow while you pick your settings (not on a slow connection or with the data saver on). Sounds, bigger pictures and each map come when they're used. All of the code still comes up front, though the plan said to leave the menus' out: a game that's open when a new build goes out must never need a file the server no longer has.
+- **Also fixed:** on a phone on its side, "Start a new game" no longer covers "Load a saved game" (QA2-07); the turn's report, the cards and the Chronicle scroll from the keyboard (QA2-11).
+- **Checked:** a fresh agent reviewed the changes and its findings were fixed; a real browser moved from the old build to the new one all three ways (update, signed out, update never arrives); accessibility clean on 24 screens. SIMLINE
+- **Things to test (after the next deploy):** a long game on the phone, 20 turns or more: does it stay quick? Play Embervale once, turn on airplane mode, reopen the game and start another.
+- **Know this:** the update clears the old offline copy, so on a device that already has the game, offline play comes back after one game with a connection.
+- **For the next builder:** the start-up bundle is 401.3 KB of its 401.4 allowance. The two approved features need a little room or something moved out.
+- **No new database migration. Nothing deployed.**
+- **Next:** the first playtest: someone's first ten minutes with the game.

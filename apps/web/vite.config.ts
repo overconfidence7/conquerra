@@ -51,13 +51,14 @@ function versionFile(): Plugin {
  * worker's list is made.
  *  - `art/manifest.json` gets each picture's fingerprint (`castle.webp?v=1a2b3c4d`): a picture's address changes when the
  *    picture does, so the cache can keep it for good and never ask the server about it again.
- *  - `map-files.json`: which built files hold each map (the names have hashes), so `src/offline.ts` can keep the map in play.
+ *  - `map-files.json`: which built file holds each map for the engine's worker, the one a game played offline reads (the
+ *    page has a copy of its own, for online games), so `src/offline.ts` can keep the map in play.
  */
 function offlineLists(): Plugin {
   return {
     name: "conquerra-offline-lists",
     apply: "build",
-    writeBundle({ dir }) {
+    writeBundle({ dir }, bundle) {
       const art = join(dir!, "art");
       const at = join(art, "manifest.json");
       if (existsSync(at)) {
@@ -70,7 +71,7 @@ function offlineLists(): Plugin {
         }
         writeFileSync(at, JSON.stringify(manifest));
       }
-      const built = readdirSync(join(dir!, "assets"));
+      const built = readdirSync(join(dir!, "assets")).filter((f) => bundle[`assets/${f}`]?.type !== "chunk");
       const files = Object.fromEntries(MAPS.map((id) => [id, built.filter((f) => MAP_FILE.exec(f)?.[1] === id).map((f) => `/assets/${f}`)]));
       writeFileSync(join(dir!, "map-files.json"), JSON.stringify(files));
     },
@@ -163,7 +164,12 @@ export default defineConfig(({ command, mode }) => ({
           {
             urlPattern: /\/art\/[\w.-]+\.webp\?v=\w+$/,
             handler: "CacheFirst",
-            options: { cacheName: "art", expiration: { maxEntries: 400, purgeOnQuotaError: true } },
+            options: {
+              cacheName: "art",
+              expiration: { maxEntries: 400, purgeOnQuotaError: true },
+              // Pictures only: a missing file is answered with the lobby's page, which must never be kept as one.
+              cacheableResponse: { statuses: [200], headers: { "content-type": "image/webp" } },
+            },
           },
           // Letters of other alphabets, the first time a name or a chat needs them.
           {

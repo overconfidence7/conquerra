@@ -33,7 +33,7 @@ exists in the launch plan. Two cloud sessions do the code work; neither needs Na
 | QA1-10 | no security headers | QA-1b part 3 | headers in `_headers` and the Worker's HTML; Pixi's strict-page module so no `unsafe-eval`; zero CSP violations in a full headless game || `a16f3a3` |
 | QA1-11 | dependency advisories | QA-1a part 3 | `pnpm audit` has no critical or high in packages we can update within their major | `8bdc13a` (10 left, each needs a new major) |
 | QA1-12 | 2 players: seat 2 wins more | round 2 (2,000 games, two seeds), then a balance session if real | — | |
-| QA1-13 | 12.4 MB first download | **Nate: download what's needed first**; QA-1c part 3 | first-visit MB before and after; offline still works for a map once played | not built (QA-1c stopped): QA2-01, QA-2b |
+| QA1-13 | 12.4 MB first download | **Nate: download what's needed first**; QA-1c part 3 | first-visit MB before and after; offline still works for a map once played | done Dec 30 (loop F2: `aab793d`) |
 | QA1-14 | cut emoji | QA-1a part 2 | names and chat cut by code point | `a3a2f51` |
 | QA1-15 | the fair line overclaims | QA-1a part 4 (the words) | the line says what it proves; the full record download goes to the "later" list | `4873096` |
 | QA1-16 | debug hooks in the shipped page | QA-1a part 4 | hooks only with `?debug` or the labs build; the screenshot scripts pass `?debug` | `4873096` |

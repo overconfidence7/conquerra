@@ -24,7 +24,8 @@ await page.waitForFunction(() => window.__conquerraMap?.stats && window.__conque
 await page.evaluate(() => [...document.querySelectorAll("button")].find((b) => /Skip the guide/i.test(b.textContent ?? ""))?.click());
 const measure = async (label) => {
   await cdp.send("HeapProfiler.collectGarbage");
-  const heap = (await cdp.send("Runtime.getHeapUsage")).usedSize;
+  const use = await cdp.send("Runtime.getHeapUsage");
+  const heap = use.usedSize;
   const m = await page.evaluate(() => {
     const map = window.__conquerraMap;
     const sys = map.app.renderer.graphicsContext;
@@ -59,10 +60,18 @@ const measure = async (label) => {
       e.i += g?.geometryData?.indices.length ?? 0;
       e.instr += c.instructions?.length ?? 0;
     }
-    return { held, by, nodes };
+    // Buffers live outside the JS heap: what the page reports in all, and what Pixi's render data holds (in use, by layer).
+    let inUse = 0, used = 0;
+    for (const c of Object.values(sys._managedContexts.items)) {
+      const b = c?._gpuData?.[map.app.renderer.uid]?.graphicsData?.batcher;
+      if (!b) continue;
+      used++;
+      inUse += b.attributeBuffer.size + b.indexBuffer.byteLength;
+    }
+    return { held, by, nodes, all: performance.memory.usedJSHeapSize, inUse, used };
   });
   const top = Object.entries(m.by).sort((a, b) => b[1].v - a[1].v).slice(0, 8);
-  console.log(`${label}: heap ${(heap / 1e6).toFixed(0)} MB; contexts held ${m.held}; vertices (thousands) by layer: ${top.map(([k, e]) => `${k} ${(e.v / 1000).toFixed(0)}+${(e.i / 1000).toFixed(0)}i (${e.n} shapes, ${e.instr} strokes)`).join(" | ")}`);
+  console.log(`${label}: heap ${(heap / 1e6).toFixed(0)} MB, buffers ${((use.backingStorageSize ?? 0) / 1e6).toFixed(0)} MB, the page's own figure ${(m.all / 1e6).toFixed(0)} MB (Pixi's shapes in use: ${m.used} batchers, ${(m.inUse / 1e6).toFixed(0)} MB); contexts held ${m.held}; vertices (thousands) by layer: ${top.map(([k, e]) => `${k} ${(e.v / 1000).toFixed(0)}+${(e.i / 1000).toFixed(0)}i (${e.n} shapes, ${e.instr} strokes)`).join(" | ")}`);
   console.log(`    nodes: ${Object.entries(m.nodes).sort((a, b) => b[1] - a[1]).slice(0, 9).map(([k, n]) => `${k} ${n}`).join(", ")}`);
 };
 async function playTurn() {

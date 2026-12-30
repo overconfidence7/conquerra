@@ -9,6 +9,7 @@ import { hitTester, type HitTester } from "../../map/shapes";
 import { detailMix, MID_FROM_PX, NEAR_FROM_PX, scaleForPx, typicalTerritorySize, zoomDetail, type ZoomDetail } from "../../map/zoom";
 import { attachInput, CameraController } from "../controls";
 import type { MapEvents, MapRenderer, MapScene, RendererOptions } from "../types";
+import { letBigBuffersGo } from "./destroy";
 import { TextureBank } from "./bank";
 import { InfoLayer } from "./info";
 import { MarkerLayer } from "./markers";
@@ -131,6 +132,7 @@ class PixiMapRenderer implements MapRenderer {
     };
     // The art and fonts start downloading straight away; the WebGL set-up and the scenery happen while they arrive.
     const loading = Promise.all([ArtBook.load(), fontsReady()]);
+    letBigBuffersGo();
     await this.app.init({
       resizeTo: host,
       background: "#173a5c",
