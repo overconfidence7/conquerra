@@ -48,6 +48,6 @@ he hasn't chosen otherwise.
 *Newest first: id, what, commit. REVIEW trims this.*
 
 - **F2. The page's memory stays flat; a first visit is 3.2 MB, not 11.2; the lobby on its side; lists scroll by keyboard**
-  (Dec 30, `e17d299`, `aab793d` and the review's fixes after it)
+  (Dec 30, `e17d299`, `aab793d`, `561781c`)
 - **F1. Online games have no turn limit; the table can agree to end on points; the room's alarm always retries** (Dec 29,
   `5dfd575`, `d76ec56`)

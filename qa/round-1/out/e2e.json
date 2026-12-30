@@ -1,9 +1,9 @@
 {
   "E1": [
-    "map ready on a phone in 9.5 s (headless, software GPU)",
+    "map ready on a phone in 9.1 s (headless, software GPU)",
     "game ended on turn 18: winner null, knocked out true",
-    "last turn 18; turn round trips (lock to next turn, replay skipped) median 28366 ms, worst 30997 ms",
-    "JS heap after GC: t1:100MB t6:183MB t11:350MB t16:496MB",
+    "last turn 18; turn round trips (lock to next turn, replay skipped) median 26096 ms, worst 27517 ms",
+    "JS heap after GC: t1:99MB t6:104MB t11:108MB t16:109MB",
     "no console errors, warnings, failed requests or page errors"
   ],
   "E1errors": []

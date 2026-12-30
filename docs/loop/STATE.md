@@ -7,8 +7,8 @@
 - **Step:** FIX (the second of cycle 1's two)
 - **Item:** F2 in `QUEUE.md`
 - **Sessions started on this step:** 1 (this FIX is the second and last of cycle 1)
-- **Last checkpoint:** Dec 30, 12:40 UTC: F2's three parts are built, tested and pushed (memory flat at 80 MB; a first visit 3.2 MB, was
-  11.2; the lobby on its side; the report by keyboard)
+- **Last checkpoint:** Dec 30, 13:25 UTC: F2 built, reviewed and pushed (`561781c`); the docs written; the last full test run, the seeded
+  sim and CI are left
 - **Next action:** F2's finish: a fresh agent's review of the diff from `fb592bb`, the docs (PROGRESS, decisions, fix plans), then PLAYTEST
 - **Next step after this one:** PLAYTEST (theme 1)
 

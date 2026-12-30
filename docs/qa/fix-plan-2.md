@@ -22,7 +22,7 @@ Each now writes a `PROGRESS.md` line and pushes it after its first part, so a ru
 | Finding | What | Home | Done when | Done |
 | --- | --- | --- | --- | --- |
 | QA2-01 | calls 2 and 3 never built | QA-2a (call 2), QA-2b (call 3) | an online table runs past turn 60 and ends by a vote; the first visit's cache holds only the start-up files | call 2 done Dec 29 (loop F1: `5dfd575`, `d76ec56`); call 3 done Dec 30 (loop F2: `aab793d`) |
-| QA2-02 | the page's memory grows every turn | QA-2b part 1 | the growing layer found and fixed; E1's heap within 30 MB from turn 5 to turn 20; a unit test on the destroy helper | done Dec 30 (loop F2: `e17d299`) |
+| QA2-02 | the page's memory grows every turn | QA-2b part 1 | the growing layer found and fixed; E1's heap within 30 MB from turn 5 to turn 20; a unit test on the destroy helper | done Dec 30 (loop F2: `e17d299`, `561781c`; E1: 104 MB at turn 6, 109 at turn 16) |
 | QA2-03 | two-player games decided by the start | QA-2d (Nate's decision 3) | by seat and by spot within 55% on every official map at 2 players, 2,000 games | |
 | QA2-04 | Houses colour-blind players can't tell apart | **Nate's decision 4**, then a polish session | the first ten Houses at least 10 apart under all three simulations, or patterns on the land | |
 | QA2-05 | thirteen stale numbers in the rules reference | QA-2c part 3 | the doc fixed; its checks in the main suite | |
