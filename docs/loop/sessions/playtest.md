@@ -36,10 +36,10 @@ down". Fixes that need no yes go straight to "Fixes ready" and off his list.
 Write each in "Waiting for Nate" in `QUEUE.md` with a new id (P2, P3 and on), the evidence, the plan in enough detail to
 build from, its size and its risk. Ideas he hasn't answered stay on the list; re-rank them with the new ones, and after
 three playtests with no answer move them to a line at the bottom called "Quiet". Then the report in
-`docs/loop/playtests/cycle-N.md` with the few screenshots that matter. Push all of it **before** you message him.
+`docs/loop/playtests/cycle-N.md` with the few screenshots that matter. Push all of it **before** you message him, and put each idea on the build board as its own question (`../BOARD.md`).
 
 **The push** (PushNotification, under 200 characters), for example: "Conquerra: fixes hold. 5 ideas for you. My top pick:
-hits you can feel in the replay. Also: smarter endgame, faster load. Reply with numbers."
+hits you can feel in the replay. Also: smarter endgame, faster load. Answer on the build board."
 
 **The final reply, in the chat the push opens,** is what he decides from, on a phone, in a minute. Plain words, no ids or
 file names:
@@ -49,7 +49,7 @@ file names:
   **Yes**, **Your call** or **Not yet** as your honest recommendation.
 - **Make your case.** Where you feel strongly, say so in two or three sentences: what you saw, what it costs to leave it, what
   you'd build it before. If an idea of Nate's looks like a mistake, say that too, with the reason and an alternative.
-- The last line: "Reply with the numbers you want, 'all the yeses', or your own words. The next build is tomorrow morning; no
+- The last line: "Answer on the build board, or reply with the numbers you want, 'all the yeses', or your own words. The next build is tomorrow morning; no
   answer means I work on fixes instead."
 
 If he replies in that chat, follow `README.md` rule 14.

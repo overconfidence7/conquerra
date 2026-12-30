@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Conquerra build board</title>
+<meta name="claude:search" content="A build board and project tracker for the strategy game Conquerra. It shows which step the daily build is on, what gets built next, the queue, the road to launch, and what is waiting on the owner. The owner answers questions, ticks off actions and leaves notes on the page. Dark sea-blue with gold, like the game's own menus.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Spectral:wght@400;600&display=swap">
+<style>
+:root{--sea:#173a5c;--deep:#102a43;--panel:#0f1d2c;--line:#3d5a72;--ink:#f1eadb;--soft:#b9c4c9;--gold:#e3c77e;--wax:#c93a2b;--land:#6d8a4f;--done:#8fbf7a}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:dark}
+body{margin:0;background:var(--sea);color:var(--ink);font:17px/1.5 Spectral,Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,.lab{font-family:Cinzel,Georgia,serif}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0;color:var(--gold)}
+h2{font-size:24px;line-height:1.15;margin:0 0 14px;color:var(--gold)}
+h3{font-size:18px;line-height:1.3;margin:0}
+p{margin:6px 0;max-width:68ch}
+.in{max-width:1180px;margin:auto;padding:0 max(16px,3vw)}
+header{padding:26px 0 0}
+.top{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;justify-content:space-between}
+.top p{margin:8px 0 0}
+.need{background:var(--wax);color:#fff;border-radius:999px;padding:9px 18px;text-decoration:none;font:700 16px Cinzel,serif}
+.need.none{background:#3e6b3a}
+.map{position:relative;margin-top:20px;height:clamp(150px,22vw,220px)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map ol{position:absolute;inset:0;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;text-align:center}
+.map li{padding:0 6px;color:#10202e}
+.map .lab{font-weight:700;font-size:clamp(14px,2.3vw,24px);display:block}
+.map small{font-size:clamp(13px,1.5vw,16px);line-height:1.25;display:block}
+.map li.now{color:#fff}
+@media(max-width:600px){.map small.w{display:none}}
+main{background:var(--deep);padding:30px 0 50px}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:34px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.ask{background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:18px;margin-bottom:16px}
+.ask.sent{border-color:var(--line)}
+.meta{color:var(--soft);font-size:15px}
+.opts{display:grid;gap:8px;margin:12px 0}
+button{font-weight:700;font-size:15px;min-height:44px;padding:9px 16px;border-radius:8px;border:1px solid var(--gold);background:none;color:var(--ink);cursor:pointer}
+button:hover{background:#22405a}
+button:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #8fd0ff;outline-offset:2px}
+button[aria-pressed=true],button.go{background:var(--gold);color:#13202c}
+button.go:disabled{opacity:.45;cursor:default}
+button.opt{text-align:left;font-family:Spectral,serif;font-weight:600;font-size:16px;line-height:1.35}
+button.link{border:0;padding:6px 0;color:var(--gold);text-decoration:underline}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+textarea{width:100%;min-height:62px;font:16px/1.4 Spectral,serif;color:var(--ink);background:#0a1520;border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical}
+a{color:#a9dbff;overflow-wrap:anywhere}
+ol.steps{margin:10px 0;padding-left:22px}ol.steps li{margin:5px 0}
+.item{border-top:1px solid var(--line);padding:12px 0}
+.item:first-of-type{border-top:0}
+.item .row{margin-top:4px}
+.tag{font-size:14px;color:var(--soft)}
+.next .item:first-of-type h3{color:var(--gold)}
+section{margin-bottom:34px}
+details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:600}
+.pick{border-top:1px solid var(--line);padding:12px 0}
+.pick .opts{grid-template-columns:1fr 1fr;margin:8px 0}
+@media(max-width:600px){.pick .opts{grid-template-columns:1fr}}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 22px;list-style:none;margin:0;padding:0}
+.road li{border-top:6px solid var(--line);padding:10px 0 14px}
+.road li.done{border-color:var(--done)}.road li.now{border-color:var(--gold)}.road li.you{border-color:var(--wax)}
+.ok{color:var(--done)}.bad{color:#ffb4a8}
+#msg{position:sticky;top:0;z-index:3;background:var(--wax);color:#fff;padding:10px 16px;text-align:center}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="msg" role="status" hidden></div>
+<header><div class="in">
+ <div class="top"><div><h1>Conquerra build board</h1><p id="line">Loading the board…</p></div><a class="need" id="need" href="#you" hidden></a></div>
+</div>
+<div class="map in" role="group" aria-label="The four steps of the daily build">
+ <svg viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true" id="lands"></svg><ol id="steps"></ol>
+</div></header>
+<main><div class="in">
+ <div class="cols">
+  <div>
+   <section id="you"><h2>Needs you</h2><div id="asks"></div></section>
+  </div>
+  <div>
+   <section class="next"><h2>Building next</h2><div id="next"></div></section>
+   <section><h2>Then, in this order</h2><div id="queue"></div></section>
+   <section id="tell"><h2>Tell the build something</h2>
+    <p class="meta">A bug you hit, how a game felt, an idea. The next session reads this first.</p>
+    <label class="meta" for="note">Your note</label><textarea id="note"></textarea>
+    <div class="row"><button class="go" id="noteGo">Send note</button><span id="noteSaid" class="ok" role="status"></span></div>
+    <div id="notes"></div></section>
+  </div>
+ </div>
+ <section><h2>The road to launch</h2><ol class="road" id="road"></ol></section>
+ <div class="cols">
+  <section><h2>Finished lately</h2><div id="done"></div></section>
+  <section><h2>Settled with you</h2><div id="settled"></div></section>
+ </div>
+</div></main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const day=t=>t?new Date(t).toLocaleDateString(undefined,{month:"short",day:"numeric"}):"";
+const when=t=>t?new Date(t).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
+const KEY="cq-board-drafts";
+let draft={};try{draft=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(draft))}catch{}};
+let db=null,state=null,asks=[],items=[],answers={},notes=[],open={},got=new Set();
+const say=(t)=>{$("msg").textContent=t;$("msg").hidden=!t};
+const d=id=>draft[id]??={};
+const byOrder=(a,b)=>(a.order??99)-(b.order??99);
+
+// ---- drawing: a section whose text box has the cursor waits until it's left ----
+const late=new Set();
+const put=(id,html)=>{const el=$(id);if(el.contains(document.activeElement)&&document.activeElement.tagName==="TEXTAREA"){late.add(id);return}late.delete(id);
+ const f=document.activeElement?.id,inside=el.contains(document.activeElement);el.innerHTML=html;if(inside&&f)$(f)?.focus()};
+document.addEventListener("focusout",()=>setTimeout(()=>{if(late.size)draw()},150));
+
+const LAND=["M0 34 L60 12 L160 26 L236 8 L262 60 L244 112 L268 168 L246 206 L140 190 L58 212 L10 176 Z","M236 8 L340 24 L430 10 L506 30 L490 86 L516 140 L496 208 L392 194 L300 212 L246 206 L268 168 L244 112 L262 60 Z","M506 30 L600 8 L690 26 L748 12 L768 74 L744 128 L764 190 L740 210 L640 192 L560 212 L496 208 L516 140 L490 86 Z","M748 12 L850 28 L930 10 L996 44 L984 110 L1000 170 L940 208 L850 192 L740 210 L764 190 L744 128 L768 74 Z"];
+function drawMap(){const st=state?.steps||[];
+ $("lands").innerHTML=LAND.map((p,i)=>`<path d="${p}" transform="translate(0 7)" fill="#0b2033" opacity=".55"/>`).join("")+LAND.map((p,i)=>`<path d="${p}" fill="${st[i]?.now?"#a83226":["#c9b26a","#8ea86a","#cfa36c","#86a7a0"][i]}" stroke="#14202c" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`).join("");
+ $("steps").innerHTML=st.map(s=>`<li class="${s.now?"now":""}" ${s.now?'aria-current="step"':""}><span class="lab">${esc(s.name)}</span><small>${esc(s.when)}</small><small class="w">${esc(s.what)}</small></li>`).join("")}
+
+const said=(a,x)=>x.picks?`${Object.values(x.picks).filter(p=>p.use!=="today").length} lines changed, the rest stay`:x.label;
+function askCard(a){const x=answers[a.id],e=d(a.id);
+ const head=`<h3>${esc(a.title)}</h3><p>${esc(a.why)}</p>`;
+ if(x&&!open[a.id])return `<div class="ask sent">${head}<p class="ok">You said: ${esc(said(a,x))}</p>${x.note?`<p>“${esc(x.note)}”</p>`:""}<div class="row"><span class="meta">Sent ${when(x.at)}. The next session picks it up.</span><button class="link" id="ch-${esc(a.id)}" data-do="change" data-id="${esc(a.id)}">Change my answer</button></div></div>`;
+ const opts=a.kind==="lines"?`<details ${open["l"+a.id]?"open":""} data-lines="${esc(a.id)}"><summary>Show the ${a.lines.length} lines</summary>${a.lines.map(l=>{const p=e.picks?.[l.n]?.use||"today";return `<div class="pick"><div class="meta">${l.n}. ${esc(l.where)}</div><div class="opts">${["today","alt"].map(k=>`<button class="opt" id="p-${esc(a.id)}-${l.n}-${k}" aria-pressed="${p===k}" data-do="pick" data-id="${esc(a.id)}" data-n="${l.n}" data-k="${k}">${esc(l[k])}</button>`).join("")}</div></div>`}).join("")}</details>`
+  :`<div class="opts">${(a.options||[]).map(o=>`<button class="opt" id="o-${esc(a.id)}-${esc(o.key)}" aria-pressed="${e.choice===o.key}" data-do="opt" data-id="${esc(a.id)}" data-k="${esc(o.key)}">${esc(o.label)}${o.rec?" (recommended)":""}</button>`).join("")}</div>`;
+ const steps=a.steps?.length?`<ol class="steps">${a.steps.map(s=>`<li>${esc(s.t)}${/^https:\/\//.test(s.url||"")?` <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.link||s.url)}</a>`:""}</li>`).join("")}</ol>`:"";
+ const ready=a.kind==="lines"||e.choice||e.note?.trim();
+ return `<div class="ask">${head}${steps}${opts}<label class="meta" for="n-${esc(a.id)}">${a.kind==="lines"?"Your own words for any line (say its number)":"Anything to add, or your own answer"}</label><textarea id="n-${esc(a.id)}" data-note="${esc(a.id)}">${esc(e.note)}</textarea>
+ <div class="row"><button class="go" id="s-${esc(a.id)}" data-do="send" data-id="${esc(a.id)}" ${ready?"":"disabled"}>${a.kind==="lines"?"Send my picks":"Send answer"}</button>${x?`<button class="link" data-do="back" data-id="${esc(a.id)}">Keep what I said</button>`:""}<span class="meta">${esc(a.ifSilent||"")}</span></div></div>`}
+
+function itemCard(i){const id="i-"+i.id,mine=notes.filter(n=>n.item===i.id&&!n.handled);
+ return `<div class="item"><h3>${esc(i.title)}</h3><p>${esc(i.what)}</p><div class="tag">${esc(i.tag)}</div>${mine.map(n=>`<p class="ok">You: ${esc(n.text)}</p>`).join("")}
+ ${open[id]?`<div class="row"><button id="${id}-u" data-do="quick" data-id="${esc(i.id)}" data-t="Build this sooner.">Build this sooner</button><button id="${id}-h" data-do="quick" data-id="${esc(i.id)}" data-t="Hold this one for now.">Hold this one</button></div><label class="meta" for="t-${esc(i.id)}">Or say what you think</label><textarea id="t-${esc(i.id)}" data-note="${id}">${esc(d(id).note)}</textarea><div class="row"><button class="go" id="${id}-s" data-do="comment" data-id="${esc(i.id)}">Send</button><button class="link" data-do="toggle" data-id="${id}">Close</button></div>`:`<button class="link" id="${id}-b" data-do="toggle" data-id="${id}">Comment</button>`}</div>`}
+
+function draw(){
+ if(!state&&!got.has("board"))return;
+ if(!state){$("line").textContent="Nothing on the board yet. The next build session fills it in.";return}
+ const openAsks=asks.filter(a=>a.status!=="settled").sort(byOrder),left=openAsks.filter(a=>!answers[a.id]).length;
+ $("line").textContent=state.line+" Updated "+when(state.updatedAt)+".";
+ $("need").hidden=false;$("need").className="need"+(left?"":" none");$("need").textContent=left?`${left} waiting on you`:"Nothing waiting on you";
+ drawMap();
+ const s=openAsks.slice().sort((a,b)=>(!!answers[a.id])-(!!answers[b.id])||byOrder(a,b));
+ put("asks",s.map(askCard).join("")||"<p>Nothing right now. New questions from the build show up here.</p>");
+ const q=items.filter(i=>i.status!=="done").sort(byOrder);
+ put("next",q.filter(i=>i.status==="next").map(itemCard).join("")||"<p>Nothing picked yet.</p>");
+ put("queue",q.filter(i=>i.status==="queued").map(itemCard).join("")||"<p>The queue is empty.</p>");
+ $("road").innerHTML=(state.road||[]).map(r=>`<li class="${esc(r.is)}"><h3>${esc(r.name)}</h3><p>${esc(r.what)}</p></li>`).join("");
+ $("done").innerHTML=items.filter(i=>i.status==="done").sort((a,b)=>(b.doneAt||0)-(a.doneAt||0)).slice(0,8).map(i=>`<div class="item"><h3>${esc(i.title)}</h3><p>${esc(i.what)}</p><div class="tag">${esc(i.tag)}</div></div>`).join("")||"<p>Nothing yet.</p>";
+ $("settled").innerHTML=asks.filter(a=>a.status==="settled").sort((a,b)=>(b.settledAt||0)-(a.settledAt||0)).slice(0,10).map(a=>`<div class="item"><h3>${esc(a.title)}</h3><p>${esc(a.outcome)}</p><div class="tag">${day(a.settledAt)}</div></div>`).join("")||"<p>Answers move here once a session has acted on them.</p>";
+ $("notes").innerHTML=notes.filter(n=>!n.item).sort((a,b)=>b.at-a.at).slice(0,6).map(n=>`<div class="item"><p>${esc(n.text)}</p><div class="tag">${when(n.at)}. ${n.handled?esc(n.reply||"Read by the build."):"Waiting for the next session."}</div></div>`).join("")}
+
+// ---- saving ----
+let busy=false;
+async function save(f){if(!db){say("The board isn't connected yet, so nothing was sent. Your words are kept here. Try again in a moment.");return false}
+ if(busy)return false;busy=true;try{await f();say("");return true}catch(e){say("That didn't save. Your words are kept here. Try again.");return false}finally{busy=false}}
+const addNote=(text,item)=>save(()=>{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);return db.doc("notes/"+id).set({text,at:Date.now(),handled:false,...(item?{item}:{})})});
+document.addEventListener("input",e=>{const t=e.target;if(t.id==="note"){draft.note=t.value;keep();return}
+ const k=t.dataset.note;if(!k)return;d(k).note=t.value;keep();const a=asks.find(x=>x.id===k),b=$("s-"+k);if(a&&b)b.disabled=!(a.kind==="lines"||d(k).choice||t.value.trim())});
+document.addEventListener("toggle",e=>{const k=e.target.dataset?.lines;if(k)open["l"+k]=e.target.open},true);
+document.addEventListener("click",async e=>{const b=e.target.closest("button[data-do]");if(!b)return;const{do:w,id,k,n,t}=b.dataset;
+ if(w==="opt"){const x=d(id);x.choice=x.choice===k?null:k;keep()}
+ if(w==="pick"){(d(id).picks??={})[n]={use:k};keep()}
+ if(w==="toggle")open[id]=!open[id];
+ if(w==="back")open[id]=false;
+ if(w==="change"){const x=answers[id];draft[id]={choice:x.choice||null,note:x.note||"",...(x.picks?{picks:JSON.parse(JSON.stringify(x.picks))}:{})};keep();open[id]=true}
+ if(w==="send"){const a=asks.find(x=>x.id===id),x=d(id),o=(a.options||[]).find(o=>o.key===x.choice);
+  if(await save(()=>db.doc("answers/"+id).set({choice:x.choice||null,label:o?o.label:a.kind==="lines"?"My picks":"In my own words",note:(x.note||"").trim(),at:Date.now(),...(a.kind==="lines"?{picks:x.picks||{}}:{})}))){open[id]=false;delete draft[id];keep()}}
+ if(w==="quick"&&await addNote(t,id))open["i-"+id]=false;
+ if(w==="comment"){const x=(d("i-"+id).note||"").trim();if(x&&await addNote(x,id)){open["i-"+id]=false;delete draft["i-"+id];keep()}}
+ draw()});
+$("note").value=draft.note||"";
+$("noteGo").addEventListener("click",async()=>{const v=$("note").value.trim();if(!v)return;$("noteGo").disabled=true;
+ if(await addNote(v)){$("note").value="";delete draft.note;keep();$("noteSaid").textContent="Sent.";setTimeout(()=>$("noteSaid").textContent="",4000)}$("noteGo").disabled=false});
+
+// ---- live data ----
+const timer=setTimeout(()=>{if(!state)$("line").textContent="The board is slow to load. If this stays, reload the page while signed in."},10000);
+(async()=>{db=window.claude?.use?await window.claude.use("db"):null;
+ if(!db){clearTimeout(timer);$("line").textContent="The board can't reach its saved data here. Open it on claude.ai while signed in.";return}
+ const fail=()=>say("The board lost its connection. What you see may be old.");
+ const list=(name,f)=>db.collection(name).onSnapshot(s=>{f(s.docs.map(x=>({...x.data(),id:x.id})));got.add(name);draw()},fail);
+ db.doc("board/state").onSnapshot(s=>{clearTimeout(timer);state=s.exists?s.data():state;got.add("board");draw()},fail);
+ list("asks",v=>asks=v);list("items",v=>items=v);list("notes",v=>notes=v);list("answers",v=>answers=Object.fromEntries(v.map(x=>[x.id,x])));
+})();
+}
+</script></body></html>

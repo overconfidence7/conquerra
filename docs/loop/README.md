@@ -24,6 +24,7 @@ comes before TEST: a step back to ask whether the loop is spending its days on t
 - `STATE.md`: the bookmark. Which step, which part, what happened lately.
 - `QUEUE.md`: the work. Nate's notes, ideas waiting for him, what he approved, fixes ready, what he turned down.
 - `SCORECARD.md`: eleven areas scored at each playtest, so "better" is measured and not claimed.
+- **The build board** (`BOARD.md`): the page where Nate sees all this and answers. Read at the start, updated at the end.
 - `playtests/`: each playtest's report.
 - `docs/qa/`: each test round's plan and report, numbered on from rounds 1 and 2.
 
@@ -37,6 +38,7 @@ comes before TEST: a step back to ask whether the loop is spending its days on t
    `loop/wip` branch with its unfinished work.
 3. Check GitHub's CI on `main` (`gh api "repos/overconfidence7/conquerra/actions/runs?per_page=3"`). If it's red, making
    it green comes before anything else.
+3b. **Read the build board** (`BOARD.md`): Nate's new answers and notes, recorded as rules 14 and 15 say before the step's work.
 4. Set `STATE.md` to `running` with the time and the step, commit, push. That is the lock.
 
 **While working**
@@ -76,7 +78,7 @@ If it's unclear which side something is on, ask. **Silence is never a yes.** If 
 that session takes earlier approved items, then fixes; the ideas stay on the list and the loop doesn't wait.
 
 **When Nate answers**
-14. He replies in the playtest's chat (or any chat in the project): numbers, "all", or his own words. Whoever gets the
+14. He answers on the build board, or replies in the playtest's chat (or any chat in the project): numbers, "all", or his own words. Whoever gets the
     reply pulls the latest `main`, moves each item in `QUEUE.md` to "Approved" (in his order, with anything he changed)
     or "Turned down" (with his reason), adds a line to `docs/decisions.md`, pushes, and confirms in one short line. It
     builds nothing itself. Read free-text answers twice: he often turns a no into a better idea.
@@ -87,6 +89,7 @@ that session takes earlier approved items, then fixes; the ideas stay on the lis
 16. `STATE.md`: step finished, the next step and its first action, `idle`, a line in the log. `PROGRESS.md`: a short plain
     entry with "Things to test" if there's something to see. `docs/decisions.md` for decisions. Tick the queue. Push, then
     check CI on that last commit and fix it if it's red.
+16b. **Bring the build board up to date** (`BOARD.md`).
 17. If the claude.ai Project tool is here, copy the changed docs to the Project (`docs/X` is `claude/X`), but not
     `PROGRESS.md` (it's too big to be worth it daily; REVIEW does it).
 18. **Pushes to Nate are rare**: the playtest's list; something only he can unblock; a build worth deploying
