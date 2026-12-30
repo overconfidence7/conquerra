@@ -64,7 +64,7 @@ export function TurnReportDialog({ ctx, view, report, autoLocked, onClose, onWat
     // (QA session 1b: on a phone the overlay stops above the bottom bar, so one tap on the wax seal locks in: QA1-25.)
     <div className="overlay report-overlay" onClick={onClose}>
       <Frame className="dialog" role="dialog" label="Turn report" title={`Turn ${report.turn} report`}>
-        <div className="scroll" onClick={(e) => e.stopPropagation()}>
+        <div className="scroll" tabIndex={0} role="region" aria-label={`Turn ${report.turn} report`} onClick={(e) => e.stopPropagation()}>
           {autoLocked && !ranByLeaders(view, report) && <p className="tcard-intel">Time ran out, so your orders were locked in for you.</p>}
           {report.ranByLeaders?.map((p) => (
             <p key={p} className="tcard-intel">

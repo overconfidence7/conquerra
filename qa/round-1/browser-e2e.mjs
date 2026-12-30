@@ -3,7 +3,7 @@
  *   E1  a whole single-player game on a phone, start to finish: console errors, memory every 5 turns, turn timings
  *   E2  a monkey: 250 random taps and clicks on whatever is on screen, watching for a blank page or a thrown error
  *   E3  reload in the middle of a turn and in the middle of the replay: does Continue bring the game back
- *   E4  offline after one visit: does the game still open and start
+ *   E4  what one visit keeps; then offline after one game on Embervale: does the game still open, and start another there
  *   E5  accessibility (axe-core) on the lobby, the game screen and Settings; every tap target under 40 px
  *   E6  the screens at sizes nobody has shot: 320x568, a phone on its side (915x412), 2560x1440, and 200% zoom
  *   E7  keyboard only: can the lobby start a game without a mouse
@@ -263,6 +263,17 @@ async function E4() {
     return { n, mb: +(bytes / 1e6).toFixed(1) };
   });
   log("E4", `service worker ${ready}; after ${((Date.now() - t0) / 1000).toFixed(0)} s it had cached ${cached.n} files, ${cached.mb} MB (what a phone downloads on its first visit)`);
+  // (Loop F2: a map plays offline once it has been played once, so one game first.)
+  await startSingle(page, { mapId: "embervale", bots: 3, turnSeconds: null });
+  await sleep(8000);
+  await page.evaluate(() => window.__conquerraStore.getState().lockIn?.());
+  await sleep(4000);
+  const kept = await page.evaluate(async () => {
+    const out = {};
+    for (const k of await caches.keys()) out[k.replace(/-http.*/, "")] = (await (await caches.open(k)).keys()).length;
+    return out;
+  });
+  log("E4", `after one game on Embervale it keeps ${JSON.stringify(kept)}`);
   await page.setOfflineMode(true);
   await page.reload({ waitUntil: "domcontentloaded" }).catch((e) => log("E4", `offline reload: ${e.message}`));
   await sleep(4000);
@@ -270,9 +281,10 @@ async function E4() {
   log("E4", `offline reload shows: "${text}"`);
   try {
     await page.evaluate(() => window.__conquerraStore.getState().setLobby({ mapId: "embervale", bots: 3 }));
-    await page.evaluate(() => [...document.querySelectorAll("button")].find((x) => x.textContent?.trim() === "Start")?.click());
+    await page.evaluate(() => [...document.querySelectorAll("button")].find((x) => /^Start( a new game)?$/.test(x.textContent?.trim() ?? ""))?.click());
     await page.waitForFunction(() => window.__conquerraMap?.stats && window.__conquerraMap.stats().tilesBaked === window.__conquerraMap.stats().tileCount, { timeout: 90000 });
-    log("E4", "offline: a single-player game starts and the map draws");
+    const art = await page.evaluate(() => window.__conquerraMap.stats().realArt.length);
+    log("E4", `offline: a single-player game starts and the map draws (${art} painted pictures)`);
   } catch (e) {
     log("E4", `offline: a single-player game did NOT start (${e.message.slice(0, 100)})`);
   }

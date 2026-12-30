@@ -60,3 +60,13 @@ if (leaked.length) {
   console.log(`\nLab code leaked into the start-up bundle:\n  ${leaked.join("\n  ")}`);
   process.exit(1);
 }
+// Loop F2: what the service worker fetches on a first visit (it was 12.2 MB; Nate, Dec 15: only what it needs). Pictures,
+// sounds and maps are kept as they're used (vite.config.ts), so only code should make this grow.
+const PRECACHE_KB = 3300;
+const listed = [...new Set([...readFileSync(join(dist, "sw.js"), "utf8").matchAll(/url:"([^"]+)"/g)].map((m) => m[1]))];
+const kept = listed.reduce((a, f) => a + readFileSync(join(dist, f)).length, 0) / 1024;
+console.log(`\nA first visit keeps ${listed.length} files, ${kept.toFixed(0)} KB (allowance ${PRECACHE_KB} KB)`);
+if (!listed.length || kept > PRECACHE_KB) {
+  console.log(listed.length ? "That's over the allowance: something other than code is being fetched up front." : "No list found in sw.js: has the service worker's build changed?");
+  process.exit(1);
+}

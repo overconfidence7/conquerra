@@ -29,7 +29,7 @@ export default function ChronicleSheet({ ctx, view, onClose, onShow }: { ctx: Ga
             What touched you
           </button>
         </div>
-        <div className="scroll">
+        <div className="scroll" tabIndex={0} role="region" aria-label="What happened, turn by turn">
           {shown.length === 0 && <p className="muted">Nothing yet. After each turn, the battles you saw, Fate and the Fallen, deals, your spies' news and your leaders' work are written here.</p>}
           {shown.map((t) => (
             <section key={t.turn}>

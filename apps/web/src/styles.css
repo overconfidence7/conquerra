@@ -704,6 +704,17 @@ button.player-btn { background: none; border: 1px solid transparent; border-radi
   .fold-head { grid-template-columns: auto 1fr; }
   .fold-summary { grid-column: 2; }
 }
+/* A phone on its side (QA2-07): tighter at the top, and with a game to continue, "Start a new game" comes after its own
+   choices instead of staying on screen, where it lay over "Load a saved game". */
+@media (max-height: 500px) {
+  .lobby { padding-top: 10px; }
+  .lobby .frame { gap: 8px; padding-top: 12px; }
+  .lobby .tagline { display: none; }
+  .logo h1 { font-size: 1.6rem; }
+  .logo img { width: 38px; height: 38px; }
+  .lobby .version-line, .lobby .install-line { margin: 0; }
+  .lobby .continue ~ .start-bar { position: static; }
+}
 
 /* Online (session 26): the seed and its fingerprint (provably fair). */
 .fair-line code { font-size: 0.9em; overflow-wrap: anywhere; }

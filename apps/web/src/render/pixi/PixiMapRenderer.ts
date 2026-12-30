@@ -73,6 +73,7 @@ export interface MapStats {
 
 class PixiMapRenderer implements MapRenderer {
   readonly kind = "illustrated" as const;
+  settled?: Promise<unknown>;
   private app = new Application();
   private cam: CameraController;
   private world!: WorldLayer;
@@ -213,7 +214,7 @@ class PixiMapRenderer implements MapRenderer {
     if (this.scene) this.setScene(this.scene);
     this.app.ticker.add(() => this.frame());
     // The replay's effects (session 21) load once the map is on screen, like the Near art: never with the lobby.
-    void FxLayer.create(this.art).then(async (fx) => {
+    const effects = FxLayer.create(this.art).then(async (fx) => {
       if (this.destroyed) return fx.destroy();
       this.replay.fx = fx;
       const smoke = await FxLayer.create(this.art);
@@ -221,12 +222,14 @@ class PixiMapRenderer implements MapRenderer {
       this.living.setSmoke(smoke);
     });
     // The bigger art for the Near zoom (session 16) comes once the map is on screen, so it never slows the first paint.
-    if (this.world.opts.nearPpu)
-      void this.art.loadHd().then((n) => {
-        if (!n || this.destroyed) return;
-        this.world.hdArrived();
-        this.dirtyCam = true;
-      });
+    const bigger = this.world.opts.nearPpu
+      ? this.art.loadHd().then((n) => {
+          if (!n || this.destroyed) return;
+          this.world.hdArrived();
+          this.dirtyCam = true;
+        })
+      : null;
+    this.settled = Promise.allSettled([effects, bigger]);
   }
 
   /** Start at Mid zoom on your capital when the whole map would be too small (phones); otherwise show it all. */

@@ -16,7 +16,7 @@ const RANDOM_CHOICE = "random";
 /** Session 31: the remembered random map comes back once a page load (not every time the lobby shows). */
 let cameBackToRandom = false;
 import { aPlayerGame, houseSummary, LUCK, rulesSummary } from "../logic/lobbyText";
-import { useArtUrl } from "./art";
+import { artBook, useArtUrl } from "./art";
 import { Frame } from "./Frame";
 import { VersionLine } from "./VersionLine";
 import { InstallLine } from "./InstallLine";
@@ -183,6 +183,7 @@ export function Lobby() {
   useEffect(() => {
     prewarmHost();
     void import("../render/pixi/PixiMapRenderer");
+    void artBook().then((b) => b.fetchForMap());
     void refreshSlots();
     void loadThumbs();
     void folds();

@@ -12,14 +12,34 @@ export interface Art {
   real: boolean;
 }
 
+/** Every picture file a game has loaded, so the map in play can be kept for offline (`offline.ts`). */
+export const usedArt = new Set<string>();
+
 async function loadImage(url: string) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  usedArt.add(url);
   return createImageBitmap(await res.blob());
 }
 
 /** Placeholders are the same every game, so they're painted once per page load. */
 const placeholderCache = new Map<string, Art | null>();
+
+/** Is it a picture the map itself is painted from? Menus load portraits and vistas; the key art is shown by URL; effects load with the replay (`loadFx`). */
+function forTheMap(name: string): boolean {
+  const kind = ASSET_BY_NAME.get(name)?.kind;
+  return !!kind && kind !== "portrait" && kind !== "vista" && kind !== "keyart" && kind !== "fx";
+}
+
+async function readManifest(base: string): Promise<ArtManifest> {
+  try {
+    const res = await fetch(`${base}art/manifest.json`, { cache: "no-cache" });
+    if (res.ok) return (await res.json()) as ArtManifest;
+  } catch {
+    // No manifest (or offline): placeholders everywhere.
+  }
+  return EMPTY_MANIFEST;
+}
 
 export class ArtBook {
   private cache = placeholderCache;
@@ -32,19 +52,11 @@ export class ArtBook {
 
   /** Read the manifest and load the real art the map uses (not portraits or vistas, which menus load later). */
   static async load(base: string = import.meta.env.BASE_URL): Promise<ArtBook> {
-    let manifest = EMPTY_MANIFEST;
-    try {
-      const res = await fetch(`${base}art/manifest.json`, { cache: "no-cache" });
-      if (res.ok) manifest = (await res.json()) as ArtManifest;
-    } catch {
-      // No manifest (or offline): placeholders everywhere.
-    }
+    const manifest = await readManifest(base);
     const loaded = new Map<string, Art>();
     await Promise.all(
       Object.entries(manifest.assets).map(async ([name, e]) => {
-        const spec = ASSET_BY_NAME.get(name);
-        // Menus load portraits and vistas; the key art is shown by URL; effects load with the replay (`loadFx`).
-        if (!spec || spec.kind === "portrait" || spec.kind === "vista" || spec.kind === "keyart" || spec.kind === "fx") return;
+        if (!forTheMap(name)) return;
         try {
           const image = await loadImage(`${base}art/${e.file}`);
           const tintMask = e.tintMask ? await loadImage(`${base}art/${e.tintMask}`) : undefined;
@@ -58,6 +70,25 @@ export class ArtBook {
   }
 
   /**
+   * The menus' book (loop F2): where each picture is, with none of them loaded. A menu shows a picture by its address, and
+   * `ensure`s the odd one it paints with. (It used to be a whole `load`: 60-odd map pictures, unpacked in the lobby.)
+   */
+  static async forMenus(base: string = import.meta.env.BASE_URL): Promise<ArtBook> {
+    return new ArtBook(await readManifest(base), new Map());
+  }
+
+  /**
+   * While someone picks their settings, bring the map's pictures (2 MB) into the browser's cache without unpacking them, so
+   * Start is quick. Not on a slow connection or with the browser's data saver on: there they come with the game.
+   */
+  async fetchForMap(base: string = import.meta.env.BASE_URL) {
+    const c = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (c?.saveData || (c?.effectiveType && c.effectiveType !== "4g")) return;
+    const files = Object.entries(this.manifest.assets).flatMap(([name, e]) => (forTheMap(name) ? [e.file, ...(e.tintMask ? [e.tintMask] : [])] : []));
+    await Promise.all(files.map((f) => fetch(`${base}art/${f}`).then((r) => r.blob()).catch(() => null)));
+  }
+
+  /**
    * Load more real art now (portraits and vistas aren't loaded with the map): for a captured general's portrait on
    * its army marker. True if anything new arrived.
    */
@@ -68,7 +99,9 @@ export class ArtBook {
         const e = this.manifest.assets[name];
         if (!e || this.loaded.has(name)) return;
         try {
-          this.loaded.set(name, { image: await loadImage(`${base}art/${e.file}`), real: true });
+          const image = await loadImage(`${base}art/${e.file}`);
+          const tintMask = e.tintMask ? await loadImage(`${base}art/${e.tintMask}`) : undefined;
+          this.loaded.set(name, { image, ...(tintMask ? { tintMask } : {}), real: true });
           added = true;
         } catch (err) {
           console.warn(`Art "${name}" failed to load`, err);

@@ -178,6 +178,8 @@ export function MapView({ ctx, view, queue, selected, draft, showTargets, glow =
       exposeHook("__conquerraMap", r);
       setKind(r.kind);
       r.setScene(live.current.scene);
+      // Loop F2: once all of it has arrived, keep this map for playing offline.
+      void Promise.all([import("../offline"), r.settled]).then(([m]) => m.keepForOffline(ctx.map.id));
     })();
     return () => {
       cancelled = true;

@@ -2,6 +2,17 @@ import { defaultRules, type MapDef } from "@conquerra/content";
 import { RANDOM_PREFIX } from "@conquerra/mapgen/randomId";
 
 /**
+ * Loop F2: a map is fetched the first time it's played. With no connection, or from a page older than the last deploy, the
+ * browser says "Failed to fetch dynamically imported module: https://…": a player gets a plain line instead.
+ */
+export const MAP_NOT_FETCHED = "This map couldn't be downloaded. Check your connection, then reload the page. Once you've played a map, it works offline too.";
+export function plainMapError(e: unknown): string {
+  const said = e instanceof Error ? e.message : String(e);
+  // (Chrome, Firefox and Safari each say it their own way; anything else, such as a map that doesn't exist, stands.)
+  return /dynamically imported module|importing a module script|failed to fetch|load failed|networkerror/i.test(said) ? MAP_NOT_FETCHED : said;
+}
+
+/**
  * Session 30: a game's map from its id. An official map is fetched (each its own file); a random map is built by the
  * map maker from its id, here, the first time it's asked for (the map maker loads only then), and kept for the next
  * ask (the lobby's picture, then the game). `version`: the map maker version a save or a game was made at; a random
@@ -11,7 +22,12 @@ import { RANDOM_PREFIX } from "@conquerra/mapgen/randomId";
 const built = new Map<string, Promise<MapDef>>();
 
 export async function loadGameMap(id: string, version?: number | null, onProgress?: (done: number) => void, attempt?: number | null): Promise<MapDef> {
-  if (!id.startsWith(RANDOM_PREFIX)) return (await import("@conquerra/content/loadMap")).loadMap(id);
+  if (!id.startsWith(RANDOM_PREFIX)) {
+    const { loadMap } = await import("@conquerra/content/loadMap");
+    return loadMap(id).catch((e: unknown) => {
+      throw new Error(plainMapError(e));
+    });
+  }
   const gen = await import("@conquerra/mapgen");
   // Session 31: a random map is built at the version its game pinned (each version this build knows), else the newest.
   const v = version ?? gen.RANDOM_VERSION;

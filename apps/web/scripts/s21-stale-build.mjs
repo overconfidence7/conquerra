@@ -48,7 +48,7 @@ await new Promise((r) => server.listen(PORT, r));
 
 const SITE = `http://localhost:${PORT}/`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const browser = await puppeteer.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true });
+const browser = await puppeteer.launch({ executablePath: process.env.CHROME ?? "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true, args: process.env.CHROME ? ["--no-sandbox"] : [] });
 const p = await browser.newPage();
 const state = () => p.evaluate(() => ({ version: document.querySelector(".version-line")?.textContent?.replace("Version ", "") ?? null, notice: document.querySelector(".update-prompt")?.textContent ?? null }));
 /** Wait (up to 40 s) for the notice to say something matching `re`. */
@@ -94,10 +94,14 @@ for (const kase of ["login fine", "login expired", "update never arrives"]) {
     await expect("reopened:", { notice: /Sign in again/ });
     await click(".update-prompt a.button");
     await log("after Sign in:");
-    // The new build came from the server; its offline copy follows in the background.
-    await waitNotice(/Update ready/);
-    await expect("its offline copy follows:", { notice: /^Update ready/ });
-    await click(".update-prompt button.primary");
+    // The new build came from the server; its offline copy follows in the background and says nothing, because this page
+    // already runs it (session 31). If the old copy answers the next visit, that visit offers the update.
+    await sleep(5000);
+    await expect("nothing to update:", { notice: null });
+    await p.reload({ waitUntil: "networkidle0" });
+    await sleep(3000);
+    await log("the next visit:");
+    if ((await state()).notice?.startsWith("Update ready")) await click(".update-prompt button.primary");
   } else {
     await expect("reopened:", { notice: /^A new version is ready/ });
     // The live build is the new one now (as it would be on the server).

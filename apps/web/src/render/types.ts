@@ -103,6 +103,8 @@ export interface MapRenderer {
   /** A replay is starting (session 21): what its effects need (the timeline, the events, the view before the turn). */
   startReplay?(timeline: Timeline, events: readonly ReplayEvent[], before: PlayerView): void;
   resize(): void;
+  /** Done once everything it loads after the first paint has arrived (the painted map; the plain one loads nothing). */
+  settled?: Promise<unknown>;
   destroy(): void;
 }
 

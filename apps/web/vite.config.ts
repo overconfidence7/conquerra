@@ -1,6 +1,8 @@
 import { execSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import react from "@vitejs/plugin-react";
-import { dirname, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { defineConfig } from "vite";
 
 /** "0.1.0 · Oct 4 · 8b6d540": shown in Settings, so we can tell which version a phone is running. */
@@ -23,10 +25,9 @@ import type { Plugin } from "vite";
 import { NETWORK_ONLY_NAVIGATIONS } from "./src/logic/freshness";
 import catalog from "../../packages/content/data/maps/catalog.json";
 
-// Each map's data is its own file (`loadMap`). Embervale and Greatmarch are cached for offline play up front, as
-// before; the newer, bigger maps are cached the first time a game on them starts, so a phone's first visit doesn't
-// download every map.
-const LATER_MAPS = catalog.map((m) => m.id).filter((id) => id !== "embervale" && id !== "greatmarch");
+// Each map's data is its own file (`loadMap`; one copy for the page, one for the engine's worker). None is fetched up
+// front (loop F2; Embervale and Greatmarch were): a map is kept for offline play once a game on it has started.
+const MAPS = catalog.map((m) => m.id);
 
 const BUILD = buildLabel();
 
@@ -44,6 +45,39 @@ function versionFile(): Plugin {
     },
   };
 }
+
+/**
+ * Loop F2: what the offline cache needs to know about this build, written once its files are out and before the service
+ * worker's list is made.
+ *  - `art/manifest.json` gets each picture's fingerprint (`castle.webp?v=1a2b3c4d`): a picture's address changes when the
+ *    picture does, so the cache can keep it for good and never ask the server about it again.
+ *  - `map-files.json`: which built files hold each map (the names have hashes), so `src/offline.ts` can keep the map in play.
+ */
+function offlineLists(): Plugin {
+  return {
+    name: "conquerra-offline-lists",
+    apply: "build",
+    writeBundle({ dir }) {
+      const art = join(dir!, "art");
+      const at = join(art, "manifest.json");
+      if (existsSync(at)) {
+        const stamp = (file: string) => `${file}?v=${createHash("sha256").update(readFileSync(join(art, file))).digest("hex").slice(0, 8)}`;
+        const manifest = JSON.parse(readFileSync(at, "utf8")) as { assets: Record<string, { file: string; tintMask?: string; hd?: { file: string } }> };
+        for (const e of Object.values(manifest.assets)) {
+          e.file = stamp(e.file);
+          if (e.tintMask) e.tintMask = stamp(e.tintMask);
+          if (e.hd) e.hd.file = stamp(e.hd.file);
+        }
+        writeFileSync(at, JSON.stringify(manifest));
+      }
+      const built = readdirSync(join(dir!, "assets"));
+      const files = Object.fromEntries(MAPS.map((id) => [id, built.filter((f) => MAP_FILE.exec(f)?.[1] === id).map((f) => `/assets/${f}`)]));
+      writeFileSync(join(dir!, "map-files.json"), JSON.stringify(files));
+    },
+  };
+}
+/** A map's built file: its id, then Vite's hash (eight characters, which can hold a dash itself). */
+const MAP_FILE = new RegExp(String.raw`^(${MAPS.join("|")})-[\w-]{8}\.js$`);
 
 /**
  * Session 34: the check pages (`src/lab/`, `?lab=...`) are out of the deployed build. `main.tsx` already never opens
@@ -71,14 +105,17 @@ export default defineConfig(({ command, mode }) => ({
     noLabs(command === "serve" || mode === "labs"),
     react(),
     versionFile(),
+    offlineLists(),
     // The installable app: a manifest (name, colours, icons) and offline caching, so single player works with no
-    // connection after the first visit. New versions wait for "Update ready" instead of reloading mid-game.
+    // connection once a map has been played (`src/offline.ts`). New versions wait for "Update ready" instead of reloading mid-game.
     VitePWA({
       registerType: "prompt",
       // The preview sits behind Cloudflare Access: the manifest must be fetched with the login cookie, or the
       // browser gets the sign-in page instead and won't offer to install the app.
       useCredentials: true,
-      includeAssets: ["icons/apple-touch-icon.png", "icons/favicon-64.png"],
+      includeAssets: ["icons/favicon-64.png"],
+      // (The big icons are the phone's, for installing: it fetches the one it wants.)
+      includeManifestIcons: false,
       manifest: {
         name: "Conquerra",
         short_name: "Conquerra",
@@ -99,22 +136,40 @@ export default defineConfig(({ command, mode }) => ({
         ],
       },
       workbox: {
-        // Everything the game needs, including the map art and the game engine's worker.
-        globPatterns: ["**/*.{js,css,html,webp,png,svg,json,woff,woff2}"],
+        // Loop F2 (Nate, Dec 15: the first visit downloads only what it needs; it was 12.5 MB): up front come the page, all
+        // of the game's code, the letters it's written in, and the lobby's thumbnails. The code is all here, menus too: a
+        // game that's open when a new build goes out must never need a file the server no longer has. The pictures, the
+        // sounds and each map's data are kept as they're used.
+        globPatterns: ["**/*.{js,css,html,json}", "assets/*-latin-*.woff2", "icons/icon-192.png"],
         // version.json is never cached: it's how the app finds out a newer build is live.
-        globIgnores: [...LATER_MAPS.map((id) => `**/assets/${id}-*.js`), "version.json"],
+        globIgnores: [...MAPS.map((id) => `**/assets/${id}-*.js`), "version.json"],
+        // The very first visit too: what the page fetches goes through the cache as soon as it's running, not from the
+        // next visit on.
+        clientsClaim: true,
         runtimeCaching: [
           // The game's sounds (session 24) aren't fetched up front: each is kept once it has played, and refreshed in the
           // background (a replaced sound keeps its name).
           {
             urlPattern: /\/sound\/[\w-]+\.mp3$/,
             handler: "StaleWhileRevalidate",
-            options: { cacheName: "sound", expiration: { maxEntries: 120 } },
+            options: { cacheName: "sound", expiration: { maxEntries: 120, purgeOnQuotaError: true } },
           },
           {
-            urlPattern: new RegExp(String.raw`/assets/(${LATER_MAPS.join("|")})-[\w-]+\.js$`),
+            urlPattern: new RegExp(String.raw`/assets/(${MAPS.join("|")})-[\w-]+\.js$`),
             handler: "CacheFirst",
-            options: { cacheName: "maps", expiration: { maxEntries: 40 } },
+            options: { cacheName: "maps", expiration: { maxEntries: 40, purgeOnQuotaError: true } },
+          },
+          // Pictures: about 190 of them, and the address says which version (`offlineLists`), so a kept one is right.
+          {
+            urlPattern: /\/art\/[\w.-]+\.webp\?v=\w+$/,
+            handler: "CacheFirst",
+            options: { cacheName: "art", expiration: { maxEntries: 400, purgeOnQuotaError: true } },
+          },
+          // Letters of other alphabets, the first time a name or a chat needs them.
+          {
+            urlPattern: /\/assets\/[\w-]+\.woff2$/,
+            handler: "CacheFirst",
+            options: { cacheName: "letters", expiration: { maxEntries: 40, purgeOnQuotaError: true } },
           },
         ],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,

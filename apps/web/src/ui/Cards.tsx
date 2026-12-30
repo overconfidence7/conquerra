@@ -26,7 +26,7 @@ export default function CardsSheet({ ctx, view, onClose, onShowMission }: { ctx:
   return (
     <div className="overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <Frame className="dialog cards-sheet" role="dialog" label="Your cards" title="Your cards" extra={<button className="link" onClick={onClose}>Close</button>}>
-        <div className="scroll">
+        <div className="scroll" tabIndex={0} role="region" aria-label="Your cards">
           {hand.length > 0 && (
             <section>
               <h3>Your Spoils</h3>
