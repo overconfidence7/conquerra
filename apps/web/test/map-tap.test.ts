@@ -6,7 +6,7 @@ import { attachInput, type CameraController } from "../src/render/controls";
  * later at the same spot, pressed whatever the sheet had put under the finger (Command, Cancel, a tab).
  */
 describe("a finger's tap on the map", () => {
-  it("is the map's alone: no click follows it, a swipe or a cancelled touch is left as it is, and it's all taken away after", () => {
+  it("is the map's alone: no click follows it, a touch the browser has already taken is left as it is, and it's all taken away after", () => {
     const listeners = new Map<string, (e: unknown) => void>();
     const el = {
       addEventListener: (k: string, f: (e: unknown) => void) => listeners.set(k, f),

@@ -21,7 +21,7 @@ first: they're about the same twenty minutes of a new player's life.*
 - **P6. A first game you can win** (M; recommended yes). Evidence: defaults to Marshal (hard); the guide never teaches attacking; the goal is only in the lobby's
   folded Rules. Plan: for a device with no games played, Start uses Recruit bots and says so ("Your first game is against Recruits. Marshals can wait."), any choice
   of your own wins; the Marshal stays everyone else's default (Nate's call of Oct 7). The guide gains two cards: tap a neighbour, then Add attack; and a
-  first card with the goal: "Be the last House standing." Settings gets a "How you win" line for the mode being played. Words follow the voice guide. Do F9's
+  first card with the goal, by mode ("Be the last House standing." in Classic). Settings gets a "How you win" line for the mode being played. Words follow the voice guide. Do F9's
   guide repair with it. The start-up bundle has 0.1 KB left: the lobby's part must fit or move something out. Risk: a strong player finds the first game
   easy; it's one tap to change.
 - **P7. Attacking on a phone without hunting for the button** (S to M; recommended yes). Evidence: "Add attack" is below the edge on nearly every attack and the sheet covers the
@@ -30,15 +30,15 @@ first: they're about the same twenty minutes of a new player's life.*
   test. Risk: the map moving under your finger, so only when a place is hidden.
 - **P8. A replay about you** (M; recommended yes). Evidence: turn 14 was half fog pings; the Leader's death was one small banner; the big flag was for an enemy.
   Plan: fogged events gather into one short beat with one line ("Elsewhere: 10 battles in the fog"), and the camera stops panning to them; your Leader falling gets a
-  title card; your captures get the flag at least as big as theirs; the report opens with one plain sentence ("You lost 7 lands, 4 of them to Isolde, and took 1.").
-  Nothing hidden is shown, and the full list stays below. Timing notes: `timeline.ts` `buildTimeline`, `camera.ts` `FOLLOWED`, `titles.ts`. Risk: a
+  title card; your captures get a bigger flourish than anyone else's (today every House's flag is the same size); the report opens with one plain sentence ("You lost 7 lands, 4 of them to Isolde, and took 1.").
+  Nothing hidden is shown, and the full list stays below. It changes two camera choices sessions made (`decisions.md`, search "camera"). Timing notes: `timeline.ts` `buildTimeline`, `camera.ts` `FOLLOWED`, `titles.ts`. Risk: a
   gathered beat out of order must keep the step-by-step board right (its tests are strict).
 - **P9. One name for each rival** (S; recommended yes). Evidence: "Or captures Embercrest" read as a typo; the key was found on turn 9. Plan: the replay's toasts and titles, the
   offers and the report say the person ("Queen Isolde captures Embercrest"), in their colour; the House name stays on the Houses panel and in your own
   House's pick. Check lengths at 320 px. Risk: less heraldry in the replay, which is part of the look, so it's Nate's.
 - **P10. Your Leader notices** (S to M; his call). Evidence: he died and seven lands fell, and he asked for a share of income. Plan: two situations in the line library, "fell
   and came back" and "a bad turn" (3 or more lands lost), in all seven voices, ahead of the purse question. Words only. Risk: Nate likes to pick the words, so the new lines go to him.
-- **P11. Land that holds** (L, the bold one; not yet). Evidence: 52 lands lost in 17 turns in one game, nearly all held by 1 troop, so the map swaps hands more than it's won.
+- **P11. Land that holds** (L, the bold one; not yet). Evidence: 52 lands lost in 17 turns in one game, 25 of them held by 1 troop and 37 by 1 or 2, so the map swaps hands more than it's won.
   Plan, first slice only: a militia number in the rules, 0 by default: land held for 3 turns or more defends as if it had 1 or 2 extra troops who never march. Run it in the simulator at
   4, 6 and 8 players for game length, seat fairness and swaps a turn, and bring Nate the numbers. Nothing changes in the game until he says so. Risk: longer games and more
   turtling. Recommended after P5 has been played, since a warning may be all it needs.

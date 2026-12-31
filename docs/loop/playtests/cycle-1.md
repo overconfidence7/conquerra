@@ -27,7 +27,7 @@ saying exactly why an attack was called off. The stranger cared about its rivals
 
 **What costs us players, worst first**
 1. **The collapse without a warning.** Both games had it. The stranger lost its capital to 3 troops on turn 6 and seven lands on turn 9, and would
-   have quit there. On the desktop: 52 lands lost in 17 turns while holding about 8 at a time, seven of them on turn 8. Most stood at 1 troop.
+   have quit there. On the desktop: 52 lands lost in 17 turns while holding about 8 at a time, seven of them on turn 8. 25 stood at 1 troop, 37 at 1 or 2.
    Everything needed to see it coming was on the map, and nothing said it.
 2. **The first game is hard, and doesn't say how you win.** The default is Marshal (hard). The guide teaches Recruit and Lock in, not attacking.
    "The last kingdom standing wins" appears only inside the lobby's folded Rules.

@@ -42,7 +42,8 @@ class SvgMapRenderer implements MapRenderer {
     this.root = el("g", {}, this.svg);
     // Static geography.
     for (const w of g.water) el("path", { d: path(w.rings), fill: "#24506e", "fill-rule": "evenodd" }, this.root);
-    this.dynamic = el("g", {}, this.root);
+    // (Taps are placed by coordinates. A redraw replaces these shapes, and a finger's touch must not end on one that's gone.)
+    this.dynamic = el("g", { "pointer-events": "none" }, this.root);
     const geo = el("g", { "pointer-events": "none" }, this.root);
     for (const m of g.mountains) el("path", { d: path(m.rings), fill: "#5a5650", stroke: "#2d2a26", "stroke-width": 1.2, "fill-rule": "evenodd" }, geo);
     for (const r of g.rivers) el("path", { d: path([r.path], false), fill: "none", stroke: "#4f9bd0", "stroke-width": 2.4, "stroke-linecap": "round" }, geo);

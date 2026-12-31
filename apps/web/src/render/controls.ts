@@ -190,6 +190,9 @@ export function attachInput(el: HTMLElement, cam: CameraController, h: InputHand
       const quick = !start.moved && !held;
       // After tap-and-hold the card stays up so it can be read; the next tap closes it.
       if (quick && e.type === "pointerup") {
+        // (With no click to follow a finger's tap, a text box is left by hand; a drag or a pinch keeps you typing.)
+        const typing = had.type === "mouse" || typeof document === "undefined" ? null : document.activeElement;
+        if (typing && /^(INPUT|TEXTAREA)$/.test(typing.tagName)) (typing as HTMLElement).blur();
         const now = performance.now();
         if (now - lastTap.t < 320 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 24) {
           lastTap = { t: 0, x: 0, y: 0 };
@@ -224,9 +227,6 @@ export function attachInput(el: HTMLElement, cam: CameraController, h: InputHand
   // and by then the phone's sheet has opened under the finger: the tap also pressed Command, Cancel or a tab.
   const noClick = (e: TouchEvent) => {
     if (e.cancelable) e.preventDefault();
-    // (That also stops a tap on the map from leaving a text box, so it's left by hand.)
-    const typing = typeof document === "undefined" ? null : document.activeElement;
-    if (typing && /^(INPUT|TEXTAREA)$/.test(typing.tagName)) (typing as HTMLElement).blur();
   };
   el.addEventListener("touchend", noClick, { passive: false });
   const noMenu = (e: Event) => e.preventDefault();
