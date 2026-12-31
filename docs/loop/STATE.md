@@ -2,11 +2,11 @@
 
 *Read first, updated at every checkpoint. How it works: `README.md`.*
 
-- **Status:** idle
+- **Status:** running (since Dec 31, 11:40 UTC)
 - **Cycle:** 1
 - **Step:** PLAYTEST (theme 1: the first ten minutes of someone who has never seen it)
-- **Sessions started on this step:** 0
-- **Last checkpoint:** Dec 30, 14:10 UTC: F2 finished
+- **Sessions started on this step:** 1
+- **Last checkpoint:** Dec 31, 11:40 UTC: PLAYTEST started, nothing done yet
 - **Next action:** `sessions/playtest.md` part 1: verify F1 (the end vote, no turn limit online) and F2 (memory, the first visit, offline after
   one game, the lobby on its side) as a player would, phone and desktop; then play
 - **Next step after this one:** FEATURE (P2, P1, then P3 and P4, all approved). The start-up bundle has 0.1 KB left of its 401.4 KB allowance
