@@ -1980,3 +1980,15 @@ Nate asked whether the orchestrator had tried the list itself. The mechanical it
 - **For the next builder:** the start-up bundle is 401.3 KB of its 401.4 allowance. The two approved features need a little room or something moved out.
 - **No new database migration. Nothing deployed.**
 - **Next:** the first playtest: someone's first ten minutes with the game.
+
+### Dec 31: the loop's first playtest: a stranger's first ten minutes
+- **Nate's deploy of Dec 30 went through:** no turn limit online, the lighter memory and the smaller first visit are live.
+- **What was done:** an agent that knew nothing about the game played 14 turns on a phone, from the lobby, and said where it was confused, bored or delighted. A second game ran on a desktop to a knockout on turn 18. The last two sessions' work was checked on the real server software. Report: `docs/loop/playtests/cycle-1.md`; the first scores: `docs/loop/SCORECARD.md`.
+- **The good news:** the stranger held grudges against its rivals by turn 5, and loved the chains, the lines and taking a capital.
+- **The bad news:** it nearly quit on turn 9. The first game is against the hardest bots, nothing in the game says how you win, "Add attack" is below the edge of the phone's panel, and it lost its capital, then seven lands in a turn, with no warning.
+- **Fixed today:** (1) online, once you'd asked to end the game on points, you couldn't ask again without reloading; (2) on a phone, a tap on the lower half of the map also pressed whatever the panel put under your finger as it opened.
+- **Checked:** 160 test files, 1,626 tests; a fresh agent reviewed the session and its findings were fixed. The memory holds: 98 MB on turn 1, 135 on turn 31.
+- **Things to test (after the next deploy):** on the phone, with the panel closed, tap land low on the screen. The panel should open and nothing in it should be pressed.
+- **Waiting for Nate:** seven ideas (P5 to P11 in the queue, and on the build board).
+- **Next:** build what he has approved: the longer end vote on slow games, the colour-blind switch, his picked lines, and the bonus off three strong spots.
+- **No new database migration. Nothing deployed.**
