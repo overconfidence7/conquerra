@@ -23,6 +23,13 @@ would notice.*
 
 | Date | Cycle | First five | Clarity | Flow | Map | Replay | Sound | Bots | Depth | Endgame | Speed | Phone | Biggest gap |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dec 31 | 1 | 2 | 2 | 3 | 4 | 3 | -\* | 3 | 4 | 2 | 4\* | 2 | The first game: hard, unexplained, and it collapses without a warning |
 
 *What the cloud can't judge: real frame rate, touch and sound by ear (headless Chrome draws in software and is silent).
 Mark those scores with \* unless Nate's own notes back them.*
+
+**Why, Dec 31** (evidence in `playtests/cycle-1.md`): first five 2, the guide never teaches an attack or the goal. Clarity 2, after a fight it's
+excellent, before one nothing warns you, and rivals have two names. Flow 3, 12 to 18 taps a turn by hand. Map 4, but stacked deal lines hide
+borders. Replay 3, real drama nearby, dull in the fog. Sound not scored. Bots 3, characters you care about whose lines aren't always true. Depth
+4, chains, deals and the order race. Endgame 2, a knockout by collapse (no win was seen). Speed 4, light and steady; frame rate unseen.
+Phone 2, the panel hides the target and the button.
