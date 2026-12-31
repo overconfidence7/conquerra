@@ -220,6 +220,15 @@ export function attachInput(el: HTMLElement, cam: CameraController, h: InputHand
   el.addEventListener("pointercancel", up);
   el.addEventListener("pointerleave", leave);
   el.addEventListener("wheel", wheel, { passive: false });
+  // A finger's tap on the map ends here (playtest 1). Without this the browser follows it with a click at the same spot,
+  // and by then the phone's sheet has opened under the finger: the tap also pressed Command, Cancel or a tab.
+  const noClick = (e: TouchEvent) => {
+    if (e.cancelable) e.preventDefault();
+    // (That also stops a tap on the map from leaving a text box, so it's left by hand.)
+    const typing = typeof document === "undefined" ? null : document.activeElement;
+    if (typing && /^(INPUT|TEXTAREA)$/.test(typing.tagName)) (typing as HTMLElement).blur();
+  };
+  el.addEventListener("touchend", noClick, { passive: false });
   const noMenu = (e: Event) => e.preventDefault();
   el.addEventListener("contextmenu", noMenu);
   return () => {
@@ -230,6 +239,7 @@ export function attachInput(el: HTMLElement, cam: CameraController, h: InputHand
     el.removeEventListener("pointercancel", up);
     el.removeEventListener("pointerleave", leave);
     el.removeEventListener("wheel", wheel);
+    el.removeEventListener("touchend", noClick);
     el.removeEventListener("contextmenu", noMenu);
   };
 }

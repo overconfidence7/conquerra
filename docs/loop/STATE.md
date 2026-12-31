@@ -6,7 +6,7 @@
 - **Cycle:** 1
 - **Step:** PLAYTEST (theme 1: the first ten minutes of someone who has never seen it)
 - **Sessions started on this step:** 1
-- **Last checkpoint:** Dec 31, 12:20 UTC: the fresh-eyes game is played (14 turns; notes in `playtests/cycle-1/stranger-notes.md`). Next: part 1's checks of F1 and F2, the critic's own game on a desktop, the scorecard, the list. Nate's deploy of Dec 30 worked: `live` is `8fc5a7e` (settle the board's `deploy-dec30b`)
+- **Last checkpoint:** Dec 31, 12:45 UTC: part 1 done. F1 works on phone and desktop but for one break, fixed ("You've asked this turn" stuck for the rest of the game); F2 holds (3.24 MB first visit, offline after one game, 98 to 135 MB over 31 turns, lobby on its side). Also fixed: on a phone a tap on the lower map pressed whatever the sheet put under the finger. Both on `loop/wip` until the full tests pass, then `main`. The fresh-eyes game is played (`playtests/cycle-1/stranger-notes.md`). Next: the critic's desktop game (Greatmarch, 5 mixed bots), the scorecard, the list. Nate's deploy of Dec 30 worked: `live` is `8fc5a7e` (settle the board's `deploy-dec30b`)
 - **Next action:** `sessions/playtest.md` part 1: verify F1 (the end vote, no turn limit online) and F2 (memory, the first visit, offline after
   one game, the lobby on its side) as a player would, phone and desktop; then play
 - **Next step after this one:** FEATURE (P2, P1, then P3 and P4, all approved). The start-up bundle has 0.1 KB left of its 401.4 KB allowance

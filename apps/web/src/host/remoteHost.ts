@@ -142,6 +142,11 @@ export function createRemoteHost(opts: RemoteHostOptions = {}): RemoteHost {
     knownTurn = Math.max(knownTurn, u.view.turn);
     knownOver ||= u.view.winner !== null;
   };
+  /** A turn sent as it resolved: "you've asked this turn" was about the last one (the room says so only on a hello). */
+  const newTurn = (u: HostUpdate) => {
+    if (u.view.turn > knownTurn) gotEnd({}, 0);
+    know(u);
+  };
   let map: MapDef | null = null;
   /** The first "where are we", which opens the game. */
   let opening: { resolve: (s: HostStart) => void; reject: (e: Error) => void } | null = null;
@@ -297,7 +302,7 @@ export function createRemoteHost(opts: RemoteHostOptions = {}): RemoteHost {
     if ("pushed" in m) {
       const u = onOurClock(m.pushed, m.now);
       addToChronicle(u);
-      know(u);
+      newTurn(u);
       autoLock.forEach((f) => f(u));
       return;
     }
@@ -359,7 +364,7 @@ export function createRemoteHost(opts: RemoteHostOptions = {}): RemoteHost {
     if ("update" in m) {
       const u = onOurClock(m.update, m.now);
       addToChronicle(u);
-      know(u);
+      newTurn(u);
       p.resolve(u);
     } else if ("table" in m) {
       tables.forEach((f) => f(m.table));

@@ -1,7 +1,7 @@
 import { maps } from "@conquerra/content/maps";
 import type { Order } from "@conquerra/engine";
 import { describe, expect, it, vi } from "vitest";
-import type { HostUpdate } from "../src/host/protocol";
+import type { EndView, HostUpdate } from "../src/host/protocol";
 import { createRemoteHost, ONLINE_TEXT } from "../src/host/remoteHost";
 import { RoomCore, type Who } from "../src/host/roomCore";
 import { hostSeat, KIT, memoryRoomStore, nate, NATE, settings } from "./roomHelpers";
@@ -164,6 +164,37 @@ describe("the online host on the page (session 26)", () => {
     expect(c.pushed.at(-1)!.view).toMatchObject({ endReason: "turnLimit", turn: 20 });
     expect(c.pushed.at(-1)!.report!.turn).toBe(20);
   }, 120_000);
+
+  it("you asked to end the game last turn: on the next one the page knows you can ask again", async () => {
+    // (Playtest 1: the page kept "You've asked this turn" for the rest of the game, unless it was reloaded.)
+    const h = harness(KIT);
+    await h.room.createTable({ gameId: "endasked1234", code: "c0de2c0de5", settings: { ...settings, bots: 2 }, seed: "s", host: hostSeat(NATE, 0) });
+    const seen: TableView[] = [];
+    h.host.onTable((t) => seen.push(t));
+    const ends: EndView[] = [];
+    h.host.onEnd((e) => ends.push(e));
+    const opening = h.host.load({ online: "endasked1234", code: "c0de2c0de5" });
+    await vi.waitFor(() => expect(seen.length).toBe(1), { timeout: 30_000 });
+    await h.host.tableAct({ do: "sit", house: 3, leadersRun: true });
+    await h.room.receive(NATE, { id: 1, type: "table", act: { do: "start" } });
+    await opening;
+    const g = h.room.table!;
+    const bothLock = async (turn: number) => {
+      await h.room.receive(NATE, { id: 10 + turn, type: "lockIn", orders: [], turn });
+      const u = await h.host.lockIn([], turn);
+      expect(u.view.turn).toBe(turn + 1);
+      h.advance(Math.max(0, g.windowOpensAt! - h.roomNow()));
+    };
+    await bothLock(1);
+    await h.host.endAct({ do: "ask", turn: 2 });
+    expect(ends.at(-1)).toMatchObject({ asked: true, vote: { by: "p2" } });
+    await h.room.receive(NATE, { id: 20, type: "end", act: { do: "no", turn: 2, by: "p2" } });
+    await vi.waitFor(() => expect(ends.at(-1)).toMatchObject({ asked: true, news: { kind: "failed", why: "no" } }), { timeout: 30_000 });
+    await bothLock(2);
+    expect(ends.at(-1)).toEqual({});
+    await h.host.endAct({ do: "ask", turn: 3 });
+    expect(ends.at(-1)).toMatchObject({ asked: true, vote: { by: "p2" } });
+  });
 
   it("opened somewhere else: this page stops and says so (no fighting over the seat)", async () => {
     const h = harness();
