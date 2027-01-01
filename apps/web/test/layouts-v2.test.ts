@@ -14,7 +14,7 @@ const v2 = layoutVersions["2"]!;
 
 describe("layout version 2: the 200s' layouts chosen by the simulator (session 34b)", () => {
   it("sits beside the map files (the files, and every other map, untouched); session 35's version 3 is newer", () => {
-    expect(LAYOUT_VERSION).toBe(3);
+    expect(LAYOUT_VERSION).toBeGreaterThanOrEqual(3);
     expect(Object.keys(v2).every((id) => ["krakenmere", "rootholm"].includes(id))).toBe(true);
     for (const id of Object.keys(maps)) if (!bigTables[id] && !v2[id]) expect(maps[id]).toBe(mapFiles[id]);
     expect(mapFiles.rootholm!.layoutVersions).toBeUndefined();

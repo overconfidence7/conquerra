@@ -2,30 +2,27 @@
 
 *Read first, updated at every checkpoint. How it works: `README.md`.*
 
-- **Status:** running
-- **Cycle:** 1
-- **Step:** FEATURE
-- **Sessions started on this step:** 1
-- **Last checkpoint:** Jan 1, 12:25 UTC: P2, P1 and P3 built, tested and on `main`. P4 is being measured and isn't pushed (if this session was cut off: make layout version 4 again, it's three layouts in `packages/content/data/maps/layout-versions.json`; `decisions.md` says what changes). Next: P4, a fresh agent's review, then the finish
-- **Next action:** `sessions/build.md`: read the build board first (P5 to P11 are his to answer), then build from "Approved" in order: P2, P1, then P3 and P4,
-  and whatever he has added. Expect P2, P1 and P3 to fill the session. The start-up bundle has 0.1 KB left of its 401.4 KB allowance, and P3's lobby lines are in it
-- **Next step after this one:** cycle 2's TEST (QA round 3)
-- The branch `loop/wip` holds nothing new (it's all in `main`; it can't be deleted from the cloud). Overwrite it freely
-
-**The first lap is different.** Two high findings from round 2 hurt every long game, so cycle 1 has two FIX sessions (F1, then
-F2) before its first PLAYTEST. Then FEATURE, then cycle 2 begins at TEST (QA round 3). Delete this paragraph when cycle 2
-starts.
+- **Status:** idle
+- **Cycle:** 2
+- **Step:** TEST
+- **Sessions started on this step:** 0
+- **Last checkpoint:** Jan 1, 12:45 UTC: FEATURE finished
+- **Next action:** `sessions/test.md`: QA round 3, from `docs/qa/round-3-plan.md`. Add to its re-checks what this FEATURE built: the long vote (P2: two people
+  on 8-hour turns on the real server, one away), the colour-blind switch (P1: on and off mid-replay, blackout fog, memory with it on) and layout version 4 (P4)
+- **Next step after this one:** FIX (F3 first). Then PLAYTEST, and the next FEATURE takes P5, P6 and P7, which Nate approved on Dec 31
+- The branch `loop/wip` holds nothing new (it's all in `main`). Force-pushing over it was refused on Jan 1: use a new branch name for unfinished work
 
 - **Next QA round:** 3 (`docs/qa/round-3-plan.md`)
 - **Next playtest theme:** 2, the replay (the list is in `sessions/playtest.md`)
 - **Next REVIEW:** before cycle 5's TEST
 - **Live build:** Nate deployed `8fc5a7e` on Dec 30 (the tag `live`), so F1 and F2 are on it. Since then `main` has the end vote's second ask and the phone's
-  map tap (playtest 1); the tap is worth a deploy, and the board asks.
+  map tap (playtest 1); the tap is worth a deploy, and the board asks. Jan 1 adds P1 to P4.
 
 ## Log (newest first; keep 20, REVIEW trims the rest)
 
 | Date | Cycle | Step | Result | Last commit |
 | --- | --- | --- | --- | --- |
+| Jan 1 | 1 | FEATURE | P2, P1, P3 and P4 built and reviewed by a fresh agent. Nate's yes to P5 to P10 recorded. P12 added for him. The start-up bundle is 399.5 KB of 401.4 (the end screen's styles moved out), room for P6 | the commits after `8bed2eb` |
 | Dec 31 | 1 | PLAYTEST | F1 and F2 hold; two breaks fixed (asking twice for the end vote, taps that went through the map). First scorecard; weakest: the first game, clarity, the phone. P5 to P11 sent to Nate; F8 to F11 added | the commits after `a14a09b` |
 | Dec 30 | 1 | (with Nate) | The build board made; his deploy stopped on tests starved for time, fixed; his board answers recorded (P3, P4, sign-in in a month) | the commit after `eb31357` |
 | Dec 30 | 1 | FIX | F2 done: memory flat (109 MB at turn 16, was 916), a first visit 3.2 MB (was 11.2), the lobby on its side, keyboard scrolling. F7 added | `561781c` and the docs after it |

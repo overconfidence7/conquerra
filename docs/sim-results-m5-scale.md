@@ -204,3 +204,20 @@ All Marshals, 20 seats, blackout fog, a cap of 200 (`s30-sims.ts ... --fog black
 - **None stalled:** every game ended with one House standing. Round 2's games with the cap at 300 said the same (Rootholm 20: 67.8 turns on average, the longest 124).
 - **The random 400 is 9 games, not the 20 planned:** making a fair 400 for 20 seats takes minutes a map, and one seed in ten made none.
 - **For tables with people:** these are bots only, and Nate's own games run much shorter. A 20-seat table can pass turn 100 now and then, which is what the vote to end on points is for.
+
+## Three strong spots without their head start (Jan 1, the loop's P4; Nate's call of Dec 30)
+
+All Marshals, standard fog, the same fresh seeds before (layout version 3) and after (version 4): `p4-sims.ts <table> <games> <3|4>`.
+Share of wins, per cent. "Unevenness" is the sum of each spot's squared gap from a fair share (0 is perfectly even).
+
+| Table (fair) | Games | The spot, before | After | Who wins more now | Unevenness, before and after |
+| --- | --- | --- | --- | --- | --- |
+| Rootholm 12 (8.3) | 250 | Brightfield 30 | 11 | Deepton 11 to 32 (Yewhurst 33 to 32) | 0.146, 0.149 |
+| Rootholm 12 (8.3), another 100 seeds | 100 | Brightfield 32 | 12 | Deepton 13 to 30, Yewhurst 25 to 34 | 0.115, 0.148 |
+| Rootholm 20 (5.0) | 100 | Brightfield 14 | 8 | Nettlehelm 9 to 12 | 0.044, 0.048 |
+| Krakenmere 13 (7.7) | 100 | Rookton 18 | 5 | Glenby 1 to 10, Winterhold 0 to 8 | 0.140, 0.088 |
+
+- **Each of the three spots now wins near its fair share, and Krakenmere 13 is clearly more even.** Game length doesn't change.
+- **Rootholm 12 isn't more even:** Brightfield's wins went to the two strong spots beside it, and they have head starts too
+  (Yewhurst +3 with a market and culture, Deepton +1). So do Fairfall (+4) and Nettlehelm (+1) on Rootholm 20, and Redstead (+4) on
+  Krakenmere 13. Nate was asked about three spots, so only those changed; the rest is P12 in the loop's queue.

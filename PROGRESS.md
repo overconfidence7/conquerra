@@ -1992,3 +1992,14 @@ Nate asked whether the orchestrator had tried the list itself. The mechanical it
 - **Waiting for Nate:** seven ideas (P5 to P11 in the queue, and on the build board).
 - **Next:** build what he has approved: the longer end vote on slow games, the colour-blind switch, his picked lines, and the bonus off three strong spots.
 - **No new database migration. Nothing deployed.**
+
+### Jan 1: the loop's first feature build: the four things Nate had approved
+- **Nate's answers:** yes to six of the playtest's seven ideas (P5 to P10). They're next in line.
+- **Ending a slow game by agreement:** on turns of an hour or more, the vote to end on points stays open until the turn's clock runs out. Anyone who still has to answer and isn't there gets a "your turn" notice that says a vote is waiting. The card folds away so you can plan, and whoever asked can take it back. The turn waits for the vote even if everyone has locked in, and one "Play on" lets it go.
+- **Colour-blind friendly,** a switch in Settings, off unless you turn it on: each House's pattern repeats over its land at every zoom, and the colours that looked alike move apart. The normal look hasn't changed.
+- **Eleven of the first lines a new player reads** are now the ones Nate picked.
+- **Three strong starting spots lost their bonus:** Brightfield (Rootholm with 12 or 20) and Rookton (Krakenmere with 13). Each now wins near its fair share. Krakenmere 13 is fairer for it. Rootholm 12 isn't, because two strong spots beside Brightfield took its wins, and they have bonuses too: that's a new question for Nate.
+- **Checked:** 162 test files, 1,644 tests, screenshots on a phone and a desktop, and a fresh agent's review (seven findings fixed, among them people who left after a vote was asked and were never told).
+- **Things to test (after the next deploy):** Settings, Colour-blind friendly, on and off, in the middle of a game. The land should get patterns and the map should stay where it was.
+- **Next:** testing round 3, then fixes (fair two-player games first).
+- **No new database migration. Nothing deployed.**

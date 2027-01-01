@@ -16,27 +16,12 @@ a session), L (more than one: split it). Take from the top. Ids never get reused
   4, 6 and 8 players for game length, seat fairness and swaps a turn, and bring Nate the numbers. Nothing changes in the game until he says so. Risk: longer games and more
   turtling. Recommended after P5 has been played, since a warning may be all it needs.
 
+- **P12. The other strong spots' head starts** (S; recommended yes). Found building P4: at the same three tables, five more strong spots carry one: Yewhurst (+3, a market,
+  culture) and Deepton (+1) on Rootholm 12, Fairfall (+4) and Nettlehelm (+1) on Rootholm 20, Redstead (+4) on Krakenmere 13. On Rootholm 12 the first two win
+  32% each where 8% is fair. Plan: layout version 5, the same way (`apps/sim/scripts/p4-strong-plain.ts`), 250 games a table before and after with `p4-sims.ts`; ships only where it's more even.
+
 ## Approved
 *Nate said yes. FEATURE sessions take these in order.*
-
-- **P2. Ending a long-turn game by agreement** (seen building F1; S). The vote to end an online game on points lasts a
-  minute, like the pause's. On 1, 8 and 24 hour turns people are rarely there in the same minute, and those games no
-  longer stop at turn 60. (a) **Recommended:** on turns of an hour or more the vote stays open until the turn's clock runs
-  out, and the "your turn" notice mentions it; (b) leave it at a minute, and friends agree a time in chat.
-  **Nate, Dec 29: yes, option (a).**
-- **P1. Colour-blind players can't tell some Houses apart** (QA2-04; S to M). Azure and Purpure look nearly the same to
-  the most common kind. (a) **Recommended:** a "colour-blind friendly" switch in Settings that draws each House's pattern
-  on its land and moves the closest colours apart, so the normal look stays as Nate chose it; (b) faint patterns for
-  everyone; (c) leave it.
-  **Nate, Dec 29: yes, option (a).**
-
-- **P3. Nate's picks from the first twenty lines a new player reads** (S). Eleven lines change to their alternative: 4, 5, 7, 8, 9, 10,
-  12, 14, 17, 18 and 19; the rest stay. The words: `docs/voice/lines-for-nate-s35.md`; the picks: `docs/voice/nate-picks-s35.md`.
-  The lobby's lines are in the start-up bundle, which has 0.1 KB left.
-  **Nate, Dec 30 (the build board).**
-- **P4. The head start comes off the three strong spots that carry one** (S to M): Rootholm 12's and 20's Brightfield, Krakenmere 13's
-  Rookton. As session 36's Step 0, item 3 describes (a new layout version, running games keep their deal, a by-spot run on each).
-  **Nate, Dec 30 (the build board): yes, take the bonus off.** It was waiting for session 36, which he has put off.
 
 *From playtest 1, evidence in `playtests/cycle-1.md`. P5, P6 and P7 first: they're about the same twenty minutes of a new player's life.*
 
@@ -108,6 +93,10 @@ he hasn't chosen otherwise.
 ## Done
 *Newest first: id, what, commit. REVIEW trims this.*
 
+- **P4. Brightfield (Rootholm 12 and 20) and Rookton (Krakenmere 13) start without a head start** (Jan 1, layout version 4)
+- **P3. Nate's eleven picks for the first lines a new player reads** (Jan 1, `b589e80`)
+- **P1. A colour-blind friendly switch in Settings** (Jan 1, `b589e80`, `8bed2eb`)
+- **P2. On turns of an hour or more, the vote to end a game stays open until the clock runs out** (Jan 1, `9c1e0cc`, `8bed2eb`)
 - **Playtest 1's two quick fixes:** you can ask to end the game again next turn; a tap on the phone's map no longer presses the sheet that opens under it
   (Dec 31, `a14a09b`)
 - **F2. The page's memory stays flat; a first visit is 3.2 MB, not 11.2; the lobby on its side; lists scroll by keyboard**

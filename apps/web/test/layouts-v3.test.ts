@@ -21,8 +21,8 @@ const seats = (n: number, people: number) => Array.from({ length: n }, (_, i) =>
 const weakOf = (l: { harder?: string[]; bonus?: Record<string, number> }) => new Set(l.harder ?? Object.keys(l.bonus ?? {}));
 
 describe("layout version 3: the strong spots, and Krakenmere 14 (session 35)", () => {
-  it("is the newest version; it marks the strong spots of every table 34b measured, and nothing else of them changes", () => {
-    expect(LAYOUT_VERSION).toBe(3);
+  it("marks the strong spots of every table 34b measured, and nothing else of them changes", () => {
+    expect(LAYOUT_VERSION).toBeGreaterThanOrEqual(3);
     for (const [id, byCount] of Object.entries(STRONG))
       for (const [n, strong] of Object.entries(byCount)) {
         const l = layoutFor(maps[id]!, Number(n), 3)!;
