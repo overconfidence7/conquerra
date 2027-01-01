@@ -17,7 +17,7 @@ export const LEARN_UI = {
   guided: "The guided first game",
   scenarios: "Scenarios",
   scenarioLine: "A set piece with a goal and no hints. A scenario file opens from Load a saved game, then Load a file.",
-  guidedLine: "A game against the bots, with three pointers on turn 1.",
+  guidedLine: "A real game against the bots. Three pointers on turn 1, then you're on your own.",
 } as const;
 
 /** Learn's last line (session 31): the guided first game, on purpose (it starts the lobby's game with the guide). */

@@ -47,6 +47,7 @@ import { music } from "../sound/music";
 import { ambience, closenessOf, waterInView } from "../sound/ambience";
 import { typicalTerritorySize } from "../map/zoom";
 import { houseOf } from "../map/houses";
+import { useHouseLook } from "../map/houseLook";
 import { namer } from "../logic/text";
 import { startBonusLine } from "../logic/turnWords";
 import { setGoalInView, useLesson } from "../tutorials/run";
@@ -140,6 +141,16 @@ function useCovered(active: boolean, phone: boolean, reserveSelPanel: boolean, s
 /** Online (session 26): "3f9a2c…e1d0", the start and end of the seed's fingerprint. */
 const shortHash = (h: string) => `${h.slice(0, 8)}…${h.slice(-6)}`;
 
+/** P1 (Nate, Dec 29): each House's pattern on its land, and the colours that look alike moved apart. */
+function LookSetting() {
+  const { on, set } = useHouseLook();
+  return (
+    <button className="menu-item" onClick={() => set(!on)} aria-pressed={on}>
+      Colour-blind friendly <span className="muted">{on ? "On" : "Off"}</span>
+    </button>
+  );
+}
+
 function Settings({ phone, online, tactical, onTactical, onFit, onReport, onSaves, onLeave, onResign, onAskPause, onAskEnd, onClose }: { phone: boolean; online: boolean; tactical: boolean; onTactical(): void; onFit(): void; onReport: (() => void) | null; onSaves(mode: "save" | "load"): void; onLeave(): void; onResign: (() => void) | null; onAskPause: (() => void) | null; onAskEnd: (() => void) | null; onClose(): void }) {
   const [credits, setCredits] = useState(false);
   // Session 31: in a lesson, leaving doesn't touch Continue (your own game).
@@ -157,6 +168,7 @@ function Settings({ phone, online, tactical, onTactical, onFit, onReport, onSave
       <button className="menu-item" onClick={onTactical} aria-pressed={tactical}>
         Tactical view <span className="muted">{tactical ? "On" : "Off"}</span>
       </button>
+      <LookSetting />
       <button className="menu-item" onClick={onFit}>
         Fit the whole map
       </button>
@@ -360,6 +372,8 @@ export function GameScreen() {
   const phone = useLayout().layout === "phone";
   const renderer = useRef<MapRenderer | null>(null);
   const [tactical, setTactical] = useState(readTactical);
+  // (Every panel here shows Houses in their colours: the switch draws them all again.)
+  useHouseLook((s) => s.on);
   const [settings, setSettings] = useState(false);
   // The replay moved itself to Light (it was running slowly): say so, once.
   const movedToLight = useFx((s) => s.movedToLight);

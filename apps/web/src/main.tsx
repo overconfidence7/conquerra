@@ -112,11 +112,19 @@ else if (LABS && lab === "known") void import("./lab/maps/KnownMap").then((m) =>
 else if (LABS && (lab === "bench" || lab === "houses")) void import("./lab/bench/Bench").then((m) => m.runBench(root));
 else if (LABS && lab === "sound") void import("./lab/sound/SoundBench").then((m) => m.runSoundBench(root));
 else {
-  createRoot(root).render(
-    <StrictMode>
-      <App />
-    </StrictMode>,
-  );
+  const show = () =>
+    createRoot(root).render(
+      <StrictMode>
+        <App />
+      </StrictMode>,
+    );
+  // The colour-blind friendly Houses (Settings) come before the first paint, if they're on.
+  let look = null;
+  try {
+    look = localStorage.getItem("conquerra.colourBlind");
+  } catch {}
+  if (look) void import("./map/houseLook").then(show, show);
+  else show();
   // Online (session 26): "?game=<id>" opens that online game (the online code loads only then).
   const game = new URLSearchParams(location.search).get("game");
   // Session 27: "?join=<code>", a friend's link to a table.

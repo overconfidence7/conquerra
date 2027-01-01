@@ -14,6 +14,7 @@ import type { MapScene } from "../types";
 import type { TextureBank } from "./bank";
 import { buildLabels, type MapLabels } from "./labels";
 import { RealmLayer } from "./realms";
+import { useHouseLook } from "../../map/houseLook";
 
 /** Session 30, blackout fog: a sea's or a range's name shows within this distance of land you've seen (map units). */
 const BLACKOUT_NAMES_NEAR = 110;
@@ -119,7 +120,7 @@ export class InfoLayer {
   onRealms: ((realms: { color: string; territories: (readonly Line[])[] }[]) => void) | null = null;
   readonly lines = new Graphics();
   readonly glow = new Graphics();
-  readonly realmLayer = new RealmLayer();
+  readonly realmLayer = new RealmLayer(useHouseLook.getState().on);
   /** Walls (session 20b): a ring round each wall's whole footprint in its House's colour, battlements from Mid in. */
   readonly walls = new Graphics();
   private wallRings: { color: number; outlines: Line[]; remembered: boolean }[] = [];
@@ -460,6 +461,7 @@ export class InfoLayer {
     if (gatesFar !== this.gatesFar) (this.gatesFar = gatesFar), (this.drawnScale = 0);
     if (this.scene && (this.drawnScale === 0 || Math.abs(Math.log(scale / this.drawnScale)) > 0.08)) {
       this.drawnScale = scale;
+      this.realmLayer.scaleMarks(1 / scale);
       this.drawLines(scale);
       this.drawArrows(scale);
       this.placeSites(scale);

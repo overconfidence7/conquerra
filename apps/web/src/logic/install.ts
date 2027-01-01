@@ -6,7 +6,7 @@
 export type InstallForm = "none" | "prompt" | "ios";
 
 export const INSTALL_TEXT = {
-  line: "Install Conquerra: it opens like an app.",
+  line: "Put Conquerra on your home screen. It opens like an app, no browser in the way.",
   install: "Install",
   ios: "In Safari, tap Share, then Add to Home Screen.",
   dismiss: "Not now",

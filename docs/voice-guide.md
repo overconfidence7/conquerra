@@ -33,7 +33,7 @@ Warm, direct and organized without being stiff. Plain-spoken: specifics over pol
 | Title cards and banners | **A sarcastic subline on a rival's misfortune, a broken deal, a comeback.** The player's own big loss gets a plain title, and the dry comment comes from their Leader in the report instead. | "House Azure is no more." Subline: "They had a good run. Mostly the running." |
 | Bots' deal answers, offers and broken-deal lines | **Sarcasm welcome**, in the personality's voice, the reason always in it | "You want to march through my land with that army. Bold. No." |
 | Leaders' lines | **It breathes:** sarcastic, self-deprecating, a running grudge | A straight report with the leader inside it, anchored to what really happened. |
-| Empty states, waiting, loading, the autosave line, the lobby's map and personality blurbs, Fate and Spoils flavour text | **Yes**, one dry beat | "No orders yet. The army is enjoying its day off." / "The bots are thinking. Some harder than others." |
+| Empty states, waiting, loading, the autosave line, the lobby's map and personality blurbs, Fate and Spoils flavour text | **Yes**, one dry beat | "No orders yet. The army has noticed." / "The bots are thinking. Some harder than others." |
 | Game over and the awards | **Full mode:** the awards read like an official royal audit (a frame too serious for the stakes) | "Most territories lost: Duke Varric, 23. A record, in its own way." |
 
 **The rules of the joke:**
@@ -110,7 +110,7 @@ It never undercuts the facts (what it took, what it lost), and it can needle its
 | Your Steward, gold handed back (another version) | (new) | Returning {n} gold. Don't spend it all in one place. Or do, it's only {n}. |
 | Your Steward, gold handed back (another version) | (new) | Here's {n} gold. Nothing out here worth building, and I know things have been tight at the palace. |
 | Title card subline, a House knocked out | House Azure is no more | House Azure is no more. Subline: "They had a good run. Mostly the running." |
-| Empty order queue | (new) | No orders yet. The army is enjoying its day off. |
+| Empty order queue | (new) | No orders yet. The army has noticed. |
 | Waiting for the bots | The bots are finishing the game… | The bots are thinking. Some harder than others. |
 | Award | (new) | Most territories lost: {name}, {n}. A record, in its own way. |
 | Defeat screen | Lady Morwen wins. 9 turns played. | Lady Morwen wins. 9 turns played, which is 9 more than nothing. |

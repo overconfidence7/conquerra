@@ -50,6 +50,7 @@ console.log(`Start-up bundle (what loads before the lobby):\n${rows.join("\n")}\
 // panels load with the game or the table).
 // QA session 1b: 401.4 (the store remembers which replay you saw, one main landmark, the small-button and hidden-text
 // rules; the CSP's strict-page module for Pixi loads with the map, not here).
+// Jan 1 (the loop): the end screen's styles moved out (ui/over.css), which left about 2.5 KB for the first game to come (P6).
 const ALLOWANCE_KB = 401.4;
 if (raw / 1024 > ALLOWANCE_KB) {
   console.log(`

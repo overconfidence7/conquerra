@@ -17,14 +17,14 @@ const capital = map.territories.find((t) => t.id === view.me.capital)!.name;
 
 describe("the start bonus, in words", () => {
   it("one line: the capital, the troops, why", () => {
-    expect(startBonusLine(view, namer(ctx, view).place)).toBe(`${capital} starts with 4 extra troops (an exposed spot).`);
+    expect(startBonusLine(view, namer(ctx, view).place)).toBe(`${capital} starts with 4 extra troops, because it's out in the open.`);
     const none = viewFor({ map: base, rules: defaultRules }, createGame({ map: base, rules: defaultRules }, { gameId: "g", seed: "words", players: [1, 2, 3, 4].map((i) => ({ id: `p${i}`, name: `P${i}` })) }), "p1");
     expect(startBonusLine(none, namer(ctx, none).place)).toBeNull();
   });
 
   it("the first turn's report opens with it; later reports don't", () => {
     const first = narrateTurn(ctx, [{ type: "turnStart", step: 0, turn: 1, seats: ["p1", "p2"] }], namer(ctx, view));
-    expect(first[0]!.text).toBe(`${capital} starts with 4 extra troops (an exposed spot).`);
+    expect(first[0]!.text).toBe(`${capital} starts with 4 extra troops, because it's out in the open.`);
     const later = narrateTurn(ctx, [{ type: "turnStart", step: 0, turn: 2, seats: ["p1", "p2"] }], namer(ctx, view));
     expect(later.some((l) => l.text.includes("extra troops"))).toBe(false);
   });
@@ -41,7 +41,7 @@ describe("the start bonus in the grouped report", () => {
   it("the first turn's report opens your news with it", async () => {
     const { groupReport } = await import("../src/logic/report");
     const g = groupReport(ctx, [{ type: "turnStart", step: 0, turn: 1, seats: ["p1", "p2"] }], namer(ctx, view));
-    expect(g.yours[0]!.text).toBe(`${capital} starts with 4 extra troops (an exposed spot).`);
+    expect(g.yours[0]!.text).toBe(`${capital} starts with 4 extra troops, because it's out in the open.`);
   });
 });
 
@@ -52,7 +52,7 @@ describe("everyone's head start on the first turn's report (session 33: a random
     expect(view.players.filter((p) => p.id !== "p1").map((p) => p.startBonus)).toEqual([4, 4, 4]);
     expect(headStartsLine(view)).toBe("Head starts for the exposed spots: P2 +4, P3 +4, P4 +4.");
     const g = groupReport(ctx, [{ type: "turnStart", step: 0, turn: 1, seats: ["p1", "p2"] }], namer(ctx, view));
-    expect(g.yours.map((l) => l.text).slice(0, 2)).toEqual([`${capital} starts with 4 extra troops (an exposed spot).`, "Head starts for the exposed spots: P2 +4, P3 +4, P4 +4."]);
+    expect(g.yours.map((l) => l.text).slice(0, 2)).toEqual([`${capital} starts with 4 extra troops, because it's out in the open.`, "Head starts for the exposed spots: P2 +4, P3 +4, P4 +4."]);
     const graded = { ...view, players: view.players.map((p, i) => ({ ...p, startBonus: [0, 2, 0, 5][i] })) };
     expect(headStartsLine(graded as typeof view)).toBe("Head starts for the exposed spots: P4 +5, P2 +2.");
     // A map with none: no line.
@@ -88,9 +88,9 @@ describe("the income head start, in words (session 33b: random map version 5's m
     const { headStartsLine } = await import("../src/logic/turnWords");
     const v = viewFor(mctx, ms, withMarket.id);
     const place = mctx.map.territories.find((t) => t.id === v.me.capital)!.name;
-    expect(startBonusLine(v, namer(mctx, v).place)).toBe(`${place} starts with 6 extra troops and a market (an exposed spot).`);
+    expect(startBonusLine(v, namer(mctx, v).place)).toBe(`${place} starts with 6 extra troops and a market, because it's out in the open.`);
     const g = groupReport(mctx, [{ type: "turnStart", step: 0, turn: 1, seats: ["p1", "p2"] }], namer(mctx, v));
-    expect(g.yours[0]!.text).toBe(`${place} starts with 6 extra troops and a market (an exposed spot).`);
+    expect(g.yours[0]!.text).toBe(`${place} starts with 6 extra troops and a market, because it's out in the open.`);
     const others = ms.players.filter((p) => p.id !== v.me.id).sort((x, y) => (y.startBonus ?? 0) - (x.startBonus ?? 0) || (x.name < y.name ? -1 : 1));
     const troops = others.filter((p) => p.startBonus).map((p) => `${p.name} +${p.startBonus}`);
     const markets = others.filter((p) => p.startBuilding).map((p) => p.name);
@@ -99,7 +99,7 @@ describe("the income head start, in words (session 33b: random map version 5's m
     // By hand: a market alone, and culture (a setting the sim tried).
     const j = v.players.findIndex((p) => p.id !== v.me.id);
     const hand = { ...v, me: { ...v.me, startBonus: undefined, startBuilding: "market" as const }, players: v.players.map((p, i) => ({ ...p, startBonus: i === j ? 6 : 0, startBuilding: i === j ? ("market" as const) : undefined, startCulture: i === j ? 1 : undefined })) };
-    expect(startBonusLine(hand, () => "Stoneshire")).toBe("Stoneshire starts with a market (an exposed spot).");
+    expect(startBonusLine(hand, () => "Stoneshire")).toBe("Stoneshire starts with a market, because it's out in the open.");
     expect(headStartsLine(hand)).toBe(`Head starts for the exposed spots: ${v.players[j]!.name} +6. ${v.players[j]!.name} also starts with a market and a level of culture.`);
     // Two with a market: one sentence for both; none with troops: no "also".
     const two = { ...hand, players: hand.players.map((p) => (p.id === v.me.id ? p : { ...p, startBonus: 0, startBuilding: "market" as const, startCulture: 1 })) };

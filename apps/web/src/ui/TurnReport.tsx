@@ -32,7 +32,7 @@ export function ReportBody({ ctx, view, report }: { ctx: GameContext; view: Play
       <GuideReportLine />
       <section className="report-group">
         <h3>Your gains and losses</h3>
-        {g.yours.length ? <Lines lines={g.yours} /> : <p className="muted small">Nothing happened to you this turn.</p>}
+        {g.yours.length ? <Lines lines={g.yours} /> : <p className="muted small">Nothing happened to you this turn. Enjoy it while it lasts.</p>}
       </section>
       {!!report.voices?.length && (
         <section className="report-group voices">

@@ -28,7 +28,7 @@ describe("the Install line (session 35)", () => {
   });
 
   it("its words are in the voice: the line the brief gave, Safari's two steps by their own names", () => {
-    expect(INSTALL_TEXT.line).toBe("Install Conquerra: it opens like an app.");
+    expect(INSTALL_TEXT.line).toBe("Put Conquerra on your home screen. It opens like an app, no browser in the way.");
     expect(INSTALL_TEXT.ios).toBe("In Safari, tap Share, then Add to Home Screen.");
     for (const text of Object.values(INSTALL_TEXT)) expect(problems({ file: "install.ts", text, speaker: false })).toEqual([]);
   });

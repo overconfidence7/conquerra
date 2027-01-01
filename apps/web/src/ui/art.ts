@@ -46,7 +46,7 @@ export function useArtUrl(name: string | null): string | null {
 
 /** A House's shield (colour plus pattern), as an image URL. */
 export function useShield(house: House): string | null {
-  const key = `shield:${house.name}`;
+  const key = `shield:${house.name}${house.color}`;
   const [url, setUrl] = useState<string | null>(null);
   useEffect(() => {
     let live = true;

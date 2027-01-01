@@ -9,10 +9,10 @@ export type GuideStep = "capital" | "recruit" | "lock" | "report";
 export const useGuide = create<{ step: GuideStep | null; turn: number }>(() => ({ step: null, turn: 0 }));
 
 export const GUIDE_TEXT = {
-  capital: "This is your capital. Tap it.",
-  recruit: "Recruit here: 2 gold a troop.",
+  capital: "This is your capital. Tap it to see what it can do.",
+  recruit: "Recruit here. Troops cost 2 gold each, and you have gold.",
   lock: "Lock in when you're ready. Everyone's orders happen at once.",
-  report: "Your first turn's report: what you saw, what happened, and what your leaders say.",
+  report: "Your first report: what happened, what you saw, and what your leaders think of it.",
   skip: "Skip the guide",
 } as const;
 

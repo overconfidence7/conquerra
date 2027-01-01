@@ -7,6 +7,7 @@ import { TerritoryCard } from "./TerritoryCard";
 import type { MapRenderer, MapScene, OrderArrow } from "../render/types";
 import { exposeHook } from "../debugHooks";
 import { firstFocus, isArrow, nextTerritory, spokenTerritory } from "../map/mapKeys";
+import { useHouseLook } from "../map/houseLook";
 import { useGame } from "../store";
 import "./mapKeys.css";
 
@@ -132,6 +133,9 @@ export function MapView({ ctx, view, queue, selected, draft, showTargets, glow =
   const live = useRef({ onTap, onBackground, scene, onViewMoved, insets, tactical });
   live.current = { onTap, onBackground, scene, onViewMoved, insets, tactical };
 
+  // (The colour-blind friendly switch changes every House's colour and marks: the map is made afresh, where you left it.)
+  const look = useHouseLook((s) => s.on);
+  const lastCam = useRef<{ x: number; y: number; scale: number; look: boolean } | null>(null);
   useEffect(() => {
     const el = host.current!;
     let cancelled = false;
@@ -178,18 +182,28 @@ export function MapView({ ctx, view, queue, selected, draft, showTargets, glow =
       exposeHook("__conquerraMap", r);
       setKind(r.kind);
       r.setScene(live.current.scene);
+      const was = lastCam.current;
+      if (was && was.look !== look) {
+        const { cam, vp } = r.viewState();
+        r.glideTo({ ...cam, scale: was.scale, x: vp.width / 2 - was.x * was.scale, y: vp.height / 2 - was.y * was.scale }, 1);
+      }
+      lastCam.current = null;
       // Loop F2: once all of it has arrived, keep this map for playing offline.
       // (An online game can't be played offline, so it fetches nothing for it.)
       if (!useGame.getState().online) void Promise.all([import("../offline"), r.settled]).then(([m]) => m.keepForOffline(ctx.map.id));
     })();
     return () => {
       cancelled = true;
+      if (made) {
+        const { cam, vp } = made.viewState();
+        lastCam.current = { x: (vp.width / 2 - cam.x) / cam.scale, y: (vp.height / 2 - cam.y) / cam.scale, scale: cam.scale, look };
+      }
       made?.destroy();
       renderer.current = null;
     };
     // One renderer per map; everything else is passed through setScene.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ctx.map]);
+  }, [ctx.map, look]);
 
   useEffect(() => {
     renderer.current?.setScene(scene);

@@ -1,5 +1,6 @@
 import type { GameContext, PlayerView } from "@conquerra/engine";
 import { useEffect, useRef } from "react";
+import { useHouseLook } from "../map/houseLook";
 import { houseOf } from "../map/houses";
 import { isUnknown, territoryStatus } from "../map/status";
 
@@ -19,6 +20,7 @@ export function Minimap({ ctx, view, rect, onJump }: { ctx: GameContext; view: P
   const over = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const g = ctx.map.geometry!;
+  const look = useHouseLook((s) => s.on);
 
   // Fit the map into the box, keeping its shape.
   const fit = () => {
@@ -85,7 +87,7 @@ export function Minimap({ ctx, view, rect, onJump }: { ctx: GameContext; view: P
       x.restore();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view, ctx.map]);
+  }, [view, ctx.map, look]);
 
   useEffect(() => {
     const c = over.current;

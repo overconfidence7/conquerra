@@ -74,7 +74,7 @@ export function Panel(props: Props) {
   if (props.selected) return <TerritoryPanel {...props} selected={props.selected} />;
   return (
     <div className="panel hint">
-      <p>Tap one of your territories, then a neighbour to move or attack.</p>
+      <p>Tap your land, then a neighbour: that's a move, or an attack if someone lives there.</p>
       <p className="muted small">Or use the round buttons: Recruit is one tap.</p>
     </div>
   );

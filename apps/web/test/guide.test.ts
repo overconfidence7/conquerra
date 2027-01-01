@@ -71,10 +71,10 @@ describe("the guided first game (session 31)", () => {
   });
 
   it("the words, as written, and where they show", () => {
-    expect(GUIDE_TEXT.capital).toBe("This is your capital. Tap it.");
-    expect(GUIDE_TEXT.recruit).toBe("Recruit here: 2 gold a troop.");
+    expect(GUIDE_TEXT.capital).toBe("This is your capital. Tap it to see what it can do.");
+    expect(GUIDE_TEXT.recruit).toBe("Recruit here. Troops cost 2 gold each, and you have gold.");
     expect(GUIDE_TEXT.lock).toBe("Lock in when you're ready. Everyone's orders happen at once.");
-    expect(GUIDE_TEXT.report).toBe("Your first turn's report: what you saw, what happened, and what your leaders say.");
+    expect(GUIDE_TEXT.report).toBe("Your first report: what happened, what you saw, and what your leaders think of it.");
     expect(GUIDE_TEXT.skip).toBe("Skip the guide");
     expect(src("ui/GameScreen.tsx")).toContain("<Guide />");
     expect(src("ui/TurnReport.tsx")).toContain("<GuideReportLine />");

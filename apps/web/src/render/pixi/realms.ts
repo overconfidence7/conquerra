@@ -1,5 +1,6 @@
 import type { Line } from "@conquerra/content";
-import { Container, Graphics } from "pixi.js";
+import { Container, Graphics, Texture, TilingSprite } from "pixi.js";
+import { landPattern, TILE, TILE_ON_SCREEN } from "../../art/landPattern";
 import { destroyDeep } from "./destroy";
 import { hexNum, type House } from "../../map/houses";
 import { dashes } from "../../map/shapes";
@@ -11,6 +12,8 @@ import { dashes } from "../../map/shapes";
  *  - instead of a flat tint, a wash of the House colour fades inward from the border (about 15 map units): the world
  *    layer's display shader paints it (houseTint in shaders.ts), so the House's hue survives any ground;
  *  - selection is a pulsing gold double rule just outside the band;
+ *  - with "Colour-blind friendly" on, the House's own pattern repeats over its land, the same size on screen at any zoom
+ *    (and on the Tactical map, which has no bands);
  *  - remembered land (in the fog) gets a faint dashed line in the last-seen owner's colour.
  * Built only from territory outlines, so it works unchanged on any map.
  */
@@ -34,6 +37,8 @@ interface Realm extends RealmInput {
   root: Container;
   band: Graphics;
   mask: Graphics;
+  /** The House's pattern over its land (colour-blind friendly). */
+  marks: TilingSprite | null;
   /** The zoom its band was last drawn for (0: not yet). */
   drawnPx: number;
 }
@@ -49,7 +54,11 @@ export class RealmLayer {
   private selMask = new Graphics();
   private selected: Rings | null = null;
 
-  constructor() {
+  private tiles = new Map<string, Texture>();
+  private bands = true;
+  private px = 1;
+
+  constructor(private patterned = false) {
     this.selection.addChild(this.selRule, this.selMask);
     this.selection.setMask({ mask: this.selMask, inverse: true });
     // Its own render group (session 21): the pulse changes its alpha every frame, which would otherwise make Pixi
@@ -72,11 +81,41 @@ export class RealmLayer {
         ring(mask, t[0]!).fill(0xffffff);
         for (const hole of t.slice(1)) ring(mask, hole).cut();
       }
+      const marks = this.marksFor(r);
+      band.visible = this.bands;
+      if (marks) root.addChild(marks);
       root.addChild(band, mask);
       root.mask = mask;
-      return { ...r, root, band, mask, drawnPx: 0 };
+      return { ...r, root, band, mask, marks, drawnPx: 0 };
     });
     this.realms.forEach((r, i) => this.root.addChildAt(r.root, i));
+  }
+
+  /** The pattern over one realm: a repeating picture over its bounds (the realm's mask keeps it on the land). */
+  private marksFor(r: RealmInput): TilingSprite | null {
+    if (!this.patterned || r.house.pattern === "plain") return null;
+    let tile = this.tiles.get(r.house.name);
+    if (!tile) this.tiles.set(r.house.name, (tile = Texture.from(landPattern(r.house.pattern, r.house.glow))));
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const t of r.territories) {
+      const l = t[0]!;
+      for (let i = 0; i < l.length; i += 2) {
+        x0 = Math.min(x0, l[i]!), x1 = Math.max(x1, l[i]!);
+        y0 = Math.min(y0, l[i + 1]!), y1 = Math.max(y1, l[i + 1]!);
+      }
+    }
+    const marks = new TilingSprite({ texture: tile, width: x1 - x0, height: y1 - y0, alpha: 0.6 });
+    marks.position.set(x0, y0);
+    // (Counted from the map's corner, so the marks stay put when a capture changes the realm's bounds.)
+    marks.tilePosition.set(-x0, -y0);
+    marks.tileScale.set((TILE_ON_SCREEN * this.px) / TILE);
+    return marks;
+  }
+
+  /** The zoom changed: the marks keep their size on screen. */
+  scaleMarks(px: number) {
+    this.px = px;
+    for (const r of this.realms) r.marks?.tileScale.set((TILE_ON_SCREEN * px) / TILE);
   }
 
   setRemembered(list: { house: House; rings: Rings }[]) {
@@ -132,11 +171,16 @@ export class RealmLayer {
     this.selection.alpha = 0.72 + 0.28 * Math.sin(seconds * 3.4);
   }
 
+  /** The Tactical map draws its own flat land and borders: only the marks stay. */
   set visible(v: boolean) {
-    this.root.visible = v;
+    this.bands = v;
+    this.ink.visible = this.remembered.visible = this.selection.visible = v;
+    for (const r of this.realms) r.band.visible = v;
+    this.root.visible = v || this.patterned;
   }
 
   destroy() {
     destroyDeep(this.root);
+    for (const t of this.tiles.values()) t.destroy(true);
   }
 }

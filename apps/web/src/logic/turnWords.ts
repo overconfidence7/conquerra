@@ -37,14 +37,14 @@ function startExtras(p: { startBuilding?: string; startCulture?: number }): stri
 }
 
 /**
- * The start bonus (session 23), in a line: "Rookhome starts with 4 extra troops (an exposed spot)." Session 33b: and
- * its market ("Stoneshire starts with 6 extra troops and a market (an exposed spot)."). Null without one. (Moved here
+ * The start bonus (session 23), in a line: "Rookhome starts with 4 extra troops, because it's out in the open." Session 33b: and
+ * its market ("Stoneshire starts with 6 extra troops and a market, because it's out in the open."). Null without one. (Moved here
  * from text.ts in 33b: only the game screen uses it.)
  */
 export function startBonusLine(view: PlayerView, place: (id: string) => string): string | null {
   const n = view.me.startBonus ?? 0;
   const what = [...(n > 0 ? [`${n} extra troop${n === 1 ? "" : "s"}`] : []), ...startExtras(view.me)];
-  return what.length ? `${place(view.me.capital)} starts with ${andList(what)} (an exposed spot).` : null;
+  return what.length ? `${place(view.me.capital)} starts with ${andList(what)}, because it's out in the open.` : null;
 }
 
 /**
