@@ -64,6 +64,7 @@ import { councilTurn } from "../logic/council";
 import { chatVoiceOf, tableTalk, type ChatBot } from "./botChat";
 import { BOT_NAMES } from "./names";
 import { RoomRefusal } from "./refusal";
+import { isLongTurn } from "../logic/longTurn";
 import { DEFAULT_HOUSE } from "../map/houses";
 import { NOTE_MAX, type BotChoice, type BotLevel, type HostStart, type HostUpdate, type LobbySettings, type PeopleOffer, type SeatInfo, type TurnReport } from "./protocol";
 
@@ -257,7 +258,8 @@ export const PAUSE_TEXT = {
 /**
  * The loop's F1 (Nate, Dec 15): online games have no turn limit. They end when one House is left, or when everyone still
  * playing agrees to end it on points. The ask works as the pause's: a minute to answer, one at a time, and one ask a
- * person a turn. `asked`: who has asked this turn.
+ * person a turn. `asked`: who has asked this turn. On turns of an hour or more (P2; Nate, Dec 29) people are rarely there
+ * in the same minute, so the vote stays open until the turn's clock runs out.
  */
 export const END_VOTE_MS = PAUSE_VOTE_MS;
 export interface EndState {
@@ -1544,7 +1546,8 @@ export class LocalGame {
 
   /**
    * Nothing to wait for this turn: everyone still playing has locked in, and no vote to end the game is open (the turn
-   * waits for it, a minute at most: locking in right after asking must not throw the question away).
+   * waits for it, a minute at most, or on long turns until its clock runs out: locking in right after asking must not
+   * throw the question away, and one "Play on" lets the turn go).
    */
   private allIn(): boolean {
     const v = this.endState.vote;
@@ -1568,8 +1571,9 @@ export class LocalGame {
     if (this.pauseState.vote || this.pauseState.paused || this.endState.vote) return { error: END_TEXT.busy };
     if (this.endState.asked.includes(by)) return { error: END_TEXT.asked };
     if (!alone && this.living.length === 1) return { error: END_TEXT.alone };
-    // (The vote is over when the turn is, if that's sooner than its minute.)
-    this.endState = { asked: [...this.endState.asked, by], vote: { by, endsAt: Math.min(this.now() + END_VOTE_MS, this.deadline ?? Infinity), yes: [by] } };
+    // (The vote is over when the turn is, if that's sooner than its minute; on a long turn it has the whole turn.)
+    const closes = isLongTurn(this.turnMs) ? Infinity : this.now() + END_VOTE_MS;
+    this.endState = { asked: [...this.endState.asked, by], vote: { by, endsAt: Math.min(closes, this.deadline!), yes: [by] } };
     return { news: this.settleEnd() ?? { kind: "asked" } };
   }
 

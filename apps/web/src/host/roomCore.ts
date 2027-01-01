@@ -12,6 +12,7 @@ import { SAFETY_LIMITS, SAFETY_TEXT } from "./safetyText";
 import { CHAT_TEXT, ChatRoom, type ChatBotSeat, type ChatSeat } from "./chatRoom";
 import { ASK_TEXT, botReply, groupAnswer, offerAnswered, sayOptions, tableTalk, youAndBot } from "./botChat";
 import { lines } from "@conquerra/content/lines";
+import { isLongTurn } from "../logic/longTurn";
 import { REPORT_REASONS, type ChatAct, type ChatSync, type ChatView, type EndView, type HostUpdate, type OfferEnd, type LobbySettings, type PauseView, type ReportReason, type RoomMessage, type RoomRequest, type RoomStart, type TableAct, type TableView } from "./protocol";
 
 /**
@@ -62,7 +63,7 @@ export interface RoomIO {
    * Session 29: "your turn" for these accounts (their page isn't open as the window opens): a push, and in a long game
    * an email if they asked. The room's shell sends it in the background (never holding up a turn).
    */
-  notify?(n: { gameId: string; turn: number; map: string; users: string[]; turnSeconds: number }): void;
+  notify?(n: { gameId: string; turn: number; map: string; users: string[]; turnSeconds: number; vote?: true }): void;
   /**
    * Session 34: abuse limits, kept in the database by the room's shell. `blocksOf`: the accounts this account blocked
    * (read on hello). `block`: add one. `report`: keep a reported line and send it to Nate; the sentence why not (the
@@ -173,6 +174,8 @@ interface Meta {
   seen: Record<PlayerId, number>;
   /** Session 29: the last turn each seat was told "your turn" (once a turn). */
   notified?: Record<PlayerId, number>;
+  /** The last turn each seat was told a vote to end the game was waiting for it (long turns; once a turn). */
+  voteTold?: Record<PlayerId, number>;
 }
 
 /** Session 29: what the bots in the chat answer when they can't (the voice guide applies). */
@@ -885,6 +888,29 @@ export class RoomCore {
     this.io.notify({ gameId: meta.gameId, turn: g.turn, map: g.ctx.map.name, users, turnSeconds: g.turnSeconds ?? 0 });
   }
 
+  /**
+   * P2 (Nate, Dec 29): on long turns the vote to end the game stays open until the turn's clock runs out, so whoever is
+   * still to answer and isn't here gets another "your turn" that says so (once a turn each, locked in or not).
+   */
+  private notifyVote() {
+    const g = this.g;
+    const meta = this.meta!;
+    const vote = g.endInfo.vote;
+    if (!vote || g.over || !this.io.notify || !this.tableRec || !isLongTurn((g.turnSeconds ?? 0) * 1000)) return;
+    const open = new Set(this.io.users());
+    const users: string[] = [];
+    for (const seat of g.playingIds) {
+      const user = this.userOf(seat);
+      if (!user || g.isOut(seat) || vote.yes.includes(seat) || open.has(user) || (meta.voteTold?.[seat] ?? 0) >= g.turn) continue;
+      (meta.voteTold ??= {})[seat] = g.turn;
+      users.push(user);
+    }
+    if (!users.length) return;
+    this.writing = this.writing.then(() => this.store.put("meta", meta)).catch(() => undefined);
+    this.io.log(`game ${meta.gameId}: "a vote is waiting" (turn ${g.turn}) for ${users.length} ${users.length === 1 ? "person" : "people"}`);
+    this.io.notify({ gameId: meta.gameId, turn: g.turn, map: g.ctx.map.name, users, turnSeconds: g.turnSeconds ?? 0, vote: true });
+  }
+
   /** The seed's hash, and the seed itself once the game is over. */
   private fair() {
     return { seedHash: this.meta!.seedHash, ...(this.game?.over ? { seed: this.meta!.seed } : {}) };
@@ -1026,6 +1052,7 @@ export class RoomCore {
           if ("error" in done) throw new RoomRefusal(done.error);
           this.reply(seat, { id: req.id, ok: true, end: this.endView(seat, done.news) });
           this.tellEnd(done.news, seat);
+          if (done.news?.kind === "asked") this.notifyVote();
           this.goOn();
           return;
         }

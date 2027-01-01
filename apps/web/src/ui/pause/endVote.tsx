@@ -3,6 +3,7 @@ import { create } from "zustand";
 import type { PlayerView } from "@conquerra/engine";
 import type { EndAct, EndView } from "../../host/protocol";
 import { useGame } from "../../store";
+import { isLongTurn } from "../../logic/longTurn";
 import { Frame } from "../Frame";
 import { list, nameIn, useLeft } from "./pause";
 
@@ -16,10 +17,13 @@ import { list, nameIn, useLeft } from "./pause";
 export const END_UI = {
   score: "The highest score wins: 1 for each territory, 3 for each full province and 1 for every 10 gold (your leaders' purses count).",
   ask: "End the game here, on points? It ends only if everyone still playing agrees within a minute, and you can ask once a turn.",
+  askLong: "End the game here, on points? It ends only if everyone still playing agrees before the turn's clock runs out. Anyone who's away is told. You can ask once a turn.",
   askAlone: "End the game here, on points? You're the only person still playing, so it ends as soon as you say so.",
   asked: "You've asked this turn. You can ask again next turn.",
   asks: (who: string) => `${who} asks to end the game here, on points. If everyone agrees, it's over.`,
   waiting: (yes: string, waiting: string) => `The vote to end the game: ${yes} agreed. Waiting for ${waiting}.`,
+  holds: "The turn waits for the vote, even if everyone has locked in.",
+  folded: (left: string) => `Vote on ending the game: ${left} left`,
   agreed: (who: string) => `${who} agreed too.`,
   no: (who: string) => `${who} voted to play on, so the game goes on.`,
   youNo: "You voted to play on, so the game goes on.",
@@ -51,7 +55,11 @@ export function EndCard({ top }: { top: number }) {
   const { view: e, asking, act } = useEndVote();
   const view = useGame((s) => s.view);
   const people = useGame((s) => s.people);
+  const clock = useGame((s) => s.clock);
+  const long = isLongTurn(clock?.turnMs);
   const [busy, setBusy] = useState(false);
+  // A vote can be open for hours on a long turn: its card folds to one line, so you can see the map and plan.
+  const [folded, setFolded] = useState<string | null>(null);
   const left = useLeft(e?.vote?.endsAt);
   // (Your own question is for the turn you opened it in.)
   const turn = view?.turn;
@@ -68,12 +76,25 @@ export function EndCard({ top }: { top: number }) {
   if (e?.vote) {
     const { by, yes } = e.vote;
     const agreed = yes.filter((id) => id !== by);
+    const key = `${view.turn}:${by}`;
+    if (long && folded === key && (e.vote.waiting.includes(me) || yes.includes(me)))
+      return (
+        <button className="vote-folded small" style={{ position: "absolute", zIndex: 41, right: 8, top }} onClick={() => setFolded(null)}>
+          {END_UI.folded(left)}
+        </button>
+      );
+    const fold = long && (
+      <button className="link small" onClick={() => setFolded(key)}>
+        {e.vote.waiting.includes(me) ? "Decide later" : "Hide"}
+      </button>
+    );
     if (e.vote.waiting.includes(me))
       return (
         <Frame className="slim notice pause-card" style={tall} role="alertdialog" label="A vote to end the game">
           <p className="small">{END_UI.asks(capital(nameIn(view, e.vote.by)))}</p>
           {agreed.length > 0 && <p className="small">{END_UI.agreed(capital(list(agreed.map((id) => nameIn(view, id)))))}</p>}
           <p className="small muted">{END_UI.score}</p>
+          {long && <p className="small muted">{END_UI.holds}</p>}
           <div className="dialog-actions">
             <button disabled={busy} onClick={() => run({ do: "yes", turn: view.turn, by })}>
               End it on points
@@ -81,6 +102,7 @@ export function EndCard({ top }: { top: number }) {
             <button disabled={busy} onClick={() => run({ do: "no", turn: view.turn, by })}>
               Play on
             </button>
+            {fold}
             <span className="muted small">{left}</span>
           </div>
         </Frame>
@@ -91,6 +113,7 @@ export function EndCard({ top }: { top: number }) {
           <p className="small">
             {END_UI.waiting(capital(list(e.vote.yes.map((id) => nameIn(view, id)))), list(e.vote.waiting.map((id) => nameIn(view, id))))} <span className="muted" aria-hidden>{left}</span>
           </p>
+          {fold}
         </Frame>
       );
     return null;
@@ -99,7 +122,7 @@ export function EndCard({ top }: { top: number }) {
   const alone = !(people ?? []).some((id) => id !== me && view.players.find((p) => p.id === id)?.eliminatedTurn === null);
   return (
     <Frame className="slim notice pause-card" style={tall} role="dialog" label="End the game on points">
-      <p className="small">{e?.asked ? END_UI.asked : alone ? END_UI.askAlone : END_UI.ask}</p>
+      <p className="small">{e?.asked ? END_UI.asked : alone ? END_UI.askAlone : long ? END_UI.askLong : END_UI.ask}</p>
       {!e?.asked && <p className="small muted">{END_UI.score}</p>}
       <div className="dialog-actions">
         <button disabled={busy || !!e?.asked} onClick={() => (useEndVote.setState({ asking: false }), run({ do: "ask", turn: view.turn, ...(alone ? { alone: true as const } : {}) }))}>

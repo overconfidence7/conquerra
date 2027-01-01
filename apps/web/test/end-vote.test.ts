@@ -17,9 +17,9 @@ const pushesOf = (msgs: RoomMessage[]): HostUpdate[] => msgs.flatMap((m) => ("pu
 const errorOf = (m: RoomMessage | null) => (m && !m.ok ? m.error : null);
 
 /** Nate, Kit and Wren (or fewer) with a bot or two, in turn 2's planning window. */
-async function table(people: 1 | 2 | 3 = 2, opts: { store?: ReturnType<typeof memoryRoomStore>; turn?: 1 | 2 } = {}) {
-  const t = testRoom(opts.store);
-  await t.room.createTable({ gameId: "endvote", code: "endv0tet4b", settings: { ...settings, bots: 3 }, seed: "end-on-points", host: hostSeat(NATE, 0) });
+async function table(people: 1 | 2 | 3 = 2, opts: { store?: ReturnType<typeof memoryRoomStore>; turn?: 1 | 2; turnSeconds?: number; notify?: boolean } = {}) {
+  const t = testRoom(opts.store, undefined, { notify: opts.notify });
+  await t.room.createTable({ gameId: "endvote", code: "endv0tet4b", settings: { ...settings, bots: 3, ...(opts.turnSeconds ? { turnSeconds: opts.turnSeconds } : {}) }, seed: "end-on-points", host: hostSeat(NATE, 0) });
   if (people > 1) await t.act(KIT, { do: "sit", house: 3, leadersRun: true });
   if (people > 2) await t.act(WREN, { do: "sit", house: 5, leadersRun: true });
   await t.act(NATE, { do: "start", withBots: true });
@@ -272,6 +272,62 @@ describe("ending by agreement", () => {
     expect(woke.alarm()).toBe(t.now() + END_VOTE_MS);
     await woke.ask("p2", { type: "end", act: { do: "yes", turn: 2, by: "p1" } });
     expect(woke.room.table!.fullState.endReason).toBe("agreed");
+  });
+});
+
+describe("long turns (P2; Nate, Dec 29): the vote stays open until the turn's clock runs out", () => {
+  const HOUR = 3_600_000;
+
+  it("an hour later the answer still counts; a 10-minute turn keeps the minute", async () => {
+    const t = await table(2, { turnSeconds: 8 * 3600 });
+    const due = t.g.nextDeadline!;
+    await t.end("p1", "ask");
+    expect(t.g.endInfo.vote!.endsAt).toBe(due);
+    expect(t.alarm()).toBe(due);
+    t.advance(HOUR);
+    await t.tick();
+    expect(endsOf(t.inbox(KIT.user)).at(-1)!.vote).toMatchObject({ by: "p1", waiting: ["p2"], endsAt: due });
+    await t.end("p2", "yes");
+    expect(t.g.fullState.endReason).toBe("agreed");
+    const short = await table(2, { turnSeconds: 600 });
+    await short.end("p1", "ask");
+    expect(short.g.endInfo.vote!.endsAt).toBe(short.now() + END_VOTE_MS);
+  });
+
+  it("locked in, the turn waits for it: a Play on lets it go at once; silence ends with the clock", async () => {
+    const t = await table(2, { turnSeconds: 3600 });
+    await t.end("p1", "ask");
+    await t.lockAll();
+    t.advance(HOUR / 4);
+    await t.tick();
+    expect(t.g.turn).toBe(2);
+    await t.end("p2", "no");
+    expect(t.g.turn).toBe(3);
+    t.advance(t.g.windowOpensAt! - t.now());
+    await t.end("p1", "ask");
+    await t.lockAll();
+    t.advance(t.g.nextDeadline! - t.now());
+    await t.tick();
+    expect(t.g.turn).toBe(4);
+    expect(t.g.over).toBe(false);
+    expect(t.g.endInfo).toEqual({ asked: [] });
+  });
+
+  it("whoever is away and still to answer is told once a turn, locked in or not; on short turns nobody is", async () => {
+    const t = await table(3, { turnSeconds: 24 * 3600, notify: true });
+    await t.ask("p2", { type: "lockIn", orders: [], turn: 2 });
+    t.leave(KIT);
+    t.notices.length = 0;
+    await t.end("p1", "ask");
+    expect(t.notices).toEqual([{ gameId: "endvote", turn: 2, map: "Embervale", users: [KIT.user], turnSeconds: 24 * 3600, vote: true }]);
+    await t.end("p3", "no");
+    await t.end("p3", "ask");
+    expect(t.notices).toHaveLength(1);
+    const short = await table(3, { notify: true });
+    short.leave(KIT);
+    short.notices.length = 0;
+    await short.end("p1", "ask");
+    expect(short.notices.filter((n) => n.vote)).toEqual([]);
   });
 });
 

@@ -160,6 +160,19 @@ describe("your turn, sent (session 29)", () => {
     const body = m.raw.split("\r\n\r\n").slice(1).join("\r\n\r\n");
     expect(m.raw).toContain("Content-Type: text/plain; charset=utf-8");
     expect(body.split("\r\n").filter(Boolean)).toEqual(["Your turn in Conquerra: Embervale, turn 12", "https://conquerra.overconfidenceonline.com/?game=g123", TURN_TEXT.emailOff]);
+    // A vote waiting for them (long turns): one more line, nobody's name.
+    const v = turnEmail("nate@example.com", "Embervale", 12, "g123", 1_800_000_000_000, true).raw.split("\r\n\r\n").slice(1).join("\r\n\r\n");
+    expect(v.split("\r\n").filter(Boolean)).toEqual(["Your turn in Conquerra: Embervale, turn 12", TURN_TEXT.vote, "https://conquerra.overconfidenceonline.com/?game=g123", TURN_TEXT.emailOff]);
+  });
+
+  it("a push about a vote says so after the turn", async () => {
+    const { d1: db, db: raw } = d1();
+    const phone = await fakeBrowser();
+    raw.exec("INSERT INTO users (id, email, name, created) VALUES ('u1', 'nate@example.com', 'Nate', 0)");
+    raw.prepare("INSERT INTO push_subs (endpoint, user, p256dh, auth, made) VALUES (?, 'u1', ?, ?, 0)").run(phone.sub.endpoint, phone.sub.p256dh, phone.sub.auth);
+    const sent: Request[] = [];
+    await notifyTurn({ ...notice(["u1"], LONG_TURN_S), vote: true }, { db, vapid: await testVapid(), fetch: async (req) => (sent.push(req), new Response(null, { status: 201 })), mail: null, now: 1_800_000_000_000, log: () => undefined });
+    expect(JSON.parse(await phone.read(new Uint8Array(await sent[0]!.arrayBuffer()))).body).toBe(`Embervale, turn 12. ${TURN_TEXT.vote}`);
   });
 });
 

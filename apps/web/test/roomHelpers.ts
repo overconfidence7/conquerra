@@ -33,7 +33,7 @@ export const hostSeat = (who: Who, house = 0): Sitter => ({ user: who.user, name
 export function testRoom(store = memoryRoomStore(), start = 1_000_000, opts: { notify?: boolean; safety?: RoomIO["safety"] } = {}) {
   let now = start;
   /** Session 29: "your turn" notices the room asked its shell to send (only with `notify`). */
-  const notices: { gameId: string; turn: number; map: string; users: string[]; turnSeconds: number }[] = [];
+  const notices: { gameId: string; turn: number; map: string; users: string[]; turnSeconds: number; vote?: true }[] = [];
   const inbox = new Map<string, RoomMessage[]>();
   const offline = new Set<string>();
   /** Accounts with a page open (they've sent the room something and aren't offline). */
