@@ -6,7 +6,7 @@
 - **Cycle:** 1
 - **Step:** FEATURE
 - **Sessions started on this step:** 1
-- **Last checkpoint:** Jan 1, 11:45 UTC: FEATURE started; Nate's yes to P5 to P10 recorded. Next: P2
+- **Last checkpoint:** Jan 1, 12:25 UTC: P2, P1 and P3 built, tested and on `main`. P4 is being measured and isn't pushed (if this session was cut off: make layout version 4 again, it's three layouts in `packages/content/data/maps/layout-versions.json`; `decisions.md` says what changes). Next: P4, a fresh agent's review, then the finish
 - **Next action:** `sessions/build.md`: read the build board first (P5 to P11 are his to answer), then build from "Approved" in order: P2, P1, then P3 and P4,
   and whatever he has added. Expect P2, P1 and P3 to fill the session. The start-up bundle has 0.1 KB left of its 401.4 KB allowance, and P3's lobby lines are in it
 - **Next step after this one:** cycle 2's TEST (QA round 3)
