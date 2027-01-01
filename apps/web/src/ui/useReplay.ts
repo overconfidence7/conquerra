@@ -66,7 +66,16 @@ export function useReplay(
     let toldRenderer: MapRenderer | null = null;
     let nextMove = 0;
     let moved = false;
-    const yours = () => !start || renderer.current?.viewState().userMoves !== start.userMoves;
+    // (Counted map by map: one made afresh mid-replay, by the colour-blind switch, starts its count again.)
+    let touched = !start, countedOn = renderer.current, count = start?.userMoves ?? 0;
+    const yours = () => {
+      const r = renderer.current;
+      if (!r) return touched;
+      const n = r.viewState().userMoves;
+      if (r !== countedOn) (countedOn = r), (count = n);
+      if (n !== count) touched = true;
+      return touched;
+    };
     const comeBack = () => {
       if (moved && start && !yours()) renderer.current?.glideTo(start.cam, CAMERA_EASE_MS);
       moved = false;
@@ -76,6 +85,7 @@ export function useReplay(
       const held = readHook<number>("__conquerraReplayAt");
       const t = skipRef.current ? timeline.total : typeof held === "number" ? held : now - t0;
       exposeHook("__conquerraTimeline", timeline);
+      yours();
       while (!skipRef.current && nextMove < moves.length && moves[nextMove]!.at <= t) {
         const m = moves[nextMove++]!;
         if (yours()) nextMove = moves.length;

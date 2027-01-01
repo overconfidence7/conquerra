@@ -17,7 +17,7 @@ import { list, nameIn, useLeft } from "./pause";
 export const END_UI = {
   score: "The highest score wins: 1 for each territory, 3 for each full province and 1 for every 10 gold (your leaders' purses count).",
   ask: "End the game here, on points? It ends only if everyone still playing agrees within a minute, and you can ask once a turn.",
-  askLong: "End the game here, on points? It ends only if everyone still playing agrees before the turn's clock runs out. Anyone who's away is told. You can ask once a turn.",
+  askLong: "End the game here, on points? It ends only if everyone still playing agrees before the turn's clock runs out. Anyone who's away is told, and the turn waits for their answer. You can ask once a turn.",
   askAlone: "End the game here, on points? You're the only person still playing, so it ends as soon as you say so.",
   asked: "You've asked this turn. You can ask again next turn.",
   asks: (who: string) => `${who} asks to end the game here, on points. If everyone agrees, it's over.`,
@@ -112,6 +112,11 @@ export function EndCard({ top }: { top: number }) {
           <p className="small">
             {END_UI.waiting(capital(list(e.vote.yes.map((id) => nameIn(view, id)))), list(e.vote.waiting.map((id) => nameIn(view, id))))} <span className="muted" aria-hidden>{left}</span>
           </p>
+          {long && by === me && (
+            <button className="link small" disabled={busy} onClick={() => run({ do: "no", turn: view.turn, by })}>
+              Take it back
+            </button>
+          )}
           {fold}
         </Frame>
       );

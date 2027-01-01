@@ -135,7 +135,7 @@ export function MapView({ ctx, view, queue, selected, draft, showTargets, glow =
 
   // (The colour-blind friendly switch changes every House's colour and marks: the map is made afresh, where you left it.)
   const look = useHouseLook((s) => s.on);
-  const lastCam = useRef<{ x: number; y: number; scale: number; look: boolean } | null>(null);
+  const lastCam = useRef<{ x: number; y: number; scale: number; map: string } | null>(null);
   useEffect(() => {
     const el = host.current!;
     let cancelled = false;
@@ -183,7 +183,7 @@ export function MapView({ ctx, view, queue, selected, draft, showTargets, glow =
       setKind(r.kind);
       r.setScene(live.current.scene);
       const was = lastCam.current;
-      if (was && was.look !== look) {
+      if (was && was.map === ctx.map.id) {
         const { cam, vp } = r.viewState();
         r.glideTo({ ...cam, scale: was.scale, x: vp.width / 2 - was.x * was.scale, y: vp.height / 2 - was.y * was.scale }, 1);
       }
@@ -196,10 +196,12 @@ export function MapView({ ctx, view, queue, selected, draft, showTargets, glow =
       cancelled = true;
       if (made) {
         const { cam, vp } = made.viewState();
-        lastCam.current = { x: (vp.width / 2 - cam.x) / cam.scale, y: (vp.height / 2 - cam.y) / cam.scale, scale: cam.scale, look };
+        lastCam.current = { x: (vp.width / 2 - cam.x) / cam.scale, y: (vp.height / 2 - cam.y) / cam.scale, scale: cam.scale, map: ctx.map.id };
       }
       made?.destroy();
       renderer.current = null;
+      // (So the next one is given the Tactical switch and the insets as they are by then.)
+      setKind(null);
     };
     // One renderer per map; everything else is passed through setScene.
     // eslint-disable-next-line react-hooks/exhaustive-deps

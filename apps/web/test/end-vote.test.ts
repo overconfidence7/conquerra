@@ -323,6 +323,28 @@ describe("long turns (P2; Nate, Dec 29): the vote stays open until the turn's cl
     await t.end("p3", "no");
     await t.end("p3", "ask");
     expect(t.notices).toHaveLength(1);
+    // Someone who was here when it was asked and left since, locked in or not, is told once: one notice, not two.
+    for (const locked of [true, false]) {
+      const l = await table(3, { turnSeconds: 24 * 3600, notify: true });
+      if (locked) await l.ask("p2", { type: "lockIn", orders: [], turn: 2 });
+      await l.end("p1", "ask");
+      l.leave(KIT);
+      l.notices.length = 0;
+      await l.ask("p1", { type: "lockIn", orders: [], turn: 2 });
+      await l.ask("p3", { type: "lockIn", orders: [], turn: 2 });
+      expect(l.notices.map((n) => [n.users, n.vote])).toEqual([[[KIT.user], true]]);
+    }
+    // And someone away who has had no "your turn" yet gets the two as one.
+    const away = await table(3, { turnSeconds: 24 * 3600, notify: true });
+    away.leave(KIT);
+    away.notices.length = 0;
+    await away.end("p1", "ask");
+    expect(away.notices.map((n) => [n.users, n.vote])).toEqual([[[KIT.user], true]]);
+    // The asker can take it back: the turn goes on.
+    await away.lockAll();
+    expect(away.g.turn).toBe(2);
+    await away.end("p1", "no");
+    expect(away.g.turn).toBe(3);
     const short = await table(3, { notify: true });
     short.leave(KIT);
     short.notices.length = 0;

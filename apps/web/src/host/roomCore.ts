@@ -874,41 +874,29 @@ export class RoomCore {
     if (!g || !meta || g.over || !this.io.notify || !this.tableRec) return;
     const opens = g.windowOpensAt;
     if (opens !== null && this.now() < opens) return;
+    // P2 (Nate, Dec 29): on a long turn a vote to end the game waits until the clock runs out, so whoever still has to
+    // answer it and isn't here is told so, once a turn: in their "your turn", or in one more if they've had that (or
+    // have locked in).
+    const vote = isLongTurn((g.turnSeconds ?? 0) * 1000) ? g.endInfo.vote : undefined;
     const open = new Set(this.io.users());
-    const users: string[] = [];
+    const plain: string[] = [], voting: string[] = [];
     for (const seat of g.playingIds) {
       const user = this.userOf(seat);
-      if (!user || g.isOut(seat) || g.lockedIn(seat) || open.has(user) || (meta.notified?.[seat] ?? 0) >= g.turn) continue;
+      if (!user || g.isOut(seat) || open.has(user)) continue;
+      if (vote && !vote.yes.includes(seat) && (meta.voteTold?.[seat] ?? 0) < g.turn) {
+        (meta.voteTold ??= {})[seat] = g.turn;
+        voting.push(user);
+      } else if (g.lockedIn(seat) || (meta.notified?.[seat] ?? 0) >= g.turn) continue;
+      else plain.push(user);
       (meta.notified ??= {})[seat] = g.turn;
-      users.push(user);
     }
-    if (!users.length) return;
+    if (!plain.length && !voting.length) return;
     this.writing = this.writing.then(() => this.store.put("meta", meta)).catch(() => undefined);
-    this.io.log(`game ${meta.gameId}: "your turn" (turn ${g.turn}) for ${users.length} ${users.length === 1 ? "person" : "people"}`);
-    this.io.notify({ gameId: meta.gameId, turn: g.turn, map: g.ctx.map.name, users, turnSeconds: g.turnSeconds ?? 0 });
-  }
-
-  /**
-   * P2 (Nate, Dec 29): on long turns the vote to end the game stays open until the turn's clock runs out, so whoever is
-   * still to answer and isn't here gets another "your turn" that says so (once a turn each, locked in or not).
-   */
-  private notifyVote() {
-    const g = this.g;
-    const meta = this.meta!;
-    const vote = g.endInfo.vote;
-    if (!vote || g.over || !this.io.notify || !this.tableRec || !isLongTurn((g.turnSeconds ?? 0) * 1000)) return;
-    const open = new Set(this.io.users());
-    const users: string[] = [];
-    for (const seat of g.playingIds) {
-      const user = this.userOf(seat);
-      if (!user || g.isOut(seat) || vote.yes.includes(seat) || open.has(user) || (meta.voteTold?.[seat] ?? 0) >= g.turn) continue;
-      (meta.voteTold ??= {})[seat] = g.turn;
-      users.push(user);
+    for (const [users, more] of [[plain, {}], [voting, { vote: true as const }]] as const) {
+      if (!users.length) continue;
+      this.io.log(`game ${meta.gameId}: "your turn"${"vote" in more ? " and a vote waiting" : ""} (turn ${g.turn}) for ${users.length} ${users.length === 1 ? "person" : "people"}`);
+      this.io.notify({ gameId: meta.gameId, turn: g.turn, map: g.ctx.map.name, users, turnSeconds: g.turnSeconds ?? 0, ...more });
     }
-    if (!users.length) return;
-    this.writing = this.writing.then(() => this.store.put("meta", meta)).catch(() => undefined);
-    this.io.log(`game ${meta.gameId}: "a vote is waiting" (turn ${g.turn}) for ${users.length} ${users.length === 1 ? "person" : "people"}`);
-    this.io.notify({ gameId: meta.gameId, turn: g.turn, map: g.ctx.map.name, users, turnSeconds: g.turnSeconds ?? 0, vote: true });
   }
 
   /** The seed's hash, and the seed itself once the game is over. */
@@ -1052,7 +1040,6 @@ export class RoomCore {
           if ("error" in done) throw new RoomRefusal(done.error);
           this.reply(seat, { id: req.id, ok: true, end: this.endView(seat, done.news) });
           this.tellEnd(done.news, seat);
-          if (done.news?.kind === "asked") this.notifyVote();
           this.goOn();
           return;
         }
