@@ -57,16 +57,16 @@ async function solo(tag, vp, lobby, { look = false, max = 90 } = {}) {
   let s = await st(p), watched = 0;
   for (let i = 0; i < max && !s.winner; i++) {
     if (s.out) {
-      if (!watched++) { await sleep(1500); await p.screenshot({ path: `${OUT}/${tag}-out.png` }); log(tag, `knocked out on turn ${s.turn}; the choice: ${await press(p, /^(Strike as one of the Fallen|Watch to the end)$/)}`); await sleep(1500); await p.screenshot({ path: `${OUT}/${tag}-fallen.png` }); }
+      if (!watched++) { await sleep(1500); await p.screenshot({ path: `${OUT}/${tag}-out.png` }); log(tag, `knocked out on turn ${s.turn}; the choice: ${await press(p, /^(Strike as one of the Fallen|Watch to the end)$/)}`); await sleep(1500); await p.screenshot({ path: `${OUT}/${tag}-fallen.png` }); log(tag, `as one of the Fallen picks: ${await press(p, /^Storm/)}`); await sleep(900); await p.screenshot({ path: `${OUT}/${tag}-fallen-aim.png` }); await press(p, /^Cancel$/); }
       if (watched > 1 || i) { const k = await press(p, /^(Next turn|Lock in)/); if (!k) await p.evaluate(() => { const g = window.__conquerraStore.getState(); (g.watchNext ?? g.lockIn)(); }); }
       watched++;
-      if (watched > 6) { log(tag, `skips to the end: ${await press(p, /^(Skip to the end|Leave the game|See the result)/)}`); await p.waitForFunction(() => window.__conquerraStore.getState().view.winner, { timeout: 400000, polling: 500 }).catch(() => {}); await sleep(2000); s = await st(p); if (!s.winner) { await p.screenshot({ path: `${OUT}/${tag}-stuck.png` }); log(tag, "no end after skipping"); break; } continue; }
+      if (watched > 6) { let k = null; for (let j = 0; j < 200 && !k; j++) { await press(p, /^Skip ?▸|^Skip ?⏩|^Skip$/); k = await press(p, /^(Skip to the end|Leave the game|See the result)/); await sleep(300); } log(tag, `skips to the end: ${k}`); await p.waitForFunction(() => window.__conquerraStore.getState().view.winner, { timeout: 400000, polling: 500 }).catch(() => {}); await sleep(2000); s = await st(p); if (!s.winner) { await p.screenshot({ path: `${OUT}/${tag}-stuck.png` }); log(tag, "no end after skipping"); break; } continue; }
     } else {
       await plan(p);
       await p.evaluate(() => window.__conquerraStore.getState().lockIn());
     }
     s = await toPlanning(p, s.turn).catch(async (e) => { await p.screenshot({ path: `${OUT}/${tag}-stuck.png` }); throw e; });
-    if (look && s.turn === 5) { await press(p, /^Settings$/); await sleep(400); log(tag, `turn 5: ${await press(p, /^Colour-blind friendly/)}`); await sleep(800); await mapReady(p); await p.keyboard.press("Escape"); }
+    if (look && s.turn === 5) { await press(p, /^Settings$/); await sleep(400); log(tag, `turn 5: ${await press(p, /^Colour-blind friendly/)}`); await sleep(800); await mapReady(p); await press(p, /^Close$/); }
     if ([10, 20, 30, 40].includes(s.turn)) { mem.push(`turn ${s.turn} ${await heap(p)}`); await p.screenshot({ path: `${OUT}/${tag}-t${s.turn}.png` }); log(tag, `turn ${s.turn}, ${s.lands} lands, heap ${mem.at(-1)}`); }
   }
   // The last replay, then the end screen.

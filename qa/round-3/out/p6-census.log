@@ -1,0 +1,20 @@
+embervale:5 seed census (25 s): 80 games, fair 20.0%, +-8.8 (95%)
+  seat   22.5 / 25.0 / 16.3 / 15.0 / 21.3
+  spot   Galeholt 43.8, Pinethorpe 22.5, Deephollow 20.0, Dawnrest 10.0, Embercrest 3.8
+  bots   merchant 1.72x (67), turtle 1.41x (71), conqueror 0.95x (63), schemer 0.69x (65), opportunist 0.66x (68), blitzer 0.53x (66)
+  turns  avg 26.9, median 25, 13 to 57; ends {"lastStanding":80}; draws 0
+shattered-isles:5 seed census (34 s): 80 games, fair 20.0%, +-8.8 (95%)
+  seat   15.0 / 21.3 / 25.0 / 12.5 / 26.3
+  spot   Ambervale 45.0, Ashfield 36.3, Wyrmhurst 16.3, Ironvale 2.5, Fairthorpe 0.0
+  bots   turtle 1.79x (67), merchant 1.72x (61), schemer 0.77x (71), conqueror 0.71x (70), blitzer 0.63x (64), opportunist 0.45x (67)
+  turns  avg 31.1, median 30, 18 to 60; ends {"lastStanding":79,"turnCap":1}; draws 0
+twin-realms:5 seed census (48 s): 80 games, fair 20.0%, +-8.8 (95%)
+  seat   11.3 / 8.8 / 26.3 / 20.0 / 33.8
+  spot   Bramvale 33.8, Northmark 30.0, Greyleigh 27.5, Frostvale 6.3, Dawnreach 2.5
+  bots   schemer 1.51x (73), blitzer 1.23x (69), merchant 1.13x (62), conqueror 1.06x (71), opportunist 0.54x (65), turtle 0.42x (60)
+  turns  avg 27.2, median 25, 14 to 60; ends {"lastStanding":77,"turnCap":3}; draws 0
+twin-realms:6 seed census (52 s): 80 games, fair 16.7%, +-8.2 (95%)
+  seat   17.5 / 8.8 / 16.3 / 12.5 / 20.0 / 25.0
+  spot   Oldleigh 41.3, Embervale 22.5, Ashwick 15.0, Kingsmere 13.8, Crowden 6.3, Longwell 1.3
+  bots   schemer 1.35x (80), blitzer 1.05x (80), turtle 0.97x (80), merchant 0.97x (80), conqueror 0.90x (80), opportunist 0.75x (80)
+  turns  avg 33.0, median 32, 18 to 60; ends {"lastStanding":78,"turnCap":2}; draws 0

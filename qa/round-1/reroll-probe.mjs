@@ -33,6 +33,10 @@ if (which.includes("R")) {
   await page.evaluate(() => [...document.querySelectorAll("button")].find((b) => /Skip the guide/i.test(b.textContent))?.click());
   const results = [];
   for (let attempt = 0; attempt < 3; attempt++) {
+    // (Round 3: the seal does nothing while the last turn's replay plays, which read as "the turn is gone".)
+    for (let i = 0; i < 300 && (await S(page)).replay; i++) { await page.evaluate(() => [...document.querySelectorAll("button")].find((b) => /^Skip/.test(b.textContent.trim()))?.click()); await sleep(300); }
+    await page.evaluate(() => [...document.querySelectorAll("button")].find((b) => /^On to turn/.test(b.textContent.trim()))?.click());
+    await sleep(500);
     const before = await S(page);
     await page.evaluate(() => {
       window.__planned = false;

@@ -1,0 +1,15 @@
+ashwing:6 seed qa3a (316 s): 300 games, fair 16.7%, +-4.2 (95%)
+  seat   15.3 / 16.3 / 18.7 / 16.7 / 16.7 / 16.3
+  spot   Oldrest 33.7, Northgarth 21.3, Dawnhaven 20.3, Dunkeep 16.3, Ambergate (+6) 5.3, Rushkeep (+6) 3.0
+  bots   turtle 1.56x (300), merchant 1.46x (300), schemer 0.96x (300), conqueror 0.84x (300), opportunist 0.74x (300), blitzer 0.44x (300)
+  turns  avg 44.8, median 43, 22 to 60; ends {"lastStanding":230,"turnCap":70}; draws 0
+ashwing:6 seed qa3b (305 s): 300 games, fair 16.7%, +-4.2 (95%)
+  seat   17.0 / 16.0 / 19.3 / 13.7 / 18.0 / 16.0
+  spot   Oldrest 25.0, Dawnhaven 24.0, Northgarth 21.7, Dunkeep 20.7, Rushkeep (+6) 5.0, Ambergate (+6) 3.7
+  bots   turtle 1.48x (300), merchant 1.46x (300), conqueror 1.02x (300), schemer 0.92x (300), opportunist 0.64x (300), blitzer 0.48x (300)
+  turns  avg 44.7, median 44, 21 to 60; ends {"lastStanding":236,"turnCap":64}; draws 0
+ashwing:6 both: 600 games, fair 16.7%, +-3.0 (95%)
+  seat   16.2 / 16.2 / 19.0 / 15.2 / 17.3 / 16.2
+  spot   Oldrest 29.3, Dawnhaven 22.2, Northgarth 21.5, Dunkeep 18.5, Ambergate (+6) 4.5, Rushkeep (+6) 4.0
+  bots   turtle 1.52x (600), merchant 1.46x (600), schemer 0.94x (600), conqueror 0.93x (600), opportunist 0.69x (600), blitzer 0.46x (600)
+  turns  avg 44.7, median 43, 21 to 60; ends {"lastStanding":466,"turnCap":134}; draws 0

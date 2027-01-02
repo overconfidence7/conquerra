@@ -1,0 +1,15 @@
+sundered-crowns:7 seed qa3a (266 s): 300 games, fair 14.3%, +-4.0 (95%)
+  seat   16.3 / 15.0 / 15.3 / 13.7 / 14.7 / 11.7 / 13.3
+  spot   Ravenkeep 48.3, Stonemere 31.0, Rookreach 12.0, Wolfholt 4.7, Whiterest 2.3, Redstone 1.7, Moonden 0.0
+  bots   turtle 1.32x (344), conqueror 1.28x (349), merchant 1.20x (357), schemer 0.90x (356), opportunist 0.74x (350), blitzer 0.55x (344)
+  turns  avg 38.0, median 36, 22 to 60; ends {"lastStanding":273,"turnCap":27}; draws 0
+sundered-crowns:7 seed qa3b (268 s): 300 games, fair 14.3%, +-4.0 (95%)
+  seat   16.0 / 18.3 / 14.0 / 14.0 / 15.0 / 12.3 / 10.3
+  spot   Ravenkeep 48.3, Stonemere 28.3, Rookreach 15.7, Wolfholt 3.3, Whiterest 2.0, Redstone 2.0, Moonden 0.3
+  bots   turtle 1.23x (359), merchant 1.21x (347), opportunist 1.12x (343), schemer 0.93x (345), conqueror 0.87x (355), blitzer 0.64x (351)
+  turns  avg 37.9, median 36, 19 to 60; ends {"lastStanding":271,"turnCap":29}; draws 0
+sundered-crowns:7 both: 600 games, fair 14.3%, +-2.8 (95%)
+  seat   16.2 / 16.7 / 14.7 / 13.8 / 14.8 / 12.0 / 11.8
+  spot   Ravenkeep 48.3, Stonemere 29.7, Rookreach 13.8, Wolfholt 4.0, Whiterest 2.2, Redstone 1.8, Moonden 0.2
+  bots   turtle 1.27x (703), merchant 1.20x (704), conqueror 1.07x (704), opportunist 0.93x (693), schemer 0.92x (701), blitzer 0.59x (695)
+  turns  avg 38.0, median 36, 19 to 60; ends {"lastStanding":544,"turnCap":56}; draws 0

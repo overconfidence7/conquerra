@@ -6,7 +6,7 @@
 - **Cycle:** 2
 - **Step:** TEST
 - **Sessions started on this step:** 1
-- **Last checkpoint:** Jan 2, 12:16 UTC: TEST (QA round 3). Done: Part 0's room half and standard fog, P1 (the switch: L1 to L6), P2 on the real server, P4 as a real table is dealt it, games under way across a deploy (`old-games.ts`), damaged saves (`saves.qa.ts`), 3-player fairness on six maps (**the big finding: Twin Realms 3 goes 91 / 9 / 0 by starting spot**; Crownlands 8 is as bad). Going: round 1's browser checks (`out/p0-browser-e2e.log`). Next: `whole-games.mjs`, a census of every table size (`fair.ts`), then the report
+- **Last checkpoint:** Jan 2, 12:35 UTC: TEST (QA round 3). Done: Parts 0, 1, 2, most of 3 (whole games on a phone and a desktop), and the fairness runs. Findings so far: 3-player tables (QA3-01), sizes nobody measured (QA3-02), the Fallen's panel hides the whole map on a phone while asking for a tap on it (styles.css:710 beats :554), damaged saves, no marks on remembered land with the colour-blind switch. Going: the online game (G3), `census.sh`, `fallen-phone.mjs`. Next: the report, the fresh agent, the queue, round 4's plan
 - **Next action:** `sessions/test.md`: QA round 3, from `docs/qa/round-3-plan.md`. Add to its re-checks what this FEATURE built: the long vote (P2: two people
   on 8-hour turns on the real server, one away), the colour-blind switch (P1: on and off mid-replay, blackout fog, memory with it on) and layout version 4 (P4)
 - **Next step after this one:** FIX (F3 first). Then PLAYTEST, and the next FEATURE takes P5, P6 and P7, which Nate approved on Dec 31
