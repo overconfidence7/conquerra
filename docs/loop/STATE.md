@@ -2,11 +2,11 @@
 
 *Read first, updated at every checkpoint. How it works: `README.md`.*
 
-- **Status:** idle
+- **Status:** running (TEST, started Jan 2, 11:40 UTC)
 - **Cycle:** 2
 - **Step:** TEST
-- **Sessions started on this step:** 0
-- **Last checkpoint:** Jan 1, 12:45 UTC: FEATURE finished
+- **Sessions started on this step:** 1
+- **Last checkpoint:** Jan 2, 11:40 UTC: TEST (QA round 3) started, nothing done yet
 - **Next action:** `sessions/test.md`: QA round 3, from `docs/qa/round-3-plan.md`. Add to its re-checks what this FEATURE built: the long vote (P2: two people
   on 8-hour turns on the real server, one away), the colour-blind switch (P1: on and off mid-replay, blackout fog, memory with it on) and layout version 4 (P4)
 - **Next step after this one:** FIX (F3 first). Then PLAYTEST, and the next FEATURE takes P5, P6 and P7, which Nate approved on Dec 31
