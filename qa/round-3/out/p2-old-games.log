@@ -1,0 +1,6 @@
+PASS solo-embervale-4: 5 turns carried on exactly as the live build plays them; loaded on turn 6
+PASS solo-rootholm-10-blackout: 5 turns carried on exactly as the live build plays them; loaded on turn 6
+PASS solo-moon-coast-4-conquest: 5 turns carried on exactly as the live build plays them; loaded on turn 6
+PASS table-embervale: 5 turns carried on exactly as the live build plays them; woke on turn 6
+PASS table-rootholm-12-8h: 5 turns carried on exactly as the live build plays them; woke on turn 6; the vote asked before the deploy is still open, as it was
+PASS table-krakenmere-13: 5 turns carried on exactly as the live build plays them; woke on turn 6

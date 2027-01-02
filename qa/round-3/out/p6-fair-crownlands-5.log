@@ -1,0 +1,15 @@
+crownlands:5 seed qa3a (126 s): 300 games, fair 20.0%, +-4.5 (95%)
+  seat   20.7 / 23.0 / 18.0 / 19.3 / 19.0
+  spot   Embermouth 46.7, Hollyden 23.0, Ironmarch 22.3, Kingshaven 5.7, Northwatch 2.3
+  bots   conqueror 1.12x (254), merchant 1.11x (243), opportunist 1.03x (258), schemer 0.98x (241), blitzer 0.89x (254), turtle 0.88x (250)
+  turns  avg 29.0, median 27, 16 to 60; ends {"lastStanding":299,"turnCap":1}; draws 0
+crownlands:5 seed qa3b (132 s): 300 games, fair 20.0%, +-4.5 (95%)
+  seat   15.0 / 22.0 / 20.3 / 21.7 / 21.0
+  spot   Embermouth 47.0, Ironmarch 22.7, Hollyden 22.0, Northwatch 4.3, Kingshaven 4.0
+  bots   merchant 1.28x (246), schemer 1.26x (247), conqueror 1.11x (248), blitzer 1.02x (245), opportunist 0.74x (256), turtle 0.62x (258)
+  turns  avg 29.0, median 27, 15 to 60; ends {"lastStanding":297,"turnCap":3}; draws 0
+crownlands:5 both: 600 games, fair 20.0%, +-3.2 (95%)
+  seat   17.8 / 22.5 / 19.2 / 20.5 / 20.0
+  spot   Embermouth 46.8, Ironmarch 22.5, Hollyden 22.5, Kingshaven 4.8, Northwatch 3.3
+  bots   merchant 1.20x (489), schemer 1.12x (488), conqueror 1.12x (502), blitzer 0.95x (499), opportunist 0.89x (514), turtle 0.75x (508)
+  turns  avg 29.0, median 27, 15 to 60; ends {"lastStanding":596,"turnCap":4}; draws 0

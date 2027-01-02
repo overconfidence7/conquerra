@@ -1,0 +1,68 @@
+
+ RUN  v3.2.7 /home/claude/conquerra
+
+stdout | apps/web/test/qa/saves.qa.ts > S2. a save edited by hand or damaged > 2,000 single changes to a real save: refused in a plain sentence, or it loads and plays 2 turns
+[S2]
+   1393  plays   e.g. /state/nextId = {}
+    460  refused plainly   e.g. /state = []
+     24  refused with a raw error: This save's map has changed since it was saved, so it can't be loaded.   e.g. /mapId = "__proto__"
+     12  refused with a raw error: (state.deals ?? []).map is not a function   e.g. /state/deals = {}
+     11  loads, then breaks: Cannot read properties of undefined (reading 'filter')   e.g. /state/deals = gone
+     11  refused with a raw error: state.closures.filter is not a function   e.g. /state/closures = -5
+      9  loads, then breaks: state is not iterable   e.g. /state/rng = 0.5
+      6  loads, then breaks: Cannot read properties of undefined (reading 'length')   e.g. /history/turns = gone
+      5  loads, then breaks: Cannot read properties of undefined (reading 'eliminatedTurn')   e.g. /state/spies/0/owner = gone
+      4  refused with a raw error: Cannot read properties of undefined (reading 'filter')   e.g. /state/closures = gone
+      3  refused with a raw error: (state.record ?? []).filter is not a function   e.g. /state/record = "nobody"
+      3  refused with a raw error: Cannot read properties of null (reading 'id')   e.g. /state/players/3 = gone
+      3  loads, then breaks: Cannot read properties of undefined (reading 'province')   e.g. /state/spies/0/at = {}
+      3  refused with a raw error: memory.land is not iterable   e.g. /host/leaderMemory = {}
+      3  loads, then breaks: Cannot create property 'length' on boolean 'true'   e.g. /history/turns = true
+      2  loads, then breaks: Cannot read properties of null (reading 'type')   e.g. /host/lastTurn/bot2/1 = gone
+      2  loads, then breaks: Cannot read properties of undefined (reading 'spoils')   e.g. /state/decks = gone
+      2  refused with a raw error: Cannot read properties of undefined (reading 'you')   e.g. /state/intel = gone
+      2  loads, then breaks: Cannot create property 'length' on number 'Ne+N'   e.g. /history/turns = 1e+308
+      2  loads, then breaks: Cannot read properties of null (reading 'length')   e.g. /history/turns = null
+      2  loads, then breaks: t.specialists.map is not a function   e.g. /state/territories/t16/specialists = -5
+      2  refused with a raw error: Cannot read properties of null (reading 'you')   e.g. /state/intel = null
+      2  refused with a raw error: Cannot read properties of null (reading 'how')   e.g. /state/record/0 = gone
+      2  loads, then breaks: Cannot create property 'N' on number 'Ne+N'   e.g. /state/stats = 1e+308
+      2  loads, then breaks: Cannot read properties of undefined (reading 'plague')   e.g. /state/eventCooldowns = gone
+      2  refused with a raw error: Cannot read properties of null (reading 'owner')   e.g. /state/spies/0 = null
+      2  refused with a raw error: Cannot read properties of undefined (reading 'turn')   e.g. /host/last = {}
+      1  loads, then breaks: Cannot create property 'N' on number 'N.N'   e.g. /state/intel = 0.5
+      1  loads, then breaks: Cannot read properties of null (reading 'N')   e.g. /state/stats = null
+      1  loads, then breaks: Cannot create property 'N' on string ''   e.g. /state/stats = ""
+      1  loads, then breaks: N has NaN troops   e.g. /state/settings = -5
+      1  refused with a raw error: Cannot read properties of null (reading 'filter')   e.g. /state/closures = null
+      1  refused with a raw error: (state.spies ?? []).filter is not a function   e.g. /state/spies = -5
+      1  refused with a raw error: memory.taken is not iterable   e.g. /host/leaderMemory/taken = {}
+      1  refused with a raw error: Cannot read properties of undefined (reading 'owner')   e.g. /state/territories/t29 = gone
+      1  loads, then breaks: Cannot assign to read only property 'length' of string '__proto__'   e.g. /history/turns = "__proto__"
+      1  loads, then breaks: Cannot assign to read only property 'length' of string 'nobody'   e.g. /history/turns = "nobody"
+      1  loads, then breaks: Cannot read properties of null (reading 'plague')   e.g. /state/eventCooldowns = null
+      1  refused with a raw error: t.specialists.some is not a function   e.g. /state/territories/t32/specialists = 1e+308
+      1  loads, then breaks: Cannot read properties of null (reading 'spoils')   e.g. /state/decks = null
+      1  loads, then breaks: Cannot create property 'length' on number 'N.N'   e.g. /history/turns = 0.5
+      1  refused with a raw error: t.specialists.map is not a function   e.g. /state/territories/t36/specialists = ""
+      1  loads, then breaks: this.history?.turns.push is not a function   e.g. /history/turns = {}
+      1  refused with a raw error: Cannot read properties of undefined (reading 'map')   e.g. /state/territories/t25 = "__proto__"
+      1  refused with a raw error: Cannot read properties of undefined (reading 'alive')   e.g. /state/players/3 = {}
+      1  loads, then breaks: Cannot create property 'N' on boolean 'true'   e.g. /state/intel = true
+      1  loads, then breaks: Cannot create property 'plague' on number 'Ne+N'   e.g. /state/eventCooldowns = 1e+308
+      1  loads, then breaks: Cannot create property 'judged' on string 'nobody'   e.g. /host/voiceMemory = "nobody"
+      1  loads, then breaks: Cannot read properties of undefined (reading 'building')   e.g. /state/territories/t17/construction = gone
+      1  loads, then breaks: s.history.push is not a function   e.g. /state/history = 0.5
+      1  loads, then breaks: (lastTurn ?? []) is not iterable   e.g. /host/lastTurn/bot3 = 1e+308
+      1  refused with a raw error: Cannot read properties of null (reading 'fog')   e.g. /state/settings = null
+      1  refused with a raw error: (lastTurn ?? []) is not iterable   e.g. /host/lastTurn/you = true
+[S2] raw errors 80, broke after loading 67, of 2000
+
+ ✓ apps/web/test/qa/saves.qa.ts (7 tests) 77566ms
+   ✓ S2. a save edited by hand or damaged > 2,000 single changes to a real save: refused in a plain sentence, or it loads and plays 2 turns  76288ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  07:07:11
+   Duration  83.56s (transform 3.07s, setup 0ms, collect 5.32s, tests 77.57s, environment 0ms, prepare 188ms)
+

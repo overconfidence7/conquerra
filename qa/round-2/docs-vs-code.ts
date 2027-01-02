@@ -545,7 +545,7 @@ c("A bot answers two of your lines a turn", "bot free answers", 2, LN("chatFree"
 c("**Give it 10% of income**, **20%**, or **Leave it**", "council budget choices 10% / 20%", "budget: { share: 0.1 } }, { label: COUNCIL_UI.share(20), budget: { share: 0.2 } }", code("apps/web/src/logic/council.ts", "budget: { share: 0.1 } }, { label: COUNCIL_UI.share(20), budget: { share: 0.2 } }"));
 c("At most one question a turn, none in the first two turns, at least three turns apart, and the same kind of question at most once in ten turns", "council every / repeat", [3, 10], both(LN("councilEvery"), LN("councilRepeat")));
 c("At most one question a turn, none in the first two turns", "no question before turn 2 has played", "turn >= 2 && !after.winner", code("apps/web/src/logic/council.ts", "turn >= 2 && !after.winner"));
-c("**Email me when it's my turn in a long game** (1 hour turns or longer)", "long turn (s)", 3600, konst("apps/web/server/notify.ts", "LONG_TURN_S"));
+c("**Email me when it's my turn in a long game** (1 hour turns or longer)", "long turn (s)", 3600, konst("apps/web/src/logic/longTurn.ts", "LONG_TURN_S"));
 c("(\"Kit asks for a pause, 15 minutes at most. Agree?\")", "pause max (ms)", 15 * 60_000, konst(LG, "PAUSE_MAX_MS"));
 c("The pause starts only if everyone agrees within a minute", "pause vote (ms)", 60_000, konst(LG, "PAUSE_VOTE_MS"));
 c("Each player may start three pauses a game", "pauses each", 3, konst(LG, "PAUSES_EACH"));

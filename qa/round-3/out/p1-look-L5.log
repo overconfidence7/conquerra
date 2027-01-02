@@ -5,3 +5,12 @@
       turn 3 108
       turn 4 110
       turn 5 113
+      turn 6 115
+      turn 7 116
+      turn 8 117
+      turn 9 117
+      turn 10 115
+      turn 11 118
+      turn 12 121
+      turn 13 124
+PASS L5 heap in MB after a forced collection  [{"h":"start 89, 8 switches 94, 16 switches 97, 24 switches 99, turn 2 106, turn 3 108, turn 4 110, turn 5 113, turn 6 115, turn 7 116, turn 8 117, turn 9 117, turn 10 115, turn 11 118, turn 12 121, turn 13 124","errs":[]}]

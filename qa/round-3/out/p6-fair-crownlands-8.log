@@ -1,0 +1,15 @@
+crownlands:8 seed qa3a (196 s): 300 games, fair 12.5%, +-3.7 (95%)
+  seat   13.0 / 11.3 / 13.3 / 8.3 / 13.0 / 11.7 / 18.7 / 10.7
+  spot   Coldhelm 57.0, Kestrelhome 24.3, Norththorpe 6.7, Pineton 6.7, Bramby 2.7, Elderstead 1.3, Ashton 0.7, Willowden 0.7
+  bots   turtle 1.42x (399), merchant 1.28x (405), schemer 1.10x (399), conqueror 0.92x (410), opportunist 0.71x (395), blitzer 0.55x (392)
+  turns  avg 33.8, median 32, 16 to 60; ends {"lastStanding":285,"turnCap":15}; draws 0
+crownlands:8 seed qa3b (159 s): 300 games, fair 12.5%, +-3.7 (95%)
+  seat   12.7 / 12.7 / 13.0 / 13.3 / 10.3 / 15.0 / 9.3 / 13.7
+  spot   Coldhelm 60.0, Kestrelhome 24.7, Norththorpe 5.7, Pineton 5.7, Ashton 1.3, Bramby 1.3, Willowden 1.0, Elderstead 0.3
+  bots   turtle 1.32x (413), merchant 1.21x (389), opportunist 1.06x (400), conqueror 0.95x (396), schemer 0.88x (393), blitzer 0.59x (409)
+  turns  avg 33.9, median 31, 18 to 60; ends {"lastStanding":284,"turnCap":16}; draws 0
+crownlands:8 both: 600 games, fair 12.5%, +-2.6 (95%)
+  seat   12.8 / 12.0 / 13.2 / 10.8 / 11.7 / 13.3 / 14.0 / 12.2
+  spot   Coldhelm 58.5, Kestrelhome 24.5, Norththorpe 6.2, Pineton 6.2, Bramby 2.0, Ashton 1.0, Elderstead 0.8, Willowden 0.8
+  bots   turtle 1.37x (812), merchant 1.25x (794), schemer 0.99x (792), conqueror 0.93x (806), opportunist 0.89x (795), blitzer 0.57x (801)
+  turns  avg 33.9, median 32, 16 to 60; ends {"lastStanding":569,"turnCap":31}; draws 0

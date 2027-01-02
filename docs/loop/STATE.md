@@ -6,7 +6,7 @@
 - **Cycle:** 2
 - **Step:** TEST
 - **Sessions started on this step:** 1
-- **Last checkpoint:** Jan 2, 12:03 UTC: TEST (QA round 3). Done: the QA suite (39/39), the room checks, the three standard-fog pins, P2 on the real server (all pass), P1's L1 to L4. Scripts in `qa/round-3/`, evidence in `qa/round-3/out/`. The fairness runs are going (`qa/round-3/sims.sh`). Next: P4 by a second route, round 1's browser checks, whole games, then one new angle, then the report
+- **Last checkpoint:** Jan 2, 12:16 UTC: TEST (QA round 3). Done: Part 0's room half and standard fog, P1 (the switch: L1 to L6), P2 on the real server, P4 as a real table is dealt it, games under way across a deploy (`old-games.ts`), damaged saves (`saves.qa.ts`), 3-player fairness on six maps (**the big finding: Twin Realms 3 goes 91 / 9 / 0 by starting spot**; Crownlands 8 is as bad). Going: round 1's browser checks (`out/p0-browser-e2e.log`). Next: `whole-games.mjs`, a census of every table size (`fair.ts`), then the report
 - **Next action:** `sessions/test.md`: QA round 3, from `docs/qa/round-3-plan.md`. Add to its re-checks what this FEATURE built: the long vote (P2: two people
   on 8-hour turns on the real server, one away), the colour-blind switch (P1: on and off mid-replay, blackout fog, memory with it on) and layout version 4 (P4)
 - **Next step after this one:** FIX (F3 first). Then PLAYTEST, and the next FEATURE takes P5, P6 and P7, which Nate approved on Dec 31

@@ -1,10 +1,14 @@
 {
-  "E1": [
-    "map ready on a phone in 9.1 s (headless, software GPU)",
-    "game ended on turn 18: winner null, knocked out true",
-    "last turn 18; turn round trips (lock to next turn, replay skipped) median 26096 ms, worst 27517 ms",
-    "JS heap after GC: t1:99MB t6:104MB t11:108MB t16:109MB",
+  "E2": [
+    "150 random actions (0 stuck); blank screens: 0; most clicked: Budget×6, Propose a deal×5, Queen IsoldeHouse Vert🤝1In×5, −×4, Wilfred your StewardRunning th×4, Minimap: tap to jump there×4, +×3, 30%×3, 50%×3, Chronicle×3, Recruit 15×3, 💬×3",
     "no console errors, warnings, failed requests or page errors"
   ],
-  "E1errors": []
+  "E2errors": [],
+  "E3": [
+    "before reload: turn 3, 4 orders queued; after reload the lobby offers: [\"ContinueEmbervale · 4 players · turn 3 · saved today 07:16 AM\"]",
+    "after Continue: screen game, turn 3, 4 orders queued (were 4)",
+    "reload during turn 4's replay (replay on: true); after Continue: turn 4, replay true, screen game",
+    "no console errors, warnings, failed requests or page errors"
+  ],
+  "E3errors": []
 }
