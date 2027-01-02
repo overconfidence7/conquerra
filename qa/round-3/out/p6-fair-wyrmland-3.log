@@ -1,0 +1,15 @@
+wyrmland:3 seed qa3a (101 s): 300 games, fair 33.3%, +-5.3 (95%)
+  seat   29.7 / 33.7 / 36.7
+  spot   Nettlegate 55.7, Moonwood 37.3, Westercrest 7.0
+  bots   merchant 1.51x (161), turtle 1.26x (164), schemer 1.01x (143), conqueror 0.98x (135), opportunist 0.68x (151), blitzer 0.49x (146)
+  turns  avg 28.4, median 26, 14 to 60; ends {"lastStanding":298,"turnCap":2}; draws 0
+wyrmland:3 seed qa3b (90 s): 300 games, fair 33.3%, +-5.3 (95%)
+  seat   30.3 / 35.7 / 34.0
+  spot   Nettlegate 56.0, Moonwood 37.7, Westercrest 6.3
+  bots   merchant 1.45x (149), turtle 1.44x (150), conqueror 1.02x (147), opportunist 0.83x (159), schemer 0.79x (148), blitzer 0.47x (147)
+  turns  avg 28.4, median 25, 15 to 60; ends {"lastStanding":296,"turnCap":4}; draws 0
+wyrmland:3 both: 600 games, fair 33.3%, +-3.8 (95%)
+  seat   30.0 / 34.7 / 35.3
+  spot   Nettlegate 55.8, Moonwood 37.5, Westercrest 6.7
+  bots   merchant 1.48x (310), turtle 1.35x (314), conqueror 1.00x (282), schemer 0.90x (291), opportunist 0.75x (310), blitzer 0.48x (293)
+  turns  avg 28.4, median 26, 14 to 60; ends {"lastStanding":594,"turnCap":6}; draws 0

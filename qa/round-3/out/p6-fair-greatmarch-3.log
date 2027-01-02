@@ -1,0 +1,15 @@
+greatmarch:3 seed qa3a (71 s): 300 games, fair 33.3%, +-5.3 (95%)
+  seat   29.7 / 30.0 / 40.3
+  spot   Amberhaven 35.0, Froststead 34.7, Stormrest 30.3
+  bots   merchant 1.33x (147), conqueror 1.14x (160), turtle 1.07x (157), schemer 0.94x (137), blitzer 0.82x (139), opportunist 0.69x (160)
+  turns  avg 25.5, median 24, 11 to 60; ends {"lastStanding":299,"turnCap":1}; draws 0
+greatmarch:3 seed qa3b (55 s): 300 games, fair 33.3%, +-5.3 (95%)
+  seat   30.7 / 36.7 / 32.7
+  spot   Amberhaven 35.7, Froststead 34.7, Stormrest 29.7
+  bots   merchant 1.20x (163), turtle 1.08x (145), conqueror 1.05x (131), schemer 1.00x (147), blitzer 0.91x (155), opportunist 0.77x (159)
+  turns  avg 25.4, median 24, 12 to 57; ends {"lastStanding":300}; draws 0
+greatmarch:3 both: 600 games, fair 33.3%, +-3.8 (95%)
+  seat   30.2 / 33.3 / 36.5
+  spot   Amberhaven 35.3, Froststead 34.7, Stormrest 30.0
+  bots   merchant 1.26x (310), conqueror 1.10x (291), turtle 1.07x (302), schemer 0.97x (284), blitzer 0.87x (294), opportunist 0.73x (319)
+  turns  avg 25.4, median 24, 11 to 60; ends {"lastStanding":599,"turnCap":1}; draws 0

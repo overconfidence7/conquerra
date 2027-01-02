@@ -1,0 +1,14 @@
+PASS L1 on in planning: the camera stays  [{"c0":{"x":498.4,"y":411,"s":0.55},"c1":{"x":498.4,"y":411,"s":0.55}}]
+PASS L1 off again  [null]
+PASS L1 no page errors
+PASS L6 after a reload it's on, and the plain map draws the patterns  [{"kind":"svg","patterns":1}]
+PASS L2 desktop: on and off mid-replay, and it plays to its end  [{"menu":true,"can":true,"mid":{"done":false,"applied":13,"kind":"illustrated"},"t":3,"after":{"turn":4,"replay":false,"winner":null}}]
+PASS L2 desktop: no page errors
+PASS L2 phone: on and off mid-replay, and it plays to its end  [{"menu":true,"can":true,"mid":{"done":false,"applied":8,"kind":"illustrated"},"t":3,"after":{"turn":4,"replay":false,"winner":null}}]
+PASS L2 phone: no page errors
+NOTE L3 blackout pictures taken, on and off: compare by eye and by cloud pixels  [{"fogged":22,"fogged+seen":5,"full":13}]
+PASS L3 no page errors
+NOTE L3 blackout pictures taken, on and off: compare by eye and by cloud pixels  [{"fogged+seen":11,"full":2,"fogged":27}]
+PASS L3 no page errors
+PASS L4 eleven quick presses: the map still draws  [{"canvases":6,"c":{"x":787.1,"y":405.5,"s":0.785},"key":"1","errs":[]}]
+FAIL L5 stopped  [Waiting failed: 120000ms exceeded]

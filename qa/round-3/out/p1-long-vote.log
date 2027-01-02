@@ -1,0 +1,19 @@
+PASS V1 on turn 1 it's too soon to ask  [Everyone starts level, so there's nothing to score yet. You can ask from turn 2.]
+PASS V1 the vote is open for the rest of the 8-hour turn  [{"endsInHours":"8.00","clock":{"endsAt":1798919960358,"turnMs":28800000},"end":{"vote":{"by":"p1","endsAt":1798919960358,"yes":["p1"],"waiting":["p2"]},"asked":true,"news":{"kind":"asked"}}}]
+PASS V1 the server sends one 'vote waiting' notice, to the one person away  [game pf2dybe2jkia: "your turn" and a vote waiting (turn 2) for 1 person]
+PASS V2 eleven junk answers are all refused and the vote is as it was  [{"bad":[false,false,false,false,false,false,false,false,false,false,false],"still":{"vote":{"by":"p1","endsAt":1798919960358,"yes":["p1"],"waiting":["p2"]},"asked":true}}]
+PASS V6 no pause vote while this one is open  [The table is voting on whether to end the game. Ask when that's done.]
+PASS V3 after a restart the vote is still open, with the same clock  [{"vote":{"by":"p1","endsAt":1798919960358,"yes":["p1"],"waiting":["p2"]},"asked":true}]
+PASS V3 Kit opens the game hours later: the vote is waiting for him  [{"vote":{"by":"p1","endsAt":1798919960358,"yes":["p1"],"waiting":["p2"]}}]
+PASS V3 Kit's yes ends it on points for both  [{"winner":"bot1","reason":"agreed","done":{"news":{"kind":"ended"}}}]
+PASS V3 a No after it's over is refused  [That vote is over.]
+PASS V4 both locked in with the vote open: the turn waits
+PASS V4 Kit's Play on lets the turn go at once  [turn 2 to 3, 1256 ms]
+PASS V5 a new turn: Nate can ask again
+PASS V5 he takes it back  [{"asked":true,"news":{"kind":"failed","why":"no","who":["p1"]}}]
+PASS V5 and can't ask twice in one turn  [You've already asked this turn. You can ask again next turn.]
+PASS V6 Kit (locked in) asks after Nate took his back
+PASS V6 Nate resigns with Kit's vote open: only Kit is left and he had asked, so it ends  [{"reason":"agreed","winner":"bot1","resign":true}]
+PASS V7 on 3-minute turns the vote still has one minute  [60.0 s]
+PASS V7 silence for a minute: the game goes on and Kit hears why  [none]
+all passed

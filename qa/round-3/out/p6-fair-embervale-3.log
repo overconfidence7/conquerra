@@ -1,0 +1,15 @@
+embervale:3 seed qa3a (42 s): 300 games, fair 33.3%, +-5.3 (95%)
+  seat   33.7 / 38.0 / 28.3
+  spot   Larkfell 56.0, Pinethorpe 36.3, Eldermere 7.7
+  bots   merchant 1.50x (158), conqueror 1.24x (136), turtle 0.97x (151), schemer 0.81x (151), blitzer 0.74x (149), opportunist 0.74x (155)
+  turns  avg 19.4, median 18, 8 to 49; ends {"lastStanding":300}; draws 0
+embervale:3 seed qa3b (30 s): 300 games, fair 33.3%, +-5.3 (95%)
+  seat   28.3 / 32.0 / 39.7
+  spot   Larkfell 56.0, Pinethorpe 40.3, Eldermere 3.7
+  bots   merchant 1.28x (155), turtle 1.14x (150), conqueror 1.11x (143), schemer 0.94x (156), blitzer 0.83x (155), opportunist 0.68x (141)
+  turns  avg 18.6, median 17, 8 to 60; ends {"lastStanding":299,"turnCap":1}; draws 0
+embervale:3 both: 600 games, fair 33.3%, +-3.8 (95%)
+  seat   31.0 / 35.0 / 34.0
+  spot   Larkfell 56.0, Pinethorpe 38.3, Eldermere 5.7
+  bots   merchant 1.39x (313), conqueror 1.17x (279), turtle 1.06x (301), schemer 0.88x (307), blitzer 0.79x (304), opportunist 0.71x (296)
+  turns  avg 19.0, median 17, 8 to 60; ends {"lastStanding":599,"turnCap":1}; draws 0

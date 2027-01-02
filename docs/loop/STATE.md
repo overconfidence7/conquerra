@@ -6,7 +6,7 @@
 - **Cycle:** 2
 - **Step:** TEST
 - **Sessions started on this step:** 1
-- **Last checkpoint:** Jan 2, 11:40 UTC: TEST (QA round 3) started, nothing done yet
+- **Last checkpoint:** Jan 2, 12:03 UTC: TEST (QA round 3). Done: the QA suite (39/39), the room checks, the three standard-fog pins, P2 on the real server (all pass), P1's L1 to L4. Scripts in `qa/round-3/`, evidence in `qa/round-3/out/`. The fairness runs are going (`qa/round-3/sims.sh`). Next: P4 by a second route, round 1's browser checks, whole games, then one new angle, then the report
 - **Next action:** `sessions/test.md`: QA round 3, from `docs/qa/round-3-plan.md`. Add to its re-checks what this FEATURE built: the long vote (P2: two people
   on 8-hour turns on the real server, one away), the colour-blind switch (P1: on and off mid-replay, blackout fog, memory with it on) and layout version 4 (P4)
 - **Next step after this one:** FIX (F3 first). Then PLAYTEST, and the next FEATURE takes P5, P6 and P7, which Nate approved on Dec 31

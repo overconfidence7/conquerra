@@ -1,0 +1,15 @@
+moon-coast:4 seed qa3a (77 s): 300 games, fair 25.0%, +-4.9 (95%)
+  seat   24.3 / 25.0 / 23.0 / 27.7
+  spot   Briarby 51.0, Thorncrest 37.7, Hallowstead (+6) 6.3, Ironbury (+6) 5.0
+  bots   conqueror 1.25x (198), turtle 1.08x (197), opportunist 1.07x (210), blitzer 0.95x (181), merchant 0.93x (207), schemer 0.73x (207)
+  turns  avg 25.2, median 24, 13 to 60; ends {"lastStanding":300}; draws 0
+moon-coast:4 seed qa3b (85 s): 300 games, fair 25.0%, +-4.9 (95%)
+  seat   20.7 / 27.3 / 20.3 / 31.7
+  spot   Briarby 56.0, Thorncrest 35.7, Ironbury (+6) 5.0, Hallowstead (+6) 3.3
+  bots   blitzer 1.24x (194), opportunist 1.03x (217), conqueror 0.98x (201), turtle 0.93x (202), merchant 0.93x (198), schemer 0.89x (188)
+  turns  avg 25.7, median 24, 11 to 60; ends {"lastStanding":299,"turnCap":1}; draws 0
+moon-coast:4 both: 600 games, fair 25.0%, +-3.5 (95%)
+  seat   22.5 / 26.2 / 21.7 / 29.7
+  spot   Briarby 53.5, Thorncrest 36.7, Ironbury (+6) 5.0, Hallowstead (+6) 4.8
+  bots   conqueror 1.11x (399), blitzer 1.10x (375), opportunist 1.05x (427), turtle 1.00x (399), merchant 0.93x (405), schemer 0.81x (395)
+  turns  avg 25.5, median 24, 11 to 60; ends {"lastStanding":599,"turnCap":1}; draws 0

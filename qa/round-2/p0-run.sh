@@ -5,7 +5,7 @@
 # so this copies what they wrote into qa/round-2/out/p0-r1out/ and puts round 1's evidence back as it was.
 set -u
 cd "$(dirname "$0")/../.."
-OUT=qa/round-2/out
+OUT="${OUT:-qa/round-2/out}"
 mkdir -p "$OUT/p0-r1out"
 unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy
 what="${1:-all}"

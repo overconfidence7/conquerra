@@ -1,0 +1,15 @@
+moon-coast:3 seed qa3a (59 s): 300 games, fair 33.3%, +-5.3 (95%)
+  seat   35.7 / 33.0 / 31.3
+  spot   Dunrest 81.7, Thorncrest 17.7, Frostmark 0.7
+  bots   merchant 1.35x (138), turtle 1.12x (155), opportunist 0.92x (140), conqueror 0.89x (148), schemer 0.88x (160), blitzer 0.87x (159)
+  turns  avg 22.2, median 21, 12 to 55; ends {"lastStanding":300}; draws 0
+moon-coast:3 seed qa3b (44 s): 300 games, fair 33.3%, +-5.3 (95%)
+  seat   33.3 / 27.7 / 39.0
+  spot   Dunrest 77.0, Thorncrest 22.7, Frostmark 0.3
+  bots   turtle 1.14x (150), merchant 1.06x (159), blitzer 1.01x (149), conqueror 0.97x (149), schemer 0.93x (149), opportunist 0.90x (144)
+  turns  avg 22.5, median 21, 11 to 60; ends {"lastStanding":298,"turnCap":2}; draws 0
+moon-coast:3 both: 600 games, fair 33.3%, +-3.8 (95%)
+  seat   34.5 / 30.3 / 35.2
+  spot   Dunrest 79.3, Thorncrest 20.2, Frostmark 0.5
+  bots   merchant 1.19x (297), turtle 1.13x (305), blitzer 0.94x (308), conqueror 0.93x (297), opportunist 0.91x (284), schemer 0.90x (309)
+  turns  avg 22.4, median 21, 11 to 60; ends {"lastStanding":598,"turnCap":2}; draws 0

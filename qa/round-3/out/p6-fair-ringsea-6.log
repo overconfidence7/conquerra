@@ -1,0 +1,5 @@
+ringsea:6 seed qa3a (182 s): 300 games, fair 16.7%, +-4.2 (95%)
+  seat   15.7 / 14.7 / 15.0 / 16.3 / 19.7 / 18.7
+  spot   Dunleigh 38.7, Heathmouth 22.7, Dawnmouth 14.7, Rushfall (+6) 9.0, Deephaven 7.7, Longmere 7.3
+  bots   conqueror 1.22x (300), schemer 1.10x (300), merchant 1.08x (300), turtle 1.06x (300), opportunist 0.90x (300), blitzer 0.64x (300)
+  turns  avg 35.1, median 33, 18 to 60; ends {"lastStanding":285,"turnCap":15}; draws 0

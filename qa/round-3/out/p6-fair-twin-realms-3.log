@@ -1,0 +1,15 @@
+twin-realms:3 seed qa3a (58 s): 300 games, fair 33.3%, +-5.3 (95%)
+  seat   36.0 / 33.7 / 30.3
+  spot   Rosecrest 89.3, Oldleigh 10.7, Dawnreach 0.0
+  bots   blitzer 1.09x (148), schemer 1.09x (129), conqueror 1.01x (152), opportunist 0.97x (155), merchant 0.94x (156), turtle 0.92x (160)
+  turns  avg 17.8, median 17, 10 to 45; ends {"lastStanding":300}; draws 0
+twin-realms:3 seed qa3b (42 s): 300 games, fair 33.3%, +-5.3 (95%)
+  seat   30.3 / 33.3 / 36.3
+  spot   Rosecrest 92.0, Oldleigh 7.7, Dawnreach 0.3
+  bots   merchant 1.30x (155), schemer 1.16x (147), blitzer 1.03x (158), conqueror 0.97x (151), turtle 0.77x (145), opportunist 0.75x (144)
+  turns  avg 17.8, median 17, 11 to 41; ends {"lastStanding":300}; draws 0
+twin-realms:3 both: 600 games, fair 33.3%, +-3.8 (95%)
+  seat   33.2 / 33.5 / 33.3
+  spot   Rosecrest 90.7, Oldleigh 9.2, Dawnreach 0.2
+  bots   schemer 1.13x (276), merchant 1.12x (311), blitzer 1.06x (306), conqueror 0.99x (303), opportunist 0.86x (299), turtle 0.85x (305)
+  turns  avg 17.8, median 17, 10 to 45; ends {"lastStanding":600}; draws 0
